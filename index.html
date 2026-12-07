@@ -286,6 +286,16 @@
   .paragraph-label::before { content: ""; width: 16px; height: 1px; background: #b7aa98; }
   .paragraph p { margin: 0; font-family: var(--serif); font-size: clamp(16px,1.55vw,18px); line-height: 2.08; letter-spacing: .045em; text-align: justify; }
   .paragraph mark { color: inherit; background: linear-gradient(transparent 61%,rgba(216,179,119,.38) 61%); padding: 0 1px; }
+  .word-lookup-guide { margin: -3px 0 20px; padding: 9px 12px; border: 1px dashed #d8c9e1; border-radius: 8px; background: #faf7fc; color: #705f7d; font-size: 10px; line-height: 1.55; }
+  .word-lookup { display: inline; margin: 0; padding: 0 1px; border: 0; border-bottom: 1px dotted rgba(115,92,131,.52); border-radius: 2px; background: transparent; color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; cursor: help; }
+  .word-lookup:hover, .word-lookup.active { border-bottom-color: var(--violet); background: rgba(112,95,125,.12); color: #60486f; }
+  .word-popover { position: fixed; z-index: 95; width: max-content; max-width: min(290px,calc(100vw - 24px)); padding: 11px 13px; border: 1px solid #d8c9e1; border-radius: 10px; background: #fffdf9; box-shadow: 0 14px 38px rgba(41,31,48,.22); pointer-events: none; }
+  .word-popover-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+  .word-popover-head strong { color: var(--violet); font-size: 15px; }
+  .word-popover-head span { color: #9a8fa1; font-size: 8px; letter-spacing: .08em; }
+  .word-popover-text { color: var(--ink); font-size: 12px; line-height: 1.65; }
+  .word-popover-tip { margin-top: 6px; color: #9a958c; font-size: 8px; }
+  #libraryHead { scroll-margin-top: 92px; }
   .cue-target-flash { animation: cueTargetFlash 1.7s ease-out; border-radius: 9px; }
   @keyframes cueTargetFlash { 0%, 100% { background-color: transparent; box-shadow: 0 0 0 0 rgba(166,63,51,0); } 18%, 62% { background-color: rgba(244,218,206,.72); box-shadow: 0 0 0 5px rgba(166,63,51,.09); } }
   .sentence-read-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 8px; color: #918b80; font-size: 9px; }
@@ -652,7 +662,7 @@
         <div class="stat-card"><span>今日专注</span><strong id="statMinutes">0<small>分钟</small></strong></div>
       </section>
 
-      <div class="library-head">
+      <div class="library-head" id="libraryHead">
         <div class="library-title"><h2>模板题库</h2><p id="librarySub">按专题选一篇，进入背诵模式</p></div>
         <div class="library-tools">
           <label class="search-wrap"><span class="sr-only">搜索模板</span><input class="search-input" id="searchInput" type="search" placeholder="搜索主题或关键词"></label>
@@ -783,6 +793,7 @@
     <div class="period-cards" id="periodCards"></div>
   </div>
 </div>
+<div id="wordPopover" class="word-popover hidden" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 const DATA = [
@@ -5135,6 +5146,176 @@ function cardMatches(card) {
 }
 function escapeHtml(value) { return String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" }[char])); }
 function escapeRegExp(value) { return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+const ENGLISH_WORD_GLOSSARY = Object.freeze({
+  "a": "一个",
+  "about": "关于；大约",
+  "addition": "增加（in addition：此外）",
+  "adjournment": "散会；休会",
+  "aim": "目的；旨在",
+  "also": "也；而且",
+  "am": "是（第一人称单数）",
+  "an": "一个",
+  "and": "和；并且",
+  "another": "另一个",
+  "appears": "出现；呈现",
+  "are": "是",
+  "as": "作为；正如",
+  "at": "在；向",
+  "average": "平均的；平均",
+  "be": "是；成为",
+  "begin": "开始",
+  "being": "存在；是",
+  "best": "最好的；最美好的",
+  "brought": "带来；引出",
+  "but": "但是",
+  "can": "能够",
+  "cartoon": "漫画；图画",
+  "chart": "图表",
+  "citizen": "公民",
+  "claimed": "被认为；被主张",
+  "clarify": "阐明；说明",
+  "clear": "清楚的；清晰的",
+  "club": "社团；俱乐部",
+  "come": "来；到来",
+  "consciously": "自觉地；有意识地",
+  "conspicuous": "明显的；显著的",
+  "contact": "联系；联络",
+  "content": "内容",
+  "contrary": "相反的（on the contrary：相反）",
+  "could": "可以；能够",
+  "date": "日期",
+  "dear": "亲爱的",
+  "department": "院系；部门",
+  "distinctly": "清晰地；明显地",
+  "do": "做；进行",
+  "done": "做完的；已完成",
+  "education": "教育",
+  "end": "结束；末尾",
+  "essential": "重要的；必不可少的",
+  "even": "甚至；即使",
+  "every": "每一个",
+  "everyone": "每个人",
+  "fact": "事实",
+  "factor": "因素",
+  "fail": "未能；失败",
+  "failed": "未能；没有做到",
+  "for": "为了；对于",
+  "forward": "向前（look forward to：期待）",
+  "from": "从；来自",
+  "going": "进行；进展",
+  "good": "好的",
+  "he": "他",
+  "health": "健康",
+  "here": "这里",
+  "hesitate": "犹豫（do not hesitate：不要犹豫）",
+  "honest": "诚实的；坦率的",
+  "how": "如何；怎样",
+  "i": "我",
+  "if": "如果",
+  "in": "在……中；进入",
+  "interested": "感兴趣的",
+  "into": "进入；成为",
+  "is": "是",
+  "issue": "问题；议题",
+  "it": "它",
+  "its": "它的",
+  "join": "加入；参加",
+  "last": "最后的（last but not least：最后但同样重要的是）",
+  "least": "最少；最不",
+  "letter": "信；书信",
+  "li": "李（姓氏）",
+  "limelight": "关注中心；焦点",
+  "looking": "看；期待（looking forward to：期待）",
+  "me": "我",
+  "meaning": "意义；含义",
+  "ming": "明（名字）",
+  "minutes": "会议纪要；分钟",
+  "moment": "时刻；此刻",
+  "more": "更加；更多",
+  "most": "最；大多数",
+  "my": "我的",
+  "never": "从不；绝不",
+  "not": "不；没有",
+  "now": "现在",
+  "of": "……的；关于",
+  "on": "在……上；关于",
+  "one": "一个；一",
+  "only": "只；仅仅；不仅",
+  "our": "我们的",
+  "physical": "体育的；身体的",
+  "point": "观点；要点",
+  "present": "出席人员；当前的",
+  "proves": "证明；表明",
+  "quite": "相当；十分",
+  "reason": "原因；理由",
+  "remains": "仍然；保持",
+  "reply": "回复；答复",
+  "see": "看见；明白",
+  "senior": "大四学生；高年级的",
+  "sense": "意义；感觉（in a sort of sense：从某种意义上说）",
+  "settle": "解决；处理",
+  "should": "应该",
+  "so": "因此；如此",
+  "something": "某事；某物",
+  "sort": "种类；某种",
+  "study": "学习；研究",
+  "success": "成功",
+  "symbolic": "象征性的",
+  "tended": "倾向于；往往会",
+  "that": "那个；引导从句",
+  "the": "这个；特指",
+  "then": "然后；那么",
+  "things": "事情；近况",
+  "this": "这个",
+  "though": "虽然；尽管",
+  "time": "时间",
+  "to": "到；向；不定式标记",
+  "truly": "真诚地；真正地",
+  "undoubtedly": "毫无疑问地",
+  "university": "大学",
+  "us": "我们",
+  "used": "使用；采用",
+  "very": "非常",
+  "view": "观点；看法",
+  "want": "想要",
+  "what": "什么；所……的事物",
+  "which": "哪一个；引导从句",
+  "why": "为什么",
+  "wish": "祝愿；希望",
+  "wishes": "祝愿；祝福",
+  "with": "和；带有",
+  "would": "将会；就会",
+  "writing": "写；书写",
+  "xxxxxxxx": "电话号码占位符",
+  "you": "你；你们",
+  "your": "你的；你们的",
+  "yours": "你的（书信落款）",
+  "yours truly": "谨启",
+  "best wishes": "致以最美好的祝愿"
+});
+function normalizeEnglishWord(word) { return String(word || "").toLowerCase().replace(/[’]/g, "'"); }
+function getEnglishWordTranslation(word) {
+  const key = normalizeEnglishWord(word);
+  if (ENGLISH_WORD_GLOSSARY[key]) return ENGLISH_WORD_GLOSSARY[key];
+  const variants = [key];
+  if (key.endsWith("ies")) variants.push(key.slice(0, -3) + "y");
+  if (key.endsWith("ing")) { variants.push(key.slice(0, -3), key.slice(0, -3) + "e"); }
+  if (key.endsWith("ed")) { variants.push(key.slice(0, -2), key.slice(0, -1)); }
+  if (key.endsWith("s")) variants.push(key.slice(0, -1));
+  for (const variant of variants) if (ENGLISH_WORD_GLOSSARY[variant]) return ENGLISH_WORD_GLOSSARY[variant];
+  return "暂未收录，可结合下方中文译文理解";
+}
+function renderEnglishWordLookup(text) {
+  let html = ""; let lastIndex = 0;
+  String(text).replace(/[A-Za-z]+(?:['-][A-Za-z]+)?/g, (match, offset) => {
+    html += escapeHtml(String(text).slice(lastIndex, offset));
+    html += `<button type="button" class="word-lookup" data-english-word="${escapeHtml(normalizeEnglishWord(match))}" aria-label="查看 ${escapeHtml(match)} 的中文释义">${escapeHtml(match)}</button>`;
+    lastIndex = offset + match.length;
+    return match;
+  });
+  html += escapeHtml(String(text).slice(lastIndex));
+  return html;
+}
 function keywordPattern(keywords) {
   const sorted = [...keywords].sort((a,b) => b.length - a.length);
   return new RegExp(`(${sorted.map(escapeRegExp).join("|")})`, "g");
@@ -5146,10 +5327,10 @@ function splitByKeywords(text, keywords) {
 function highlightKeywords(text, keywords) {
   return splitByKeywords(text, keywords).map(({ part, isKeyword }) => isKeyword ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)).join("");
 }
-function clozeText(text, keywords, revealed, paragraphIndex) {
+function clozeText(text, keywords, revealed, paragraphIndex, options = {}) {
   let occurrenceIndex = 0;
   return splitByKeywords(text, keywords).map(({ part, isKeyword }) => {
-    if (!isKeyword) return escapeHtml(part);
+    if (!isKeyword) return options?.englishWordLookup ? renderEnglishWordLookup(part) : escapeHtml(part);
     const key = `p${paragraphIndex}-k${occurrenceIndex++}`;
     const escaped = escapeHtml(part);
     const isVisible = revealed.has(key);
@@ -5794,11 +5975,16 @@ function openStudy(id) {
   window.scrollTo({ top: 0, behavior: "smooth" });
   startTimer(); renderStudy();
 }
-function showDashboard() {
+function showDashboard(options = {}) {
   stopSpeech(); pauseTimer(true); stopTimer(); if (view.mode === "dictation") exitDictationSession(); pauseDictationTimer(); view.currentCardId = null;
   document.getElementById("studyView").classList.add("hidden");
   document.getElementById("dashboardView").classList.remove("hidden");
-  renderDashboard(); window.scrollTo({ top: 0, behavior: "smooth" });
+  renderDashboard();
+  if (options.toLibrary) {
+    requestAnimationFrame(() => document.getElementById("libraryHead")?.scrollIntoView({ block: "start", behavior: "smooth" }));
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 function renderStudy() {
   const card = CARD_MAP.get(view.currentCardId); if (!card) return;
@@ -5862,6 +6048,7 @@ function toggleTranslation() {
   renderTranslationPanel(card);
 }
 function renderStudyContent(card) {
+  hideWordPopover();
   const content = document.getElementById("studyContent");
   syncClozeControls();
   if (view.mode === "history") {
@@ -5888,8 +6075,9 @@ function renderStudyContent(card) {
     content.innerHTML = renderAdvancedCloze(card);
     return;
   }
-  content.innerHTML = card.paragraphs.map((paragraph, paragraphIndex) => {
-    const body = view.mode === "cloze" ? clozeText(paragraph[1],getClozeKeywords(card),view.revealedBlanks,paragraphIndex) : highlightKeywords(paragraph[1],card.keywords);
+  const wordLookupGuide = card.deckId === "english" && ["full","cloze"].includes(view.mode) ? `<div class="word-lookup-guide"><strong>点词查义：</strong>点击正文中的任意英文单词，可查看对应中文释义。</div>` : "";
+  content.innerHTML = wordLookupGuide + card.paragraphs.map((paragraph, paragraphIndex) => {
+    const body = view.mode === "cloze" ? clozeText(paragraph[1],getClozeKeywords(card),view.revealedBlanks,paragraphIndex,{ englishWordLookup: card.deckId === "english" }) : (card.deckId === "english" ? renderEnglishWordLookup(paragraph[1]) : highlightKeywords(paragraph[1],card.keywords));
     const readRow = view.mode === "full" ? renderSentenceReadRow(card, paragraph[1], paragraphIndex) : "";
     return `<div class="paragraph" data-paragraph-index="${paragraphIndex}"><div class="paragraph-label">${escapeHtml(paragraph[0])}</div><p>${body}</p>${readRow}</div>`;
   }).join("");
@@ -6112,6 +6300,32 @@ function toast(message) {
   const node = document.getElementById("toast"); node.textContent = message; node.classList.add("show");
   clearTimeout(toast.timer); toast.timer = setTimeout(() => node.classList.remove("show"),1900);
 }
+let wordPopoverOpenedAt = 0;
+function hideWordPopover() {
+  wordPopoverOpenedAt = 0;
+  const popover = document.getElementById("wordPopover");
+  if (popover) popover.classList.add("hidden");
+  document.querySelectorAll(".word-lookup.active").forEach(button => button.classList.remove("active"));
+}
+function showWordPopover(button) {
+  wordPopoverOpenedAt = Date.now();
+  const popover = document.getElementById("wordPopover");
+  if (!popover || !button) return;
+  document.querySelectorAll(".word-lookup.active").forEach(node => node.classList.remove("active"));
+  button.classList.add("active");
+  const word = button.dataset.englishWord || button.textContent;
+  popover.innerHTML = `<div class="word-popover-head"><strong>${escapeHtml(button.textContent)}</strong><span>WORD LOOKUP</span></div><div class="word-popover-text">${escapeHtml(getEnglishWordTranslation(word))}</div><div class="word-popover-tip">点击其他单词继续查看</div>`;
+  popover.classList.remove("hidden");
+  const rect = button.getBoundingClientRect();
+  const width = popover.offsetWidth;
+  const height = popover.offsetHeight;
+  const margin = 8;
+  const left = Math.min(Math.max(margin, rect.left + rect.width / 2 - width / 2), window.innerWidth - width - margin);
+  let top = rect.bottom + 8;
+  if (top + height > window.innerHeight - margin) top = Math.max(margin, rect.top - height - 8);
+  popover.style.left = `${Math.round(left)}px`;
+  popover.style.top = `${Math.round(top)}px`;
+}
 function normalizeCueText(value) {
   return String(value || "").toLowerCase().replace(/[\s，。；、：:,.!?！？“”"'‘’（）()【】\[\]—\-+＋→\/]+/g, "");
 }
@@ -6200,6 +6414,9 @@ function resetProgress() {
   saveState(); renderDashboard(); if (view.currentCardId) renderStudy(); toast("背诵进度已清空");
 }
 document.addEventListener("click", event => {
+  const englishWord = event.target.closest("[data-english-word]");
+  if (englishWord) { showWordPopover(englishWord); return; }
+  hideWordPopover();
   const legacyCardBtn = event.target.closest("[data-legacy-card]");
   if (legacyCardBtn) { showLegacyCard(legacyCardBtn.dataset.legacyCard); return; }
   if (event.target.closest("#legacyBackBtn")) { renderLegacyList(); return; }
@@ -6265,7 +6482,7 @@ document.addEventListener("click", event => {
     document.querySelectorAll("[data-status-filter]").forEach(btn => btn.classList.toggle("active", btn.dataset.statusFilter === "all"));
     updateDeckNavState();
     if (wasStudying) {
-      showDashboard();
+      showDashboard({ toLibrary: true });
       toast("已跳转到对应分类题库");
     } else {
       renderDashboard();
@@ -6342,6 +6559,7 @@ document.getElementById("translationBtn").addEventListener("click", toggleTransl
 document.getElementById("printBtn").addEventListener("click", () => window.print());
 document.getElementById("timerToggle").addEventListener("click", toggleTimer);
 document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !document.getElementById("wordPopover").classList.contains("hidden")) { hideWordPopover(); return; }
   if (event.key === "Escape" && !document.getElementById("periodModal").classList.contains("hidden")) { closePeriodModal(); return; }
   if (event.key === "Escape" && !document.getElementById("compareModal").classList.contains("hidden")) { closeCompareModal(); return; }
   if (event.key === "Escape" && !document.getElementById("legacyModal").classList.contains("hidden")) { closeLegacyModal(); return; }
@@ -6366,6 +6584,11 @@ document.addEventListener("keydown", event => {
   if (event.key === "2") setStatus("mastered");
   if (event.key === "3") setStatus("new");
 });
+window.addEventListener("scroll", () => {
+  const popover = document.getElementById("wordPopover");
+  if (popover && !popover.classList.contains("hidden") && Date.now() - wordPopoverOpenedAt > 350) hideWordPopover();
+}, { passive: true });
+window.addEventListener("resize", hideWordPopover);
 window.addEventListener("beforeunload", () => { pauseTimer(true); pauseDictationTimer(); stopSpeech(); });
 window.addEventListener("visibilitychange", () => {
   if (document.hidden) {
