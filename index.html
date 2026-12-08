@@ -717,7 +717,8 @@
   html[data-theme="dark"] .atlas-period-detail, html[data-theme="dark"] .atlas-map-branch { background: #18201b; border-color: #35483f; }
   html[data-theme="dark"] .atlas-topic-card, html[data-theme="dark"] .atlas-map-node { background: #202721; border-color: #3b4b42; }
   html[data-theme="dark"] .atlas-map-node:hover { background: var(--history-soft); }
-  @media (max-width: 1180px) { .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .study-grid { grid-template-columns: minmax(0,1fr) 270px; } }
+  @media (max-width: 1180px) { .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .study-grid { grid-template-columns: minmax(0,1fr) 270px; } .atlas-map-grid { grid-template-columns: 1fr; } }
+  @media (pointer: coarse) { .atlas-map-grid { grid-template-columns: 1fr; } }
   @media (max-width: 940px) {
     .layout { display: block; width: min(100% - 28px,980px); margin-top: 16px; }
     .sidebar { position: static; margin-bottom: 16px; padding: 13px; }
