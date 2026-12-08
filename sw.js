@@ -1,4 +1,4 @@
-const CACHE_NAME = "zhengzhi-memo-v29";
+const CACHE_NAME = "zhengzhi-memo-v30";
 const ASSETS = [
   "./",
   "./index.html",
@@ -32,6 +32,7 @@ self.addEventListener("fetch", event => {
       .catch(() => caches.match(event.request).then(hit => hit || (event.request.mode === "navigate" ? caches.match("./index.html") : undefined)))
   );
 });
+
 
 
 
