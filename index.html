@@ -12,6 +12,15 @@
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <title>多科背诵台</title>
+<script>
+(function () {
+  try {
+    const saved = localStorage.getItem("duoke-theme");
+    const preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = saved || preferred;
+  } catch (error) { document.documentElement.dataset.theme = "light"; }
+})();
+</script>
 <style>
   :root {
     --paper: #f2ede3; --paper-2: #e9e1d3; --card: #fffdf8;
@@ -90,6 +99,8 @@
   .nav-item.active[data-deck-filter="mzsg"] .nav-count { background: var(--amber-soft); color: var(--amber); }
   .nav-item.active[data-deck-filter="english"] { color: var(--violet); }
   .nav-item.active[data-deck-filter="english"] .nav-count { background: var(--violet-soft); color: var(--violet); }
+  .nav-item.active[data-deck-filter="vocab"] { color: var(--violet); }
+  .nav-item.active[data-deck-filter="vocab"] .nav-count { background: var(--violet-soft); color: var(--violet); }
   .subdeck-nav { display: grid; gap: 4px; margin: 1px 0 5px 14px; padding-left: 11px; border-left: 1px solid var(--line); }
   .nav-subitem { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 7px 9px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #747a73; font-size: 11px; text-align: left; }
   .nav-subitem:hover { color: var(--red-deep); background: rgba(255,255,255,.45); }
@@ -222,6 +233,43 @@
   .card-open:hover { text-decoration: underline; text-underline-offset: 4px; }
   .empty-state { padding: 50px 20px; text-align: center; border: 1px dashed var(--line-strong); border-radius: 16px; color: var(--muted); background: rgba(255,255,255,.25); }
   .empty-state strong { display: block; margin-bottom: 7px; color: var(--ink); font-family: var(--serif); font-size: 19px; }
+  .theme-toggle { min-width: 72px; }
+  .theme-toggle .theme-icon { margin-right: 5px; color: var(--amber); }
+  .vocab-module { display: grid; gap: 15px; }
+  .vocab-intro { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 24px; border-radius: 17px; background: linear-gradient(135deg,#2c2738,#514268); color: #fff; box-shadow: 0 18px 42px rgba(53,42,67,.16); }
+  .vocab-intro::after { content: "Aa"; position: absolute; right: 24px; top: -24px; color: rgba(255,255,255,.06); font-family: Georgia,serif; font-size: 120px; line-height: 1; }
+  .vocab-intro-copy { position: relative; z-index: 1; }
+  .vocab-kicker { color: #cfc1e1; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+  .vocab-intro h3 { margin: 5px 0 7px; font-family: var(--serif); font-size: 24px; letter-spacing: .04em; }
+  .vocab-intro p { max-width: 660px; margin: 0; color: #d9d0e2; font-size: 11px; line-height: 1.75; }
+  .vocab-intro-stat { position: relative; z-index: 1; flex: 0 0 auto; min-width: 104px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: rgba(255,255,255,.08); text-align: center; }
+  .vocab-intro-stat strong { display: block; font-family: var(--serif); font-size: 28px; }
+  .vocab-intro-stat span { color: #d7cce1; font-size: 8px; letter-spacing: .1em; }
+  .vocab-group-filter { display: flex; overflow-x: auto; gap: 6px; padding: 1px 0 5px; }
+  .vocab-group-btn { flex: 0 0 auto; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,253,248,.55); color: var(--muted); font-size: 9px; }
+  .vocab-group-btn:hover { border-color: var(--violet); color: var(--violet); }
+  .vocab-group-btn.active { border-color: var(--violet); background: var(--violet-soft); color: var(--violet); font-weight: 700; }
+  .vocab-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,253,248,.48); }
+  .vocab-result { color: var(--muted); font-size: 9px; }
+  .vocab-toolbar-actions { display: flex; gap: 6px; }
+  .vocab-toolbar-actions button { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--muted); font-size: 8px; }
+  .vocab-toolbar-actions button:hover { border-color: var(--violet); color: var(--violet); }
+  .vocab-section { margin-bottom: 3px; }
+  .vocab-section-head { display: flex; align-items: flex-end; gap: 10px; margin: 0 2px 9px; }
+  .vocab-section-head h4 { margin: 0; font-family: var(--serif); font-size: 17px; }
+  .vocab-section-head p { margin: 0; color: var(--muted); font-size: 9px; }
+  .vocab-section-head span { margin-left: auto; color: var(--violet); font-size: 9px; }
+  .vocab-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+  .vocab-card { position: relative; min-height: 88px; display: grid; align-content: start; gap: 7px; padding: 12px 13px 11px; border: 1px solid rgba(199,187,168,.62); border-radius: 10px; background: rgba(255,253,248,.68); color: var(--ink); text-align: left; transition: .18s ease; }
+  .vocab-card:hover { transform: translateY(-2px); border-color: var(--violet); box-shadow: 0 10px 24px rgba(73,57,86,.09); }
+  .vocab-card.revealed { border-color: #cbbfdc; background: linear-gradient(135deg,rgba(236,231,244,.72),rgba(255,253,248,.82)); }
+  .vocab-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .vocab-card-index { color: #9a9a91; font-family: Georgia,serif; font-size: 8px; letter-spacing: .08em; }
+  .vocab-card-state { color: var(--violet); font-size: 8px; }
+  .vocab-en { color: var(--ink); font-family: Georgia,"Times New Roman",serif; font-size: 13px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; }
+  .vocab-cn { color: var(--muted); font-size: 10px; line-height: 1.65; overflow-wrap: anywhere; }
+  .vocab-card.revealed .vocab-cn { color: var(--violet); }
+  .vocab-empty { padding: 42px 18px; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--muted); text-align: center; font-size: 11px; }
   .study-view { animation: enter .28s ease both; }
   @keyframes enter { from { opacity: 0; transform: translateY(6px); } }
   .study-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
@@ -522,6 +570,86 @@
   .study-bottom-actions { display: flex; gap: 7px; }
   #toast { position: fixed; left: 50%; bottom: 28px; z-index: 100; transform: translate(-50%,15px); opacity: 0; pointer-events: none; padding: 10px 16px; border-radius: 9px; background: #202721; color: #fffaf0; box-shadow: 0 10px 30px rgba(20,25,21,.24); font-size: 12px; transition: .22s ease; }
   #toast.show { opacity: 1; transform: translate(-50%,0); }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #121612; --paper-2: #181d18; --card: #1d231e;
+    --ink: #eee9df; --muted: #a1a99f; --line: #343d35; --line-strong: #4b564c;
+    --red: #da796a; --red-deep: #f0a092; --red-soft: #3c2523;
+    --jade: #7cb9a7; --jade-soft: #203b34; --blue: #8db8dc; --blue-soft: #223744; --violet: #c2a9e0; --violet-soft: #34283f; --burgundy: #d59bb1; --burgundy-soft: #3e2832; --slate: #96bdc9; --slate-soft: #24373c; --history: #83b9aa; --history-soft: #203a33;
+    --amber: #d6ad6f; --amber-soft: #3d3222;
+    --shadow: 0 22px 58px rgba(0,0,0,.28);
+  }
+  html[data-theme="dark"] body { background: radial-gradient(circle at 8% 12%, rgba(218,121,106,.09), transparent 26rem), radial-gradient(circle at 94% 82%, rgba(124,185,167,.08), transparent 28rem), var(--paper); }
+  html[data-theme="dark"] .topbar { background: rgba(18,22,18,.9); border-bottom-color: rgba(110,124,111,.24); }
+  html[data-theme="dark"] .sidebar, html[data-theme="dark"] .stat-card, html[data-theme="dark"] .side-panel, html[data-theme="dark"] .study-bottom { background: rgba(29,35,30,.78); border-color: rgba(90,103,91,.58); }
+  html[data-theme="dark"] .btn, html[data-theme="dark"] .back-btn { background: rgba(35,42,36,.88); border-color: var(--line-strong); color: var(--ink); }
+  html[data-theme="dark"] .btn:hover { background: var(--jade-soft); }
+  html[data-theme="dark"] .btn-primary { background: var(--red); border-color: var(--red); color: #1d1714; }
+  html[data-theme="dark"] .btn-primary:hover { background: var(--red-deep); border-color: var(--red-deep); color: #181210; }
+  html[data-theme="dark"] .btn-add-content { background: var(--jade); border-color: var(--jade); color: #101713; }
+  html[data-theme="dark"] .btn-add-content:hover { background: #a0d3c4; border-color: #a0d3c4; color: #101713; }
+  html[data-theme="dark"] .nav-item:hover, html[data-theme="dark"] .nav-subitem:hover { background: rgba(255,255,255,.045); }
+  html[data-theme="dark"] .nav-count { background: rgba(255,255,255,.075); color: var(--muted); }
+  html[data-theme="dark"] .topic-card { background: rgba(29,35,30,.78); border-color: rgba(85,97,87,.68); box-shadow: 0 5px 20px rgba(0,0,0,.12); }
+  html[data-theme="dark"] .topic-card:hover { box-shadow: 0 16px 36px rgba(0,0,0,.25); }
+  html[data-theme="dark"] .card-tag { background: #151a16; color: #b8bdb4; }
+  html[data-theme="dark"] .search-input, html[data-theme="dark"] .custom-field input, html[data-theme="dark"] .custom-field textarea { background: rgba(22,28,23,.9); border-color: var(--line); color: var(--ink); }
+  html[data-theme="dark"] .search-wrap::before { border-color: #8c978d; background: transparent; }
+  html[data-theme="dark"] .search-wrap::after { background: #8c978d; }
+  html[data-theme="dark"] .filter-pill:hover { background: rgba(255,255,255,.06); color: var(--ink); }
+  html[data-theme="dark"] .filter-pill.active { background: var(--card); border-color: var(--line-strong); color: var(--red-deep); }
+  html[data-theme="dark"] .empty-state { background: rgba(255,255,255,.025); }
+  html[data-theme="dark"] .study-toolbar { background: rgba(29,35,30,.95); border-bottom-color: var(--line); }
+  html[data-theme="dark"] .mode-switch { background: #111612; }
+  html[data-theme="dark"] .mode-btn.active { background: var(--card); color: var(--red-deep); box-shadow: 0 2px 8px rgba(0,0,0,.28); }
+  html[data-theme="dark"] .question-box { background: linear-gradient(90deg,rgba(218,121,106,.16),rgba(218,121,106,.02)); }
+  html[data-theme="dark"] .question-box.sishu { background: linear-gradient(90deg,rgba(124,185,167,.16),transparent); }
+  html[data-theme="dark"] .question-box.ux { background: linear-gradient(90deg,rgba(141,184,220,.16),transparent); }
+  html[data-theme="dark"] .question-box.mzsg { background: linear-gradient(90deg,rgba(214,173,111,.17),transparent); }
+  html[data-theme="dark"] .question-box.custom { background: linear-gradient(90deg,rgba(124,185,167,.16),transparent); }
+  html[data-theme="dark"] .question-box.newthought { background: linear-gradient(90deg,rgba(213,155,177,.16),transparent); }
+  html[data-theme="dark"] .question-box.policy { background: linear-gradient(90deg,rgba(150,189,201,.16),transparent); }
+  html[data-theme="dark"] .question-box.designhistory { background: linear-gradient(90deg,rgba(131,185,170,.16),transparent); }
+  html[data-theme="dark"] .question-box.english { background: linear-gradient(90deg,rgba(194,169,224,.16),transparent); }
+  html[data-theme="dark"] .word-lookup-guide { background: #221d29; border-color: #594a67; color: #cdbce0; }
+  html[data-theme="dark"] .word-popover { background: #211b27; border-color: #554660; box-shadow: 0 16px 44px rgba(0,0,0,.4); }
+  html[data-theme="dark"] .cloze-levelbar { background: #181e19; border-color: var(--line); }
+  html[data-theme="dark"] .level-btn { background: #202721; border-color: var(--line); color: var(--muted); }
+  html[data-theme="dark"] .level-btn.active { background: var(--red-soft); border-color: var(--red); color: var(--red-deep); }
+  html[data-theme="dark"] .sentence-read-btn { background: #202721; border-color: var(--line); color: var(--muted); }
+  html[data-theme="dark"] .sentence-blank { background: #392421; border-color: #80594f; color: var(--red-deep); }
+  html[data-theme="dark"] .clause-blank { background: #352c1e; border-color: #705d3b; color: var(--amber); }
+  html[data-theme="dark"] .dictation-panel, html[data-theme="dark"] .dictation-start-panel, html[data-theme="dark"] .dictation-input, html[data-theme="dark"] .diff-panel { background: #171d18; border-color: var(--line); }
+  html[data-theme="dark"] .dictation-clock button { background: #202721; border-color: var(--line); color: var(--muted); }
+  html[data-theme="dark"] .diff-mark { background: #512c2a; color: #ffb0a6; text-decoration-color: #d9786d; }
+  html[data-theme="dark"] .mask-stage { background: linear-gradient(rgba(23,29,24,.94),rgba(23,29,24,.94)), repeating-linear-gradient(0deg,transparent,transparent 29px,#39433a 30px); }
+  html[data-theme="dark"] .outline-item { background: #181e19; border-color: var(--line); }
+  html[data-theme="dark"] .outline-tip { color: #e0c79f; }
+  html[data-theme="dark"] .status-btn { background: #1a201b; border-color: var(--line); color: var(--muted); }
+  html[data-theme="dark"] .status-btn[data-status="new"].active { background: #292c27; border-color: #70786d; }
+  html[data-theme="dark"] .cue-chip { background: #181e19; border-color: var(--line); color: #c3c9c1; }
+  html[data-theme="dark"] .translation-panel { background: #181e19; border-color: var(--line); }
+  html[data-theme="dark"] .translation-text { color: #c9cec7; }
+  html[data-theme="dark"] .history-overview-block { background: rgba(25,31,26,.78); border-color: rgba(84,97,86,.72); }
+  html[data-theme="dark"] .history-dim { background: #1a201b; border-color: var(--line); }
+  html[data-theme="dark"] .history-dim.revealed { background: #1d2924; border-color: #3e6558; }
+  html[data-theme="dark"] .history-mnemonic { color: #b7d5ca; }
+  html[data-theme="dark"] .history-exam { border-color: var(--line-strong); }
+  html[data-theme="dark"] .history-exam-chip { color: #ddbd89; }
+  html[data-theme="dark"] .timeline-node::after { background: #405b52; }
+  html[data-theme="dark"] .mindmap-branch { background: #18201b; border-color: #35483f; }
+  html[data-theme="dark"] .mindmap-control-btn, html[data-theme="dark"] .mindmap-nodes button { background: #202721; border-color: #3b4b42; color: #aed0c5; }
+  html[data-theme="dark"] .mindmap-chevron { background: #263029; }
+  html[data-theme="dark"] .legacy-item { background: #181e19; color: #c1c7bf; }
+  html[data-theme="dark"] .legacy-preview, html[data-theme="dark"] .compare-column, html[data-theme="dark"] .period-card-link { background: #1a201b; border-color: var(--line); }
+  html[data-theme="dark"] .legacy-preview p, html[data-theme="dark"] .compare-column p { color: #cdd2cb; }
+  html[data-theme="dark"] .vocab-group-btn { background: rgba(31,38,32,.82); border-color: var(--line); color: var(--muted); }
+  html[data-theme="dark"] .vocab-toolbar { background: rgba(25,31,26,.78); border-color: var(--line); }
+  html[data-theme="dark"] .vocab-toolbar-actions button { background: #202721; border-color: var(--line); color: var(--muted); }
+  html[data-theme="dark"] .vocab-card { background: rgba(29,35,30,.84); border-color: rgba(82,95,84,.7); }
+  html[data-theme="dark"] .vocab-card.revealed { background: linear-gradient(135deg,rgba(52,40,63,.88),rgba(29,35,30,.9)); border-color: #665278; }
+  html[data-theme="dark"] .vocab-card-index { color: #8b948b; }
+  html[data-theme="dark"] .vocab-cn { color: #aeb6ac; }
   @media (max-width: 1180px) { .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .study-grid { grid-template-columns: minmax(0,1fr) 270px; } }
   @media (max-width: 940px) {
     .layout { display: block; width: min(100% - 28px,980px); margin-top: 16px; }
@@ -548,6 +676,9 @@
     .stats-row { grid-template-columns: repeat(2,1fr); gap: 8px; margin-bottom: 27px; } .stat-card { padding: 13px 14px; } .stat-card strong { font-size: 22px; }
     .library-head { align-items: stretch; flex-direction: column; } .library-tools { width: 100%; } .search-input { width: 100%; }
     .card-grid { grid-template-columns: 1fr; } .topic-card { min-height: 190px; }
+    .vocab-intro { align-items: flex-start; flex-direction: column; } .vocab-intro-stat { width: 100%; }
+    .vocab-grid { grid-template-columns: 1fr; } .vocab-toolbar { align-items: flex-start; flex-direction: column; }
+    .theme-toggle { min-width: 36px; } .theme-toggle .theme-label { display: none; } .theme-toggle .theme-icon { margin-right: 0; }
     .study-top { align-items: flex-start; } .study-top h2 { font-size: 21px; }
     .study-nav .btn span { display: none; } .study-nav .btn { min-width: 36px; width: 36px; padding: 8px; }
     .study-toolbar { top: 73px; overflow-x: auto; align-items: flex-start; } .mode-switch { flex: 0 0 auto; } .toolbar-actions { flex: 0 0 auto; } .tool-btn { padding: 7px 6px; }
@@ -595,6 +726,7 @@
   </div>
   <div class="top-actions">
     <span class="date-label" id="dateLabel"></span>
+    <button class="btn theme-toggle" id="themeToggle" aria-label="切换夜间模式"><span class="theme-icon">☾</span><span class="theme-label">夜间</span></button>
     <button class="btn btn-add-content" id="addContentBtn" aria-label="添加背诵内容"><span class="add-content-long">＋ 添加内容</span><span class="add-content-short">＋ 添加</span></button>
     <button class="btn" id="randomTop">随机抽背</button>
     <button class="btn btn-primary" id="todayTop">今日计划</button>
@@ -617,6 +749,7 @@
       <button class="legacy-archive-btn" id="oldTemplatesBtn">查看旧版政治模板存档</button>
       <button class="nav-item" data-deck-filter="ux">用户研究 <span class="nav-count">25</span></button>
       <button class="nav-item" data-deck-filter="english">英语作文 <span class="nav-count">6</span></button>
+      <button class="nav-item" data-deck-filter="vocab">作文词汇 <span class="nav-count">111</span></button>
       <button class="nav-item" data-deck-filter="designhistory">设计史 <span class="nav-count">37</span></button>
       <button class="nav-item" data-deck-filter="custom">我的内容 <span class="nav-count">0</span></button>
 
@@ -1934,6 +2067,524 @@ const ENGLISH_CARDS = [
 
 
 
+const VOCAB_GROUPS = [
+  {
+    "id": "life",
+    "title": "人生哲理 / 精神",
+    "note": "心态、品格、行动与抗压表达",
+    "entries": [
+      {
+        "en": "anxiety / worry / mental health",
+        "cn": "焦虑 / 担忧 / 心理健康"
+      },
+      {
+        "en": "happiness / contentment / optimism / confidence / attitude",
+        "cn": "幸福 / 知足 / 乐观 / 自信 / 态度"
+      },
+      {
+        "en": "resilience",
+        "cn": "心理韧性；恢复力"
+      },
+      {
+        "en": "self-acceptance",
+        "cn": "自我接纳"
+      },
+      {
+        "en": "avoid meaningless struggle",
+        "cn": "避免无意义的消耗"
+      },
+      {
+        "en": "target / aim / goal",
+        "cn": "目标 / 目的 / 目标"
+      },
+      {
+        "en": "illusion / fantasy",
+        "cn": "幻想 / 空想"
+      },
+      {
+        "en": "action",
+        "cn": "行动"
+      },
+      {
+        "en": "step by step",
+        "cn": "一步一步地；循序渐进"
+      },
+      {
+        "en": "modesty / pride",
+        "cn": "谦虚 / 骄傲、自豪"
+      },
+      {
+        "en": "integrity / honesty",
+        "cn": "诚信、正直 / 诚实"
+      },
+      {
+        "en": "crisis of faith / trust crisis",
+        "cn": "信仰危机 / 信任危机"
+      },
+      {
+        "en": "self-discipline / regulation",
+        "cn": "自律 / 规范、自我调节"
+      },
+      {
+        "en": "self-reliance / self-dependence",
+        "cn": "自立、依靠自己 / 自主、独立"
+      },
+      {
+        "en": "diligence / endeavor / serious / earnest",
+        "cn": "勤奋 / 努力 / 认真的 / 诚挚认真的"
+      },
+      {
+        "en": "curiosity / eager to know",
+        "cn": "好奇心 / 渴望了解"
+      },
+      {
+        "en": "adversity / frustration / failures",
+        "cn": "逆境 / 挫折 / 失败"
+      },
+      {
+        "en": "difficulties / challenges / stress",
+        "cn": "困难 / 挑战 / 压力"
+      },
+      {
+        "en": "perseverance / patience",
+        "cn": "坚持不懈 / 耐心"
+      },
+      {
+        "en": "more haste, less speed",
+        "cn": "欲速则不达"
+      },
+      {
+        "en": "teamwork / cooperation",
+        "cn": "团队合作 / 合作"
+      },
+      {
+        "en": "habit / custom / usual practice",
+        "cn": "习惯 / 习俗 / 惯常做法"
+      },
+      {
+        "en": "conscience / kindness / goodness / virtue",
+        "cn": "良知 / 善良 / 美德 / 美德、品德"
+      }
+    ]
+  },
+  {
+    "id": "learning",
+    "title": "知识 / 学习 / 职业",
+    "note": "读书学习、考研深造与职业选择",
+    "entries": [
+      {
+        "en": "lifelong learning / further study",
+        "cn": "终身学习 / 继续深造、进修"
+      },
+      {
+        "en": "knowledge / reskilling",
+        "cn": "知识 / 技能重塑、再培训"
+      },
+      {
+        "en": "e-book / traditional books",
+        "cn": "电子书 / 传统书籍"
+      },
+      {
+        "en": "bachelor degree",
+        "cn": "本科学位"
+      },
+      {
+        "en": "postgraduate degree",
+        "cn": "研究生学位"
+      },
+      {
+        "en": "high school education",
+        "cn": "高中教育；高中学历"
+      },
+      {
+        "en": "independent study / autonomic learning",
+        "cn": "自主学习 / 自主学习"
+      },
+      {
+        "en": "social practice",
+        "cn": "社会实践"
+      },
+      {
+        "en": "extracurricular activities",
+        "cn": "课外活动"
+      },
+      {
+        "en": "flexible employment",
+        "cn": "灵活就业"
+      },
+      {
+        "en": "unemployment",
+        "cn": "失业"
+      },
+      {
+        "en": "attend the national postgraduate entrance exam",
+        "cn": "参加全国硕士研究生招生考试"
+      },
+      {
+        "en": "start a business",
+        "cn": "创业"
+      },
+      {
+        "en": "interest and reality",
+        "cn": "兴趣与现实"
+      },
+      {
+        "en": "factors to consider when choosing a career",
+        "cn": "选择职业时应考虑的因素"
+      },
+      {
+        "en": "personal interest / salary and income / future development",
+        "cn": "个人兴趣 / 薪资与收入 / 未来发展"
+      },
+      {
+        "en": "working environment / your own strengths",
+        "cn": "工作环境 / 自身优势"
+      },
+      {
+        "en": "diversified career paths",
+        "cn": "多元化职业路径"
+      }
+    ]
+  },
+  {
+    "id": "environment",
+    "title": "环保 / 新能源 / 生态",
+    "note": "环境治理、新能源汽车、外卖快递与可持续",
+    "entries": [
+      {
+        "en": "environmental contamination / deterioration",
+        "cn": "环境污染 / 环境恶化"
+      },
+      {
+        "en": "garbage classification",
+        "cn": "垃圾分类"
+      },
+      {
+        "en": "live an environmentally friendly lifestyle",
+        "cn": "过环保的生活方式"
+      },
+      {
+        "en": "fossil fuels (coal, oil, gas)",
+        "cn": "化石燃料（煤、石油、天然气）"
+      },
+      {
+        "en": "renewable sources / alternative energy",
+        "cn": "可再生能源 / 替代能源"
+      },
+      {
+        "en": "new energy vehicles",
+        "cn": "新能源汽车"
+      },
+      {
+        "en": "environmentally friendly",
+        "cn": "环保的；对环境友好的"
+      },
+      {
+        "en": "gasoline-powered vehicle",
+        "cn": "燃油汽车"
+      },
+      {
+        "en": "exhaust emissions",
+        "cn": "尾气排放"
+      },
+      {
+        "en": "take-out foods / delivery personnel",
+        "cn": "外卖食品 / 外卖配送人员"
+      },
+      {
+        "en": "delivery / courier",
+        "cn": "配送、快递 / 快递员"
+      },
+      {
+        "en": "fast food box",
+        "cn": "快餐盒"
+      },
+      {
+        "en": "ecological balance / ecological protection",
+        "cn": "生态平衡 / 生态保护"
+      },
+      {
+        "en": "wildlife / land / community",
+        "cn": "野生动物 / 土地 / 社区、生态群落"
+      },
+      {
+        "en": "keep the balance of nature",
+        "cn": "保持自然平衡"
+      },
+      {
+        "en": "sustainability",
+        "cn": "可持续性"
+      }
+    ]
+  },
+  {
+    "id": "aging",
+    "title": "老龄化 / 人口",
+    "note": "社会保障、养老与人口结构",
+    "entries": [
+      {
+        "en": "social security / medical care",
+        "cn": "社会保障 / 医疗保障"
+      },
+      {
+        "en": "population explosion",
+        "cn": "人口爆炸；人口激增"
+      },
+      {
+        "en": "the aging problems",
+        "cn": "老龄化问题"
+      },
+      {
+        "en": "population census",
+        "cn": "人口普查"
+      },
+      {
+        "en": "male-female gap",
+        "cn": "男女差距"
+      },
+      {
+        "en": "elderly education",
+        "cn": "老年教育"
+      }
+    ]
+  },
+  {
+    "id": "internet",
+    "title": "网络 / 教育 / 消费",
+    "note": "网络生活、在线教育、直播与电商",
+    "entries": [
+      {
+        "en": "surfing the Internet",
+        "cn": "上网；浏览互联网"
+      },
+      {
+        "en": "virtual life / real world",
+        "cn": "虚拟生活 / 现实世界"
+      },
+      {
+        "en": "short videos",
+        "cn": "短视频"
+      },
+      {
+        "en": "immediate satisfaction",
+        "cn": "即时满足"
+      },
+      {
+        "en": "indulge in the network / be addicted to the network",
+        "cn": "沉溺于网络 / 网络成瘾"
+      },
+      {
+        "en": "junk message / Internet fraud",
+        "cn": "垃圾短信 / 网络诈骗"
+      },
+      {
+        "en": "misleading online information",
+        "cn": "网络虚假信息；误导性网络信息"
+      },
+      {
+        "en": "online learning / courses",
+        "cn": "在线学习 / 在线课程"
+      },
+      {
+        "en": "offline education industry",
+        "cn": "线下教育行业"
+      },
+      {
+        "en": "live streaming / livestreaming economy",
+        "cn": "直播 / 直播经济"
+      },
+      {
+        "en": "online influencer / fan economy",
+        "cn": "网红 / 粉丝经济"
+      },
+      {
+        "en": "influencer marketing / electronic commerce",
+        "cn": "网红营销 / 电子商务"
+      },
+      {
+        "en": "developing the real economy",
+        "cn": "发展实体经济"
+      },
+      {
+        "en": "physical stores / online shops",
+        "cn": "实体店 / 网店"
+      },
+      {
+        "en": "online shopping platform",
+        "cn": "网络购物平台"
+      }
+    ]
+  },
+  {
+    "id": "ethics",
+    "title": "社会公德 / 文明行为",
+    "note": "公德、节约与社会责任",
+    "entries": [
+      {
+        "en": "social morals / ethics",
+        "cn": "社会公德 / 社会伦理"
+      },
+      {
+        "en": "undesirable actions",
+        "cn": "不良行为"
+      },
+      {
+        "en": "Walk your dog on a leash",
+        "cn": "牵狗绳遛狗"
+      },
+      {
+        "en": "moral kidnapping",
+        "cn": "道德绑架"
+      },
+      {
+        "en": "economical practice / thrift",
+        "cn": "节约行为 / 节俭"
+      },
+      {
+        "en": "Empty Plate Campaign",
+        "cn": "“光盘行动”"
+      }
+    ]
+  },
+  {
+    "id": "technology",
+    "title": "科技创新",
+    "note": "创新、知识产权与人工智能",
+    "entries": [
+      {
+        "en": "creation / technology / innovation",
+        "cn": "创造 / 科技 / 创新"
+      },
+      {
+        "en": "outdated / up-to-date",
+        "cn": "过时的 / 最新的、现代的"
+      },
+      {
+        "en": "patent",
+        "cn": "专利"
+      },
+      {
+        "en": "AI: artificial intelligence",
+        "cn": "人工智能"
+      }
+    ]
+  },
+  {
+    "id": "education",
+    "title": "青少年教育 / 身心健康",
+    "note": "亲子陪伴、身体素质与心理问题",
+    "entries": [
+      {
+        "en": "children education",
+        "cn": "儿童教育"
+      },
+      {
+        "en": "Mere physical presence cannot bring about heartfelt companionship",
+        "cn": "仅仅身体在场并不能带来真正的心灵陪伴"
+      },
+      {
+        "en": "spiritual nourishment",
+        "cn": "精神滋养"
+      },
+      {
+        "en": "mental health / physical health",
+        "cn": "心理健康 / 身体健康"
+      },
+      {
+        "en": "fitness",
+        "cn": "健康；体能"
+      },
+      {
+        "en": "obesity / Internet addicts",
+        "cn": "肥胖 / 网瘾者"
+      },
+      {
+        "en": "depression / shortsightedness / suicide",
+        "cn": "抑郁 / 近视 / 自杀"
+      }
+    ]
+  },
+  {
+    "id": "culture",
+    "title": "传统文化 / 跨文化",
+    "note": "文化传承、数字活化与文化交流",
+    "entries": [
+      {
+        "en": "pass down / carry forward / preserve cultural heritage",
+        "cn": "传承 / 弘扬 / 保护文化遗产"
+      },
+      {
+        "en": "traditional Chinese culture / cultural remains",
+        "cn": "中国传统文化 / 文化遗存"
+      },
+      {
+        "en": "the transmission of traditional Chinese culture remains crucial / digital revitalization",
+        "cn": "中国传统文化的传承至关重要 / 数字化振兴、数字活化"
+      },
+      {
+        "en": "the inheritance of traditional Chinese culture remains crucial",
+        "cn": "中国传统文化的继承至关重要"
+      },
+      {
+        "en": "cross-cultural communication",
+        "cn": "跨文化交流"
+      }
+    ]
+  },
+  {
+    "id": "livelihood",
+    "title": "民生 / 万能表达",
+    "note": "全民健康、食品安全与生活水平提升",
+    "entries": [
+      {
+        "en": "national fitness",
+        "cn": "全民健身"
+      },
+      {
+        "en": "physical health / chronic diseases",
+        "cn": "身体健康 / 慢性病"
+      },
+      {
+        "en": "mental health: sleep disturbances / happiness / sense of well-being",
+        "cn": "心理健康：睡眠障碍 / 幸福感 / 幸福感"
+      },
+      {
+        "en": "food safety / security",
+        "cn": "食品安全"
+      },
+      {
+        "en": "People's standard of living, in the past few decades, has seen significant improvement.",
+        "cn": "过去几十年，人们的生活水平显著提高。"
+      },
+      {
+        "en": "Living standards of people have risen dramatically over the past few decades.",
+        "cn": "过去几十年，人们的生活水平大幅提升。"
+      },
+      {
+        "en": "There has been a substantial enhancement in the people's living standards over the past decades.",
+        "cn": "过去几十年，人们的生活水平得到了显著改善。"
+      },
+      {
+        "en": "Nowadays, people are living a more prosperous and happy life.",
+        "cn": "如今，人们过上了更加富裕幸福的生活。"
+      },
+      {
+        "en": "The more developed the economy is, the happier and more stable people's lives will be.",
+        "cn": "经济越发达，人们的生活就越幸福、越稳定。"
+      },
+      {
+        "en": "With the improvement of people's living standard, they enjoy a better quality of life.",
+        "cn": "随着生活水平提高，人们享受着更高质量的生活。"
+      },
+      {
+        "en": "People's living standards have been improved, and a better life has been achieved recently.",
+        "cn": "人们的生活水平得到提高，近来过上了更好的生活。"
+      }
+    ]
+  }
+];
+VOCAB_GROUPS.forEach(group => group.entries.forEach((entry, index) => { entry.key = group.id + ":" + index; entry.groupId = group.id; entry.groupTitle = group.title; }));
+const VOCAB_ENTRIES = VOCAB_GROUPS.flatMap(group => group.entries);
 DATA.push({
   id: "english",
   short: "英语作文",
@@ -5108,7 +5759,7 @@ function rebuildCatalog() {
   })));
   CARD_MAP = new Map(ALL_CARDS.map(card => [card.id, card]));
 }
-let view = {  deckFilter: "all", statusFilter: "all", search: "", currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false,
+let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false,
   maskRevealed: false, revealedBlanks: new Set(), historyRevealed: new Set(), mindMapCollapsed: new Set(), pendingAnnotation: null, dictationResult: null, dictationStarted: false,
   dictationTimerStartedAt: null, dictationTimerAccumulated: 0, dictationTimerRunning: false, dictationTimerInterval: null,
   timerRunning: true, timerStartedAt: null,
@@ -5915,6 +6566,60 @@ function renderHistoryOverview() {
   if (view.deckFilter === "ux") return `<section class="history-overview">${userResearchWorkflowHtml()}${userResearchMindMapHtml()}</section>`;
   return "";
 }
+function getFilteredVocabGroups() {
+  const query = view.search.trim().toLowerCase();
+  return VOCAB_GROUPS.map(group => {
+    if (!query && view.vocabGroup !== "all" && view.vocabGroup !== group.id) return null;
+    const entries = group.entries.filter(entry => !query || entry.en.toLowerCase().includes(query) || entry.cn.toLowerCase().includes(query));
+    return entries.length ? { ...group, entries } : null;
+  }).filter(Boolean);
+}
+function renderVocabModule() {
+  const groups = getFilteredVocabGroups();
+  const visibleCount = groups.reduce((sum, group) => sum + group.entries.length, 0);
+  const groupButtons = `<button class="vocab-group-btn${view.vocabGroup === "all" ? " active" : ""}" data-vocab-group="all">全部 ${VOCAB_ENTRIES.length}</button>` + VOCAB_GROUPS.map(group => `<button class="vocab-group-btn${view.vocabGroup === group.id ? " active" : ""}" data-vocab-group="${group.id}">${escapeHtml(group.title)} ${group.entries.length}</button>`).join("");
+  const sections = groups.map(group => {
+    const cards = group.entries.map(entry => {
+      const revealed = view.vocabRevealed.has(entry.key);
+      const number = VOCAB_ENTRIES.findIndex(item => item.key === entry.key) + 1;
+      return `<button class="vocab-card${revealed ? " revealed" : ""}" data-vocab-key="${entry.key}" data-vocab-answer="${escapeHtml(entry.cn)}" aria-expanded="${String(revealed)}"><span class="vocab-card-top"><span class="vocab-card-index">NO. ${String(number).padStart(3,"0")}</span><span class="vocab-card-state">${revealed ? "中文释义" : "点击揭晓"}</span></span><span class="vocab-en">${escapeHtml(entry.en)}</span><span class="vocab-cn">${revealed ? escapeHtml(entry.cn) : "点击显示中文"}</span></button>`;
+    }).join("");
+    return `<section class="vocab-section"><div class="vocab-section-head"><h4>${escapeHtml(group.title)}</h4><p>${escapeHtml(group.note)}</p><span>${group.entries.length} 个词条</span></div><div class="vocab-grid">${cards}</div></section>`;
+  }).join("");
+  return `<section class="vocab-module"><div class="vocab-intro"><div class="vocab-intro-copy"><div class="vocab-kicker">VOCABULARY BANK</div><h3>英语作文必备单词与词组</h3><p>按原资料整理为人生哲理、学习就业、环保、网络、文化、民生与万能表达等专题。点击任意词卡揭晓中文，支持按分类或关键词快速检索。</p></div><div class="vocab-intro-stat"><strong>${VOCAB_ENTRIES.length}</strong><span>WORDS & PHRASES</span></div></div><div class="vocab-group-filter">${groupButtons}</div><div class="vocab-toolbar"><span class="vocab-result">当前显示 ${visibleCount} 个词条 · 点击卡片显示或隐藏中文</span><div class="vocab-toolbar-actions"><button data-vocab-action="reveal">全部揭晓</button><button data-vocab-action="recover">重新遮盖</button></div></div>${sections || '<div class="vocab-empty">没有找到匹配的单词或词组，换个关键词试试。</div>'}</section>`;
+}
+function setVocabCardState(button, revealed) {
+  if (!button) return;
+  const key = button.dataset.vocabKey;
+  if (revealed) view.vocabRevealed.add(key); else view.vocabRevealed.delete(key);
+  button.classList.toggle("revealed", revealed);
+  button.setAttribute("aria-expanded", String(revealed));
+  const state = button.querySelector(".vocab-card-state");
+  const answer = button.querySelector(".vocab-cn");
+  if (state) state.textContent = revealed ? "中文释义" : "点击揭晓";
+  if (answer) answer.textContent = revealed ? button.dataset.vocabAnswer : "点击显示中文";
+}
+function setVisibleVocabState(revealed) {
+  document.querySelectorAll("[data-vocab-key]").forEach(button => setVocabCardState(button, revealed));
+}
+function applyTheme(theme) {
+  const resolved = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = resolved;
+  const button = document.getElementById("themeToggle");
+  if (button) {
+    button.querySelector(".theme-icon").textContent = resolved === "dark" ? "☀" : "☾";
+    button.querySelector(".theme-label").textContent = resolved === "dark" ? "日间" : "夜间";
+    button.setAttribute("aria-label", resolved === "dark" ? "切换日间模式" : "切换夜间模式");
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", resolved === "dark" ? "#121612" : "#202721");
+}
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("duoke-theme", next); } catch (error) {}
+  toast(next === "dark" ? "已切换到夜间模式" : "已切换到日间模式");
+}
 function renderDashboard() {
   const today = ensureToday();
   const counts = { new: 0, fuzzy: 0, mastered: 0 };
@@ -5934,6 +6639,15 @@ function renderDashboard() {
   document.getElementById("heroProgressNote").textContent = dailyProgress >= DAILY_GOAL ? "今日目标已完成，继续保持" : `还差 ${DAILY_GOAL - dailyProgress} 篇完成今日目标`;
   document.getElementById("librarySub").textContent = `共 ${ALL_CARDS.length} 篇 · 已掌握 ${counts.mastered} 篇 · 今日已背 ${reviewed.size} 篇`;
   const sections = document.getElementById("deckSections");
+  const isVocab = view.deckFilter === "vocab";
+  document.getElementById("statusFilter").classList.toggle("hidden", isVocab);
+  document.getElementById("searchInput").placeholder = isVocab ? "搜索单词、词组或中文释义" : "搜索主题或关键词";
+  if (isVocab) {
+    document.getElementById("librarySub").textContent = `共 ${VOCAB_ENTRIES.length} 个必备单词与词组 · 点击词卡揭晓中文释义`;
+    sections.innerHTML = renderVocabModule();
+    return;
+  }
+  document.getElementById("statusFilter").classList.remove("hidden");
   const visibleCount = ALL_CARDS.filter(cardMatches).length;
   if (!visibleCount) {
     sections.innerHTML = `<div class="empty-state"><strong>没有找到匹配的模板</strong>换一个关键词，或把状态筛选切回“全部状态”。</div>`;
@@ -6417,6 +7131,12 @@ document.addEventListener("click", event => {
   const englishWord = event.target.closest("[data-english-word]");
   if (englishWord) { showWordPopover(englishWord); return; }
   hideWordPopover();
+  const vocabGroupBtn = event.target.closest("[data-vocab-group]");
+  if (vocabGroupBtn) { view.vocabGroup = vocabGroupBtn.dataset.vocabGroup; renderDashboard(); return; }
+  const vocabAction = event.target.closest("[data-vocab-action]");
+  if (vocabAction) { setVisibleVocabState(vocabAction.dataset.vocabAction === "reveal"); return; }
+  const vocabCard = event.target.closest("[data-vocab-key]");
+  if (vocabCard) { setVocabCardState(vocabCard, !view.vocabRevealed.has(vocabCard.dataset.vocabKey)); return; }
   const legacyCardBtn = event.target.closest("[data-legacy-card]");
   if (legacyCardBtn) { showLegacyCard(legacyCardBtn.dataset.legacyCard); return; }
   if (event.target.closest("#legacyBackBtn")) { renderLegacyList(); return; }
@@ -6475,6 +7195,7 @@ document.addEventListener("click", event => {
   if (deckBtn) {
     const wasStudying = !document.getElementById("studyView").classList.contains("hidden");
     view.deckFilter = deckBtn.dataset.deckFilter;
+    if (view.deckFilter === "vocab") view.vocabGroup = "all";
     view.search = "";
     view.statusFilter = "all";
     const searchInput = document.getElementById("searchInput");
@@ -6486,6 +7207,7 @@ document.addEventListener("click", event => {
       toast("已跳转到对应分类题库");
     } else {
       renderDashboard();
+      requestAnimationFrame(() => document.getElementById("libraryHead")?.scrollIntoView({ block: "start", behavior: "smooth" }));
     }
     return;
   }
@@ -6558,6 +7280,7 @@ document.getElementById("copyBtn").addEventListener("click", copyCard);
 document.getElementById("translationBtn").addEventListener("click", toggleTranslation);
 document.getElementById("printBtn").addEventListener("click", () => window.print());
 document.getElementById("timerToggle").addEventListener("click", toggleTimer);
+document.getElementById("themeToggle").addEventListener("click", toggleTheme);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !document.getElementById("wordPopover").classList.contains("hidden")) { hideWordPopover(); return; }
   if (event.key === "Escape" && !document.getElementById("periodModal").classList.contains("hidden")) { closePeriodModal(); return; }
@@ -6741,24 +7464,26 @@ function deleteCustomCard(cardId) {
 }
 function syncCatalogMeta() {
   const counts = Object.fromEntries(DATA.map(deck => [deck.id, deck.cards.length]));
+  counts.vocab = VOCAB_ENTRIES.length;
   const politicsCount = ["mayuan", "sishu", "mzsg", "newthought", "policy"].reduce((sum, id) => sum + (counts[id] || 0), 0);
   const uxCount = counts.ux || 0;
   const englishCount = counts.english || 0;
   const historyCount = counts.designhistory || 0;
-  document.getElementById("brandSub").textContent = `政治 ${politicsCount} 篇 · 用户研究 ${uxCount} 篇 · 英语作文 ${englishCount} 篇 · 设计史 ${historyCount} 篇 · 共 ${ALL_CARDS.length} 篇`;
-  document.getElementById("heroLead").textContent = `把政治分析题、用户研究、英语作文与设计史核心拆成“触发词 → 答题骨架 → 完整表述”。先看提示复述，再揭晓对照，最后给自己评级。`;
-  document.getElementById("sideTotal").textContent = `${ALL_CARDS.length} 篇`;
+  document.getElementById("brandSub").textContent = `政治 ${politicsCount} 篇 · 用户研究 ${uxCount} 篇 · 英语作文 ${englishCount} 篇 · 作文词汇 ${VOCAB_ENTRIES.length} 个 · 设计史 ${historyCount} 篇 · 共 ${ALL_CARDS.length} 篇`;
+  document.getElementById("heroLead").textContent = `把政治分析题、用户研究、英语作文、作文词汇与设计史核心拆成“触发词 → 答题骨架 → 完整表述”。先看提示复述，再揭晓对照，最后给自己评级。`;
+  document.getElementById("sideTotal").textContent = `${ALL_CARDS.length} 篇 · ${VOCAB_ENTRIES.length} 词`;
   document.querySelector(".hero").dataset.count = String(ALL_CARDS.length);
   document.querySelector('[data-deck-filter="all"] .nav-count').textContent = String(ALL_CARDS.length);
   const politicsBadge = document.querySelector('[data-deck-filter="politics"] .nav-count');
   if (politicsBadge) politicsBadge.textContent = String((counts.mayuan || 0) + (counts.sishu || 0) + (counts.mzsg || 0) + (counts.newthought || 0) + (counts.policy || 0));
-  ["mayuan", "sishu", "mzsg", "newthought", "policy", "ux", "english", "designhistory", "custom"].forEach(id => {
+  ["mayuan", "sishu", "mzsg", "newthought", "policy", "ux", "english", "vocab", "designhistory", "custom"].forEach(id => {
     const badge = document.querySelector(`[data-deck-filter="${id}"] .nav-count`);
     if (badge) badge.textContent = String(counts[id] || 0);
   });
 }
 function init() {
   ensureToday();
+  applyTheme(document.documentElement.dataset.theme || "light");
   const formatter = new Intl.DateTimeFormat("zh-CN",{ month:"long", day:"numeric", weekday:"long" });
   document.getElementById("dateLabel").textContent = formatter.format(new Date());
   syncCatalogMeta();
