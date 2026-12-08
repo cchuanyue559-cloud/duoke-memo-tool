@@ -233,6 +233,65 @@
   .card-open:hover { text-decoration: underline; text-underline-offset: 4px; }
   .empty-state { padding: 50px 20px; text-align: center; border: 1px dashed var(--line-strong); border-radius: 16px; color: var(--muted); background: rgba(255,255,255,.25); }
   .empty-state strong { display: block; margin-bottom: 7px; color: var(--ink); font-family: var(--serif); font-size: 19px; }
+  .nav-subitem.active[data-deck-filter="designatlas"] { color: var(--history); background: var(--history-soft); border-color: #bfd7cf; }
+  .history-atlas-entry { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 15px; padding: 17px 19px; border: 1px solid #bad2ca; border-radius: 14px; background: linear-gradient(120deg,rgba(225,237,232,.9),rgba(255,253,248,.62)); }
+  .history-atlas-entry strong { display: block; margin-bottom: 4px; color: var(--history); font-family: var(--serif); font-size: 17px; }
+  .history-atlas-entry p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+  .atlas-launch-btn { flex: 0 0 auto; padding: 8px 12px; border: 1px solid var(--history); border-radius: 8px; background: var(--history); color: #fff; font-size: 10px; font-weight: 700; }
+  .atlas-launch-btn:hover { background: #31584f; }
+  .history-atlas { display: grid; gap: 14px; }
+  .atlas-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 20px; padding: 24px 26px; border-radius: 18px; background: linear-gradient(135deg,#233c35,#3f675d 62%,#587d72); color: #fff; box-shadow: 0 20px 48px rgba(46,82,72,.17); }
+  .atlas-hero::after { content: "37"; position: absolute; right: 180px; bottom: -50px; color: rgba(255,255,255,.055); font-family: Georgia,serif; font-size: 170px; line-height: 1; }
+  .atlas-hero-copy { position: relative; z-index: 1; }
+  .atlas-kicker { color: #bcd8cf; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
+  .atlas-hero h3 { margin: 5px 0 7px; font-family: var(--serif); font-size: 27px; letter-spacing: .04em; }
+  .atlas-hero p { max-width: 720px; margin: 0; color: #d2e2dc; font-size: 11px; line-height: 1.8; }
+  .atlas-stats { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3,86px); gap: 7px; }
+  .atlas-stat { padding: 12px 9px; border: 1px solid rgba(255,255,255,.15); border-radius: 11px; background: rgba(255,255,255,.075); text-align: center; }
+  .atlas-stat strong { display: block; font-family: var(--serif); font-size: 21px; }
+  .atlas-stat span { color: #c4d8d1; font-size: 8px; }
+  .atlas-tabs { display: flex; gap: 7px; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,253,248,.55); }
+  .atlas-tab { flex: 1 1 0; padding: 9px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 10px; font-weight: 700; }
+  .atlas-tab.active { background: var(--card); color: var(--history); box-shadow: 0 4px 14px rgba(51,43,31,.08); }
+  .atlas-panel { padding: 18px; border: 1px solid rgba(199,187,168,.7); border-radius: 16px; background: rgba(255,253,248,.64); }
+  .atlas-timeline-layout { display: grid; grid-template-columns: minmax(250px,.78fr) minmax(0,1.22fr); gap: 16px; align-items: start; }
+  .atlas-period-list { position: relative; display: grid; gap: 7px; padding-left: 18px; }
+  .atlas-period-list::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 1px; background: #bfd3cc; }
+  .atlas-period-btn { position: relative; width: 100%; display: grid; grid-template-columns: 34px minmax(0,1fr) auto; align-items: center; gap: 9px; padding: 10px 11px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink); text-align: left; }
+  .atlas-period-btn::before { content: ""; position: absolute; left: -15px; top: 50%; width: 9px; height: 9px; border: 2px solid var(--history); border-radius: 50%; background: var(--paper); transform: translateY(-50%); }
+  .atlas-period-btn:hover { background: var(--history-soft); }
+  .atlas-period-btn.active { border-color: #b9d2ca; background: var(--history-soft); }
+  .atlas-period-num { color: var(--history); font-family: Georgia,serif; font-size: 11px; font-weight: 700; }
+  .atlas-period-copy strong { display: block; color: var(--history); font-size: 11px; }
+  .atlas-period-copy small { display: block; margin-top: 2px; color: var(--muted); font-size: 8px; }
+  .atlas-period-count { padding: 2px 6px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 8px; }
+  .atlas-period-detail { min-width: 0; padding: 18px; border: 1px solid #d4e2dd; border-radius: 13px; background: #f8fbf9; }
+  .atlas-detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .atlas-detail-head span { color: var(--history); font-size: 9px; font-weight: 700; letter-spacing: .08em; }
+  .atlas-detail-head h4 { margin: 3px 0 0; font-family: var(--serif); font-size: 20px; }
+  .atlas-detail-count { flex: 0 0 auto; padding: 4px 7px; border-radius: 999px; background: var(--history-soft); color: var(--history); font-size: 8px; }
+  .atlas-detail-summary { margin: 0 0 14px; color: var(--muted); font-size: 10px; line-height: 1.75; }
+  .atlas-topic-list { display: grid; gap: 7px; }
+  .atlas-topic-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 9px; align-items: center; padding: 10px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); text-align: left; }
+  .atlas-topic-card:hover { border-color: var(--history); transform: translateX(2px); }
+  .atlas-topic-card strong { display: block; font-family: var(--serif); font-size: 13px; }
+  .atlas-topic-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; line-height: 1.5; }
+  .atlas-topic-arrow { color: var(--history); font-size: 14px; }
+  .atlas-map-core { margin: 0 auto 14px; padding: 13px 18px; border-radius: 13px; background: linear-gradient(135deg,var(--history),#588176); color: #fff; text-align: center; }
+  .atlas-map-core strong { display: block; font-family: var(--serif); font-size: 17px; }
+  .atlas-map-core span { display: block; margin-top: 3px; color: rgba(255,255,255,.72); font-size: 8px; }
+  .atlas-map-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .atlas-map-branch { min-width: 0; padding: 13px; border: 1px solid #d6e3de; border-radius: 12px; background: #f8fbf9; }
+  .atlas-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .atlas-map-head strong { display: block; color: var(--history); font-size: 12px; }
+  .atlas-map-head p { margin: 3px 0 0; color: var(--muted); font-size: 8px; line-height: 1.5; }
+  .atlas-map-head span { flex: 0 0 auto; padding: 2px 6px; border-radius: 999px; background: var(--history-soft); color: var(--history); font-size: 8px; }
+  .atlas-map-nodes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .atlas-map-node { min-width: 0; padding: 8px 9px; border: 1px solid #d5e1dc; border-radius: 8px; background: #fff; color: var(--ink); text-align: left; }
+  .atlas-map-node:hover { border-color: var(--history); background: var(--history-soft); }
+  .atlas-map-node strong { display: block; color: var(--history); font-size: 9px; }
+  .atlas-map-node span { display: block; margin-top: 3px; color: var(--muted); font-size: 7px; line-height: 1.45; }
+  .atlas-empty { padding: 46px 18px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--muted); text-align: center; font-size: 11px; }
   .theme-toggle { min-width: 72px; }
   .theme-toggle .theme-icon { margin-right: 5px; color: var(--amber); }
   .vocab-module { display: grid; gap: 15px; }
@@ -650,6 +709,14 @@
   html[data-theme="dark"] .vocab-card.revealed { background: linear-gradient(135deg,rgba(52,40,63,.88),rgba(29,35,30,.9)); border-color: #665278; }
   html[data-theme="dark"] .vocab-card-index { color: #8b948b; }
   html[data-theme="dark"] .vocab-cn { color: #aeb6ac; }
+  html[data-theme="dark"] .history-atlas-entry { background: linear-gradient(120deg,rgba(32,58,51,.9),rgba(29,35,30,.72)); border-color: #3d5c52; }
+  html[data-theme="dark"] .atlas-tabs { background: rgba(25,31,26,.8); border-color: var(--line); }
+  html[data-theme="dark"] .atlas-tab.active { background: #202721; }
+  html[data-theme="dark"] .atlas-panel { background: rgba(25,31,26,.78); border-color: rgba(84,97,86,.72); }
+  html[data-theme="dark"] .atlas-period-btn::before { background: var(--paper); }
+  html[data-theme="dark"] .atlas-period-detail, html[data-theme="dark"] .atlas-map-branch { background: #18201b; border-color: #35483f; }
+  html[data-theme="dark"] .atlas-topic-card, html[data-theme="dark"] .atlas-map-node { background: #202721; border-color: #3b4b42; }
+  html[data-theme="dark"] .atlas-map-node:hover { background: var(--history-soft); }
   @media (max-width: 1180px) { .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .study-grid { grid-template-columns: minmax(0,1fr) 270px; } }
   @media (max-width: 940px) {
     .layout { display: block; width: min(100% - 28px,980px); margin-top: 16px; }
@@ -677,6 +744,10 @@
     .library-head { align-items: stretch; flex-direction: column; } .library-tools { width: 100%; } .search-input { width: 100%; }
     .card-grid { grid-template-columns: 1fr; } .topic-card { min-height: 190px; }
     .vocab-intro { align-items: flex-start; flex-direction: column; } .vocab-intro-stat { width: 100%; }
+    .history-atlas-entry { align-items: flex-start; flex-direction: column; }
+    .atlas-hero { grid-template-columns: 1fr; } .atlas-stats { width: 100%; grid-template-columns: repeat(3,1fr); }
+    .atlas-timeline-layout, .atlas-map-grid { grid-template-columns: 1fr; }
+    .atlas-panel { padding: 13px; } .atlas-map-nodes { grid-template-columns: 1fr; }
     .vocab-grid { grid-template-columns: 1fr; } .vocab-toolbar { align-items: flex-start; flex-direction: column; }
     .theme-toggle { min-width: 36px; } .theme-toggle .theme-label { display: none; } .theme-toggle .theme-icon { margin-right: 0; }
     .study-top { align-items: flex-start; } .study-top h2 { font-size: 21px; }
@@ -751,6 +822,7 @@
       <button class="nav-item" data-deck-filter="english">英语作文 <span class="nav-count">6</span></button>
       <button class="nav-item" data-deck-filter="vocab">作文词汇 <span class="nav-count">111</span></button>
       <button class="nav-item" data-deck-filter="designhistory">设计史 <span class="nav-count">37</span></button>
+      <div class="subdeck-nav" id="designSubnav"><button class="nav-subitem" data-deck-filter="designatlas">时间线图谱 <span class="nav-count">12</span></button></div>
       <button class="nav-item" data-deck-filter="custom">我的内容 <span class="nav-count">0</span></button>
 
     </nav>
@@ -5759,7 +5831,7 @@ function rebuildCatalog() {
   })));
   CARD_MAP = new Map(ALL_CARDS.map(card => [card.id, card]));
 }
-let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false,
+let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), historyAtlasTab: "timeline", historyAtlasPeriod: "court", currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false,
   maskRevealed: false, revealedBlanks: new Set(), historyRevealed: new Set(), mindMapCollapsed: new Set(), pendingAnnotation: null, dictationResult: null, dictationStarted: false,
   dictationTimerStartedAt: null, dictationTimerAccumulated: 0, dictationTimerRunning: false, dictationTimerInterval: null,
   timerRunning: true, timerStartedAt: null,
@@ -6512,29 +6584,29 @@ function renderMindMapBlock(config) {
   }).join("");
   return `<div class="history-overview-block mindmap-block" data-mindmap-id="${config.id}"><div class="mindmap-head"><div><div class="overview-kicker">${config.kicker}</div><h3>${escapeHtml(config.title)}</h3></div><div class="mindmap-controls"><button class="mindmap-control-btn" data-mindmap-action="expand" data-mindmap-target="${config.id}">全部展开</button><button class="mindmap-control-btn" data-mindmap-action="collapse" data-mindmap-target="${config.id}">全部收起</button></div></div><div class="mindmap-core"><strong>${escapeHtml(config.core)}</strong><span>${total} 个知识点 · 点击节点进入四维串记</span></div><div class="mindmap-branches">${branchHtml}</div><p class="overview-hint">先看分支关系，再点具体知识点回忆；同一分支可随时收起。</p></div>`;
 }
+const HISTORY_MAP_BRANCHES = [
+  ["theory", "设计思想与需求", "从人的需求到好设计原则", [["需求层次", "dh-maslow"], ["好设计原则", "dh-rams"]]],
+  ["court", "宫廷装饰风格", "从巴洛克奢华到新古典理性", [["巴洛克", "dh-baroque"], ["洛可可", "dh-rococo"], ["新古典主义", "dh-neoclassic"]]],
+  ["prelude", "现代设计先声", "机器生产暴露技术与艺术矛盾", [["水晶宫", "dh-crystal-palace"], ["工艺美术运动", "dh-arts-crafts"], ["约翰·拉斯金", "dh-ruskin"]]],
+  ["nouveau", "新艺术运动", "自然曲线与地域分支", [["新艺术运动", "dh-art-nouveau"], ["麦金托什", "dh-mackintosh"], ["安东尼·高迪", "dh-gaudi"], ["维也纳分离派", "dh-vienna"], ["维克多·霍塔", "dh-horta"]]],
+  ["organizations", "现代主义组织", "工业化、标准化与功能主义", [["现代主义运动", "dh-modernism"], ["德意志制造同盟", "dh-werkbund"], ["荷兰风格派", "dh-de-stijl"], ["俄国构成主义", "dh-constructivism"], ["芝加哥学派", "dh-chicago-school"]]],
+  ["masters", "现代主义大师", "机器美学、少即是多与设计教育", [["勒·柯布西耶", "dh-corbusier"], ["彼得·贝伦斯", "dh-behrens"], ["密斯", "dh-mies"], ["格罗皮乌斯", "dh-gropius"]]],
+  ["bauhaus", "包豪斯教育", "三大构成与工业化设计教育", [["伊顿与基础课", "dh-itten"], ["包豪斯", "dh-bauhaus"]]],
+  ["deco", "装饰艺术运动", "现代几何与奢华装饰并存", [["装饰艺术运动", "dh-art-deco"]]],
+  ["american", "美国工业设计", "商业、流线与人体尺度", [["雷蒙德·罗维", "dh-loewy"], ["流线型运动", "dh-streamline"], ["人体工程学", "dh-ergonomics"], ["有计划废止制", "dh-planned-obsolescence"]]],
+  ["postwar", "战后设计体系", "国际主义、减少主义与系统设计", [["国际主义风格", "dh-international-style"], ["乌尔姆设计学院", "dh-ulm"]]],
+  ["postmodern", "后现代多元设计", "反少则多、大众文化与技术审美", [["后现代主义", "dh-postmodernism"], ["波普艺术", "dh-pop-art"], ["高技派", "dh-high-tech"], ["孟菲斯集团", "dh-memphis"]]],
+  ["contemporary", "当代设计", "现代主义回归与北欧人文", [["新现代主义", "dh-neo-modernism"], ["斯堪的纳维亚设计", "dh-scandinavian"]]]
+];
 function historyMindMapHtml() {
   return renderMindMapBlock({
     id: "history",
     kicker: "KNOWLEDGE MAP",
     title: "设计史人物—运动—思想关系图",
     core: "现代设计史 · 37 个核心考点",
-    branches: [
-      ["theory", "设计思想与需求", "从人的需求到好设计原则", [["需求层次", "dh-maslow"], ["好设计原则", "dh-rams"]]],
-      ["court", "宫廷装饰风格", "从巴洛克奢华到新古典理性", [["巴洛克", "dh-baroque"], ["洛可可", "dh-rococo"], ["新古典主义", "dh-neoclassic"]]],
-      ["prelude", "现代设计先声", "机器生产暴露技术与艺术矛盾", [["水晶宫", "dh-crystal-palace"], ["工艺美术运动", "dh-arts-crafts"], ["约翰·拉斯金", "dh-ruskin"]]],
-      ["nouveau", "新艺术运动", "自然曲线与地域分支", [["新艺术运动", "dh-art-nouveau"], ["麦金托什", "dh-mackintosh"], ["安东尼·高迪", "dh-gaudi"], ["维也纳分离派", "dh-vienna"], ["维克多·霍塔", "dh-horta"]]],
-      ["organizations", "现代主义组织", "工业化、标准化与功能主义", [["现代主义运动", "dh-modernism"], ["德意志制造同盟", "dh-werkbund"], ["荷兰风格派", "dh-de-stijl"], ["俄国构成主义", "dh-constructivism"], ["芝加哥学派", "dh-chicago-school"]]],
-      ["masters", "现代主义大师", "机器美学、少即是多与设计教育", [["勒·柯布西耶", "dh-corbusier"], ["彼得·贝伦斯", "dh-behrens"], ["密斯", "dh-mies"], ["格罗皮乌斯", "dh-gropius"]]],
-      ["bauhaus", "包豪斯教育", "三大构成与工业化设计教育", [["伊顿与基础课", "dh-itten"], ["包豪斯", "dh-bauhaus"]]],
-      ["deco", "装饰艺术运动", "现代几何与奢华装饰并存", [["装饰艺术运动", "dh-art-deco"]]],
-      ["american", "美国工业设计", "商业、流线与人体尺度", [["雷蒙德·罗维", "dh-loewy"], ["流线型运动", "dh-streamline"], ["人体工程学", "dh-ergonomics"], ["有计划废止制", "dh-planned-obsolescence"]]],
-      ["postwar", "战后设计体系", "国际主义、减少主义与系统设计", [["国际主义风格", "dh-international-style"], ["乌尔姆设计学院", "dh-ulm"]]],
-      ["postmodern", "后现代多元设计", "反少则多、大众文化与技术审美", [["后现代主义", "dh-postmodernism"], ["波普艺术", "dh-pop-art"], ["高技派", "dh-high-tech"], ["孟菲斯集团", "dh-memphis"]]],
-      ["contemporary", "当代设计", "现代主义回归与北欧人文", [["新现代主义", "dh-neo-modernism"], ["斯堪的纳维亚设计", "dh-scandinavian"]]]
-    ]
+    branches: HISTORY_MAP_BRANCHES
   });
-}
-function userResearchWorkflowHtml() {
+}function userResearchWorkflowHtml() {
   const nodes = [
     ["01", "定义研究问题", "ux-ucd"],
     ["02", "选择研究方法", "ux-qual-quant"],
@@ -6562,7 +6634,7 @@ function userResearchMindMapHtml() {
   });
 }
 function renderHistoryOverview() {
-  if (view.deckFilter === "designhistory") return `<section class="history-overview">${historyTimelineHtml()}${historyMindMapHtml()}</section>`;
+  if (view.deckFilter === "designhistory") return `<div class="history-atlas-entry"><div><strong>设计史详细图谱</strong><p>进入全宽专区，查看纵向时间线、时期详情、完整关系导图与知识点定位。</p></div><button class="atlas-launch-btn" data-deck-filter="designatlas">打开详细图谱 →</button></div><section class="history-overview">${historyTimelineHtml()}${historyMindMapHtml()}</section>`;
   if (view.deckFilter === "ux") return `<section class="history-overview">${userResearchWorkflowHtml()}${userResearchMindMapHtml()}</section>`;
   return "";
 }
@@ -6620,6 +6692,50 @@ function toggleTheme() {
   try { localStorage.setItem("duoke-theme", next); } catch (error) {}
   toast(next === "dark" ? "已切换到夜间模式" : "已切换到日间模式");
 }
+function designCardMatchesSearch(card, query) {
+  if (!query) return true;
+  const haystack = [card.title, card.trigger, card.prompt, card.note, ...(card.tags || []), ...(card.keywords || []), card.history?.era || "", card.history?.people || "", card.history?.works || "", card.history?.contribution || ""].join(" ").toLowerCase();
+  return haystack.includes(query.toLowerCase());
+}
+function getAtlasPeriods() {
+  const query = view.search.trim();
+  return HISTORY_PERIODS.map(period => {
+    const periodMatches = !query || [period.time, period.title, period.summary].join(" ").toLowerCase().includes(query.toLowerCase());
+    const cards = period.cards.filter(id => periodMatches || designCardMatchesSearch(CARD_MAP.get(id), query));
+    return cards.length ? { ...period, cards } : null;
+  }).filter(Boolean);
+}
+function renderAtlasTimeline() {
+  const periods = getAtlasPeriods();
+  if (!periods.length) return `<div class="atlas-empty">没有找到匹配的设计史时期或知识点。</div>`;
+  let selected = periods.find(period => period.id === view.historyAtlasPeriod) || periods[0];
+  view.historyAtlasPeriod = selected.id;
+  const selectedCards = selected.cards.map(id => CARD_MAP.get(id)).filter(Boolean);
+  return `<div class="atlas-timeline-layout"><div class="atlas-period-list">${periods.map(period => {
+    const original = HISTORY_PERIODS.find(item => item.id === period.id);
+    const index = HISTORY_PERIODS.findIndex(item => item.id === period.id) + 1;
+    return `<button class="atlas-period-btn${period.id === selected.id ? " active" : ""}" data-history-atlas-period="${period.id}"><span class="atlas-period-num">${String(index).padStart(2,"0")}</span><span class="atlas-period-copy"><strong>${escapeHtml(period.title)}</strong><small>${escapeHtml(period.time)}</small></span><span class="atlas-period-count">${period.cards.length}/${original?.cards.length || period.cards.length}</span></button>`;
+  }).join("")}</div><aside class="atlas-period-detail"><div class="atlas-detail-head"><div><span>${escapeHtml(selected.time)}</span><h4>${escapeHtml(selected.title)}</h4></div><span class="atlas-detail-count">${selectedCards.length} 个知识点</span></div><p class="atlas-detail-summary">${escapeHtml(selected.summary)}</p><div class="atlas-topic-list">${selectedCards.map(card => `<button class="atlas-topic-card" data-history-jump="${card.id}"><span><strong>${escapeHtml(card.title)}</strong><small>${escapeHtml(card.trigger)}</small></span><span class="atlas-topic-arrow">→</span></button>`).join("")}</div></aside></div>`;
+}
+function getAtlasBranches() {
+  const query = view.search.trim().toLowerCase();
+  return HISTORY_MAP_BRANCHES.map(([id, title, relation, items]) => {
+    const branchMatches = !query || `${title} ${relation}`.toLowerCase().includes(query);
+    const visibleItems = items.filter(([label, cardId]) => branchMatches || label.toLowerCase().includes(query) || designCardMatchesSearch(CARD_MAP.get(cardId), query));
+    return visibleItems.length ? { id, title, relation, items: visibleItems } : null;
+  }).filter(Boolean);
+}
+function renderAtlasMindMap() {
+  const branches = getAtlasBranches();
+  if (!branches.length) return `<div class="atlas-empty">没有找到匹配的导图分支或知识点。</div>`;
+  return `<div class="atlas-map-core"><strong>现代设计史 · 人物 / 运动 / 思想 / 作品</strong><span>${HISTORY_MAP_BRANCHES.length} 条主题分支 · 点击任一节点进入四维串记</span></div><div class="atlas-map-grid">${branches.map((branch, index) => `<section class="atlas-map-branch"><div class="atlas-map-head"><div><strong>${String(index + 1).padStart(2,"0")} · ${escapeHtml(branch.title)}</strong><p>${escapeHtml(branch.relation)}</p></div><span>${branch.items.length} 个</span></div><div class="atlas-map-nodes">${branch.items.map(([label, cardId]) => { const card = CARD_MAP.get(cardId); return `<button class="atlas-map-node" data-history-jump="${cardId}"><strong>${escapeHtml(label)}</strong><span>${escapeHtml(card?.trigger || "")}</span></button>`; }).join("")}</div></section>`).join("")}</div>`;
+}
+function renderHistoryAtlas() {
+  const periodCount = HISTORY_PERIODS.length;
+  const topicCount = HISTORY_PERIODS.reduce((sum, period) => sum + period.cards.length, 0);
+  const branchCount = HISTORY_MAP_BRANCHES.length;
+  return `<section class="history-atlas"><div class="atlas-hero"><div class="atlas-hero-copy"><div class="atlas-kicker">DESIGN HISTORY ATLAS</div><h3>设计史详细图谱</h3><p>把时代、人物、运动、代表作品和历史影响放到同一张知识地图中。时间线用于建立先后关系，思维导图用于比较人物与运动之间的传承、反叛和影响。</p></div><div class="atlas-stats"><div class="atlas-stat"><strong>${periodCount}</strong><span>历史时期</span></div><div class="atlas-stat"><strong>${topicCount}</strong><span>核心考点</span></div><div class="atlas-stat"><strong>${branchCount}</strong><span>知识分支</span></div></div></div><div class="atlas-tabs" role="tablist"><button class="atlas-tab${view.historyAtlasTab === "timeline" ? " active" : ""}" data-history-atlas-tab="timeline">纵向时间线</button><button class="atlas-tab${view.historyAtlasTab === "mindmap" ? " active" : ""}" data-history-atlas-tab="mindmap">关系思维导图</button></div><div class="atlas-panel">${view.historyAtlasTab === "mindmap" ? renderAtlasMindMap() : renderAtlasTimeline()}</div></section>`;
+}
 function renderDashboard() {
   const today = ensureToday();
   const counts = { new: 0, fuzzy: 0, mastered: 0 };
@@ -6640,11 +6756,17 @@ function renderDashboard() {
   document.getElementById("librarySub").textContent = `共 ${ALL_CARDS.length} 篇 · 已掌握 ${counts.mastered} 篇 · 今日已背 ${reviewed.size} 篇`;
   const sections = document.getElementById("deckSections");
   const isVocab = view.deckFilter === "vocab";
-  document.getElementById("statusFilter").classList.toggle("hidden", isVocab);
-  document.getElementById("searchInput").placeholder = isVocab ? "搜索单词、词组或中文释义" : "搜索主题或关键词";
+  const isAtlas = view.deckFilter === "designatlas";
+  document.getElementById("statusFilter").classList.toggle("hidden", isVocab || isAtlas);
+  document.getElementById("searchInput").placeholder = isVocab ? "搜索单词、词组或中文释义" : isAtlas ? "搜索设计史人物、运动或作品" : "搜索主题或关键词";
   if (isVocab) {
     document.getElementById("librarySub").textContent = `共 ${VOCAB_ENTRIES.length} 个必备单词与词组 · 点击词卡揭晓中文释义`;
     sections.innerHTML = renderVocabModule();
+    return;
+  }
+  if (isAtlas) {
+    document.getElementById("librarySub").textContent = `共 ${HISTORY_PERIODS.length} 个时期 · 37 个设计史知识点 · ${HISTORY_MAP_BRANCHES.length} 条关系分支`;
+    sections.innerHTML = renderHistoryAtlas();
     return;
   }
   document.getElementById("statusFilter").classList.remove("hidden");
@@ -7131,7 +7253,10 @@ document.addEventListener("click", event => {
   const englishWord = event.target.closest("[data-english-word]");
   if (englishWord) { showWordPopover(englishWord); return; }
   hideWordPopover();
-  const vocabGroupBtn = event.target.closest("[data-vocab-group]");
+  const atlasTab = event.target.closest("[data-history-atlas-tab]");
+  if (atlasTab) { view.historyAtlasTab = atlasTab.dataset.historyAtlasTab; renderDashboard(); return; }
+  const atlasPeriod = event.target.closest("[data-history-atlas-period]");
+  if (atlasPeriod) { view.historyAtlasPeriod = atlasPeriod.dataset.historyAtlasPeriod; renderDashboard(); return; }  const vocabGroupBtn = event.target.closest("[data-vocab-group]");
   if (vocabGroupBtn) { view.vocabGroup = vocabGroupBtn.dataset.vocabGroup; renderDashboard(); return; }
   const vocabAction = event.target.closest("[data-vocab-action]");
   if (vocabAction) { setVisibleVocabState(vocabAction.dataset.vocabAction === "reveal"); return; }
@@ -7196,6 +7321,7 @@ document.addEventListener("click", event => {
     const wasStudying = !document.getElementById("studyView").classList.contains("hidden");
     view.deckFilter = deckBtn.dataset.deckFilter;
     if (view.deckFilter === "vocab") view.vocabGroup = "all";
+    if (view.deckFilter === "designatlas") { view.historyAtlasTab = "timeline"; view.historyAtlasPeriod = "court"; }
     view.search = "";
     view.statusFilter = "all";
     const searchInput = document.getElementById("searchInput");
@@ -7326,9 +7452,10 @@ window.addEventListener("visibilitychange", () => {
 });
 function updateDeckNavState() {
   const politicalChildActive = POLITICAL_DECK_IDS.includes(view.deckFilter);
+  const designChildActive = view.deckFilter === "designatlas";
   document.querySelectorAll("[data-deck-filter]").forEach(button => {
     const filter = button.dataset.deckFilter;
-    button.classList.toggle("active", filter === view.deckFilter || (filter === "politics" && politicalChildActive));
+    button.classList.toggle("active", filter === view.deckFilter || (filter === "politics" && politicalChildActive) || (filter === "designhistory" && designChildActive));
   });
 }
 function refreshCatalogView() {
@@ -7465,6 +7592,7 @@ function deleteCustomCard(cardId) {
 function syncCatalogMeta() {
   const counts = Object.fromEntries(DATA.map(deck => [deck.id, deck.cards.length]));
   counts.vocab = VOCAB_ENTRIES.length;
+  counts.designatlas = HISTORY_PERIODS.length;
   const politicsCount = ["mayuan", "sishu", "mzsg", "newthought", "policy"].reduce((sum, id) => sum + (counts[id] || 0), 0);
   const uxCount = counts.ux || 0;
   const englishCount = counts.english || 0;
@@ -7476,7 +7604,7 @@ function syncCatalogMeta() {
   document.querySelector('[data-deck-filter="all"] .nav-count').textContent = String(ALL_CARDS.length);
   const politicsBadge = document.querySelector('[data-deck-filter="politics"] .nav-count');
   if (politicsBadge) politicsBadge.textContent = String((counts.mayuan || 0) + (counts.sishu || 0) + (counts.mzsg || 0) + (counts.newthought || 0) + (counts.policy || 0));
-  ["mayuan", "sishu", "mzsg", "newthought", "policy", "ux", "english", "vocab", "designhistory", "custom"].forEach(id => {
+  ["mayuan", "sishu", "mzsg", "newthought", "policy", "ux", "english", "vocab", "designhistory", "designatlas", "custom"].forEach(id => {
     const badge = document.querySelector(`[data-deck-filter="${id}"] .nav-count`);
     if (badge) badge.textContent = String(counts[id] || 0);
   });
