@@ -5775,9 +5775,10 @@ const LEGACY_POLITICAL_DECKS = DATA.filter(deck => ["mayuan", "sishu", "mzsg", "
   }))
 }));
 const LEGACY_CARD_MAP = new Map(LEGACY_POLITICAL_DECKS.flatMap(deck => deck.cards.map(card => [card.id, { ...card, deckShort: deck.short }])));
+const REVERTED_POLITICAL_IDS = new Set(["my-universal", "my-materialism", "sx-hero", "mz-party", "mz-long-march"]);
 DATA.forEach(deck => deck.cards.forEach(card => {
   const texts = POLITICS_ESSENCE_TEXT[card.id];
-  if (!texts) return;
+  if (!texts || REVERTED_POLITICAL_IDS.has(card.id)) return;
   card.paragraphs = texts.map((text, index) => [index === 0 ? "核心表述" : "实践落实", text]);
   delete card.words;
 }));
@@ -6836,7 +6837,10 @@ function renderStudy() {
   document.querySelectorAll(".mode-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.mode === view.mode));
   document.querySelectorAll(".status-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.status === status));
   document.getElementById("historyModeBtn").classList.toggle("hidden", !supportsFourDimensionMode(card));
-  document.getElementById("legacyCompareBtn").classList.toggle("hidden", !LEGACY_CARD_MAP.has(card.id));
+  const legacyCard = LEGACY_CARD_MAP.get(card.id);
+  const currentBody = card.paragraphs.map(paragraph => paragraph[1]).join("\n");
+  const legacyBody = legacyCard ? legacyCard.paragraphs.map(paragraph => paragraph[1]).join("\n") : "";
+  document.getElementById("legacyCompareBtn").classList.toggle("hidden", !legacyCard || currentBody === legacyBody);
   const levelBar = document.getElementById("clozeLevelBar");
   levelBar.classList.toggle("hidden", view.mode !== "cloze");
   levelBar.classList.toggle("sishu", card.deckId === "sishu");
