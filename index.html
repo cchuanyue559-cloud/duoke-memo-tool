@@ -292,6 +292,8 @@
   .atlas-map-node strong { display: block; color: var(--history); font-size: 9px; }
   .atlas-map-node span { display: block; margin-top: 3px; color: var(--muted); font-size: 7px; line-height: 1.45; }
   .atlas-empty { padding: 46px 18px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--muted); text-align: center; font-size: 11px; }
+  .back-step-btn { border-color: var(--line); background: rgba(255,253,248,.62); }
+  .back-step-btn .back-step-arrow { margin-right: 4px; }
   .theme-toggle { min-width: 72px; }
   .theme-toggle .theme-icon { margin-right: 5px; color: var(--amber); }
   .vocab-module { display: grid; gap: 15px; }
@@ -751,6 +753,7 @@
     .atlas-panel { padding: 13px; } .atlas-map-nodes { grid-template-columns: 1fr; }
     .vocab-grid { grid-template-columns: 1fr; } .vocab-toolbar { align-items: flex-start; flex-direction: column; }
     .theme-toggle { min-width: 36px; } .theme-toggle .theme-label { display: none; } .theme-toggle .theme-icon { margin-right: 0; }
+    .back-step-btn { min-width: 36px; padding: 8px 10px; } .back-step-btn .back-step-label { display: none; } .back-step-btn .back-step-arrow { margin-right: 0; }
     .study-top { align-items: flex-start; } .study-top h2 { font-size: 21px; }
     .study-nav .btn span { display: none; } .study-nav .btn { min-width: 36px; width: 36px; padding: 8px; }
     .study-toolbar { top: 73px; overflow-x: auto; align-items: flex-start; } .mode-switch { flex: 0 0 auto; } .toolbar-actions { flex: 0 0 auto; } .tool-btn { padding: 7px 6px; }
@@ -798,6 +801,7 @@
   </div>
   <div class="top-actions">
     <span class="date-label" id="dateLabel"></span>
+    <button class="btn back-step-btn hidden" id="backStepBtn" aria-label="返回上一步"><span class="back-step-arrow">←</span><span class="back-step-label">返回上一步</span></button>
     <button class="btn theme-toggle" id="themeToggle" aria-label="切换夜间模式"><span class="theme-icon">☾</span><span class="theme-label">夜间</span></button>
     <button class="btn btn-add-content" id="addContentBtn" aria-label="添加背诵内容"><span class="add-content-long">＋ 添加内容</span><span class="add-content-short">＋ 添加</span></button>
     <button class="btn" id="randomTop">随机抽背</button>
@@ -5833,7 +5837,7 @@ function rebuildCatalog() {
   })));
   CARD_MAP = new Map(ALL_CARDS.map(card => [card.id, card]));
 }
-let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), historyAtlasTab: "timeline", historyAtlasPeriod: "court", currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false,
+let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), historyAtlasTab: "timeline", historyAtlasPeriod: "court", navHistory: [], restoringNavigation: false, currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false,
   maskRevealed: false, revealedBlanks: new Set(), historyRevealed: new Set(), mindMapCollapsed: new Set(), pendingAnnotation: null, dictationResult: null, dictationStarted: false,
   dictationTimerStartedAt: null, dictationTimerAccumulated: 0, dictationTimerRunning: false, dictationTimerInterval: null,
   timerRunning: true, timerStartedAt: null,
@@ -6798,20 +6802,91 @@ function renderDashboard() {
   }
   sections.innerHTML = renderHistoryOverview() + allSections;
 }
-function openStudy(id) {
+function getNavigationSnapshot() {
+  return {
+    deckFilter: view.deckFilter,
+    statusFilter: view.statusFilter,
+    search: view.search,
+    vocabGroup: view.vocabGroup,
+    historyAtlasTab: view.historyAtlasTab,
+    historyAtlasPeriod: view.historyAtlasPeriod,
+    currentCardId: view.currentCardId,
+    mode: view.mode,
+    scrollY: window.scrollY
+  };
+}
+function pushNavigationSnapshot() {
+  if (view.restoringNavigation) return;
+  const snapshot = getNavigationSnapshot();
+  const serialized = JSON.stringify(snapshot);
+  const last = view.navHistory[view.navHistory.length - 1];
+  if (last && JSON.stringify(last) === serialized) return;
+  view.navHistory.push(snapshot);
+  if (view.navHistory.length > 40) view.navHistory.shift();
+  updateBackStepButton();
+}
+function updateBackStepButton() {
+  const button = document.getElementById("backStepBtn");
+  if (!button) return;
+  button.classList.toggle("hidden", view.navHistory.length === 0);
+  button.disabled = view.navHistory.length === 0;
+}
+function applyNavigationSnapshot(snapshot) {
+  view.deckFilter = snapshot.deckFilter || "all";
+  view.statusFilter = snapshot.statusFilter || "all";
+  view.search = snapshot.search || "";
+  view.vocabGroup = snapshot.vocabGroup || "all";
+  view.historyAtlasTab = snapshot.historyAtlasTab || "timeline";
+  view.historyAtlasPeriod = snapshot.historyAtlasPeriod || "court";
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) searchInput.value = view.search;
+  document.querySelectorAll("[data-status-filter]").forEach(btn => btn.classList.toggle("active", btn.dataset.statusFilter === view.statusFilter));
+  updateDeckNavState();
+}
+function restoreNavigationSnapshot(snapshot) {
+  view.restoringNavigation = true;
+  stopSpeech();
+  pauseTimer(true);
+  stopTimer();
+  pauseDictationTimer();
+  if (view.mode === "dictation" && view.currentCardId) exitDictationSession();
+  applyNavigationSnapshot(snapshot);
+  const targetCard = snapshot.currentCardId ? CARD_MAP.get(snapshot.currentCardId) : null;
+  if (targetCard) {
+    openStudy(targetCard.id, { fromHistory: true, mode: snapshot.mode });
+  } else {
+    showDashboard();
+  }
+  requestAnimationFrame(() => window.scrollTo({ top: snapshot.scrollY || 0, behavior: "auto" }));
+  view.restoringNavigation = false;
+  updateBackStepButton();
+}
+function goBackStep() {
+  const snapshot = view.navHistory.pop();
+  if (!snapshot) {
+    updateBackStepButton();
+    toast("已经是第一步");
+    return;
+  }
+  restoreNavigationSnapshot(snapshot);
+}
+function openStudy(id, options = {}) {
   const card = CARD_MAP.get(id);
   if (!card) return;
+  if (!options.fromHistory) pushNavigationSnapshot();
   stopSpeech();
   if (view.mode === "dictation" && view.currentCardId) exitDictationSession();
   if (view.currentCardId && view.currentCardId !== id) flushTimer(false);
-  view.currentCardId = id; view.mode = supportsFourDimensionMode(card) ? "history" : "full"; view.maskRevealed = false; view.revealedBlanks = new Set(); view.historyRevealed = new Set(); view.pendingAnnotation = null; view.dictationResult = null; view.dictationStarted = false; view.translationVisible = false; delete state.drafts[id]; resetDictationTimer();
+  const restoredMode = ["full", "cloze", "mask", "outline", "history"].includes(options.mode) ? options.mode : null;
+  view.currentCardId = id; view.mode = restoredMode || (supportsFourDimensionMode(card) ? "history" : "full"); view.maskRevealed = false; view.revealedBlanks = new Set(); view.historyRevealed = new Set(); view.pendingAnnotation = null; view.dictationResult = null; view.dictationStarted = false; view.translationVisible = false; delete state.drafts[id]; resetDictationTimer();
   view.timerRunning = true; state.lastCard = id;
   ensureToday().reviewed = [...new Set([...ensureToday().reviewed,id])];
   saveState();
   document.getElementById("dashboardView").classList.add("hidden");
   document.getElementById("studyView").classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (!options.fromHistory) window.scrollTo({ top: 0, behavior: "smooth" });
   startTimer(); renderStudy();
+  updateBackStepButton();
 }
 function showDashboard(options = {}) {
   stopSpeech(); pauseTimer(true); stopTimer(); if (view.mode === "dictation") exitDictationSession(); pauseDictationTimer(); view.currentCardId = null;
@@ -7259,10 +7334,10 @@ document.addEventListener("click", event => {
   if (englishWord) { showWordPopover(englishWord); return; }
   hideWordPopover();
   const atlasTab = event.target.closest("[data-history-atlas-tab]");
-  if (atlasTab) { view.historyAtlasTab = atlasTab.dataset.historyAtlasTab; renderDashboard(); return; }
+  if (atlasTab) { pushNavigationSnapshot(); view.historyAtlasTab = atlasTab.dataset.historyAtlasTab; renderDashboard(); return; }
   const atlasPeriod = event.target.closest("[data-history-atlas-period]");
-  if (atlasPeriod) { view.historyAtlasPeriod = atlasPeriod.dataset.historyAtlasPeriod; renderDashboard(); return; }  const vocabGroupBtn = event.target.closest("[data-vocab-group]");
-  if (vocabGroupBtn) { view.vocabGroup = vocabGroupBtn.dataset.vocabGroup; renderDashboard(); return; }
+  if (atlasPeriod) { pushNavigationSnapshot(); view.historyAtlasPeriod = atlasPeriod.dataset.historyAtlasPeriod; renderDashboard(); return; }  const vocabGroupBtn = event.target.closest("[data-vocab-group]");
+  if (vocabGroupBtn) { pushNavigationSnapshot(); view.vocabGroup = vocabGroupBtn.dataset.vocabGroup; renderDashboard(); return; }
   const vocabAction = event.target.closest("[data-vocab-action]");
   if (vocabAction) { setVisibleVocabState(vocabAction.dataset.vocabAction === "reveal"); return; }
   const vocabCard = event.target.closest("[data-vocab-key]");
@@ -7324,6 +7399,7 @@ document.addEventListener("click", event => {
   const deckBtn = event.target.closest("[data-deck-filter]");
   if (deckBtn) {
     const wasStudying = !document.getElementById("studyView").classList.contains("hidden");
+    if (deckBtn.dataset.deckFilter !== view.deckFilter || wasStudying) pushNavigationSnapshot();
     view.deckFilter = deckBtn.dataset.deckFilter;
     if (view.deckFilter === "vocab") view.vocabGroup = "all";
     if (view.deckFilter === "designatlas") { view.historyAtlasTab = "timeline"; view.historyAtlasPeriod = "court"; }
@@ -7343,7 +7419,7 @@ document.addEventListener("click", event => {
     return;
   }
   const statusFilterBtn = event.target.closest("[data-status-filter]");
-  if (statusFilterBtn) { view.statusFilter = statusFilterBtn.dataset.statusFilter; document.querySelectorAll("[data-status-filter]").forEach(btn => btn.classList.toggle("active",btn === statusFilterBtn)); renderDashboard(); return; }
+  if (statusFilterBtn) { pushNavigationSnapshot(); view.statusFilter = statusFilterBtn.dataset.statusFilter; document.querySelectorAll("[data-status-filter]").forEach(btn => btn.classList.toggle("active",btn === statusFilterBtn)); renderDashboard(); return; }
   const blank = event.target.closest("[data-blank-key]");
   if (blank) {
     const key = blank.dataset.blankKey;
@@ -7392,7 +7468,7 @@ document.addEventListener("input", event => {
     if (count) count.textContent = normalizeForCompare(event.target.value).length + " 字";
   }
 });
-document.getElementById("backBtn").addEventListener("click", showDashboard);
+document.getElementById("backBtn").addEventListener("click", () => { view.navHistory = []; updateBackStepButton(); showDashboard(); });
 document.getElementById("prevCard").addEventListener("click", () => moveCard(-1));
 document.getElementById("nextCard").addEventListener("click", () => moveCard(1));
 document.getElementById("bottomPrev").addEventListener("click", () => moveCard(-1));
@@ -7412,6 +7488,7 @@ document.getElementById("translationBtn").addEventListener("click", toggleTransl
 document.getElementById("printBtn").addEventListener("click", () => window.print());
 document.getElementById("timerToggle").addEventListener("click", toggleTimer);
 document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+document.getElementById("backStepBtn").addEventListener("click", goBackStep);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !document.getElementById("wordPopover").classList.contains("hidden")) { hideWordPopover(); return; }
   if (event.key === "Escape" && !document.getElementById("periodModal").classList.contains("hidden")) { closePeriodModal(); return; }
@@ -7424,7 +7501,8 @@ document.addEventListener("keydown", event => {
     event.preventDefault(); submitDictation(); return;
   }
   if (tag === "INPUT" || tag === "TEXTAREA") return;
-  if (event.key === "Escape") { showDashboard(); return; }
+  if (event.altKey && event.key === "ArrowLeft") { event.preventDefault(); goBackStep(); return; }
+  if (event.key === "Escape") { view.navHistory = []; updateBackStepButton(); showDashboard(); return; }
   if (event.key === "ArrowLeft") { event.preventDefault(); moveCard(-1); return; }
   if (event.key === "ArrowRight") { event.preventDefault(); moveCard(1); return; }
   if (event.code === "Space") {
@@ -7620,6 +7698,7 @@ function init() {
   const formatter = new Intl.DateTimeFormat("zh-CN",{ month:"long", day:"numeric", weekday:"long" });
   document.getElementById("dateLabel").textContent = formatter.format(new Date());
   syncCatalogMeta();
+  updateBackStepButton();
   renderDashboard();
 }
 init();
