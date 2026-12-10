@@ -801,7 +801,7 @@
   </div>
   <div class="top-actions">
     <span class="date-label" id="dateLabel"></span>
-    <button class="btn back-step-btn hidden" id="backStepBtn" aria-label="返回上一步"><span class="back-step-arrow">←</span><span class="back-step-label">返回上一步</span></button>
+    <button class="btn back-step-btn hidden" id="backStepBtn" aria-label="返回主页"><span class="back-step-arrow">←</span><span class="back-step-label">返回主页</span></button>
     <button class="btn theme-toggle" id="themeToggle" aria-label="切换夜间模式"><span class="theme-icon">☾</span><span class="theme-label">夜间</span></button>
     <button class="btn btn-add-content" id="addContentBtn" aria-label="添加背诵内容"><span class="add-content-long">＋ 添加内容</span><span class="add-content-short">＋ 添加</span></button>
     <button class="btn" id="randomTop">随机抽背</button>
@@ -890,7 +890,7 @@
     <div id="studyView" class="study-view hidden">
       <div class="study-top">
         <div class="study-title-wrap">
-          <button class="back-btn" id="backBtn" aria-label="返回题库">←</button>
+          <button class="back-btn" id="backBtn" aria-label="返回上一步">←</button>
           <div><div class="study-eyebrow" id="studyEyebrow"></div><h2 id="studyTitle"></h2></div>
         </div>
         <div class="study-nav">
@@ -6743,6 +6743,7 @@ function renderHistoryAtlas() {
   return `<section class="history-atlas"><div class="atlas-hero"><div class="atlas-hero-copy"><div class="atlas-kicker">DESIGN HISTORY ATLAS</div><h3>设计史详细图谱</h3><p>把时代、人物、运动、代表作品和历史影响放到同一张知识地图中。时间线用于建立先后关系，思维导图用于比较人物与运动之间的传承、反叛和影响。</p></div><div class="atlas-stats"><div class="atlas-stat"><strong>${periodCount}</strong><span>历史时期</span></div><div class="atlas-stat"><strong>${topicCount}</strong><span>核心考点</span></div><div class="atlas-stat"><strong>${branchCount}</strong><span>知识分支</span></div></div></div><div class="atlas-tabs" role="tablist"><button class="atlas-tab${view.historyAtlasTab === "timeline" ? " active" : ""}" data-history-atlas-tab="timeline">纵向时间线</button><button class="atlas-tab${view.historyAtlasTab === "mindmap" ? " active" : ""}" data-history-atlas-tab="mindmap">关系思维导图</button></div><div class="atlas-panel">${view.historyAtlasTab === "mindmap" ? renderAtlasMindMap() : renderAtlasTimeline()}</div></section>`;
 }
 function renderDashboard() {
+  updateBackStepButton();
   const today = ensureToday();
   const counts = { new: 0, fuzzy: 0, mastered: 0 };
   ALL_CARDS.forEach(card => { counts[getStatus(card.id)] += 1; });
@@ -6828,8 +6829,23 @@ function pushNavigationSnapshot() {
 function updateBackStepButton() {
   const button = document.getElementById("backStepBtn");
   if (!button) return;
-  button.classList.toggle("hidden", view.navHistory.length === 0);
-  button.disabled = view.navHistory.length === 0;
+  const dashboardVisible = !document.getElementById("dashboardView").classList.contains("hidden");
+  const atHome = dashboardVisible && view.deckFilter === "all" && view.statusFilter === "all" && !view.search.trim() && !view.currentCardId;
+  button.classList.toggle("hidden", atHome);
+}
+function goHome() {
+  view.navHistory = [];
+  view.deckFilter = "all";
+  view.statusFilter = "all";
+  view.search = "";
+  view.vocabGroup = "all";
+  view.historyAtlasTab = "timeline";
+  view.historyAtlasPeriod = "court";
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) searchInput.value = "";
+  document.querySelectorAll("[data-status-filter]").forEach(btn => btn.classList.toggle("active", btn.dataset.statusFilter === "all"));
+  updateDeckNavState();
+  showDashboard();
 }
 function applyNavigationSnapshot(snapshot) {
   view.deckFilter = snapshot.deckFilter || "all";
@@ -6864,8 +6880,7 @@ function restoreNavigationSnapshot(snapshot) {
 function goBackStep() {
   const snapshot = view.navHistory.pop();
   if (!snapshot) {
-    updateBackStepButton();
-    toast("已经是第一步");
+    goHome();
     return;
   }
   restoreNavigationSnapshot(snapshot);
@@ -7468,7 +7483,7 @@ document.addEventListener("input", event => {
     if (count) count.textContent = normalizeForCompare(event.target.value).length + " 字";
   }
 });
-document.getElementById("backBtn").addEventListener("click", () => { view.navHistory = []; updateBackStepButton(); showDashboard(); });
+document.getElementById("backBtn").addEventListener("click", goBackStep);
 document.getElementById("prevCard").addEventListener("click", () => moveCard(-1));
 document.getElementById("nextCard").addEventListener("click", () => moveCard(1));
 document.getElementById("bottomPrev").addEventListener("click", () => moveCard(-1));
@@ -7488,7 +7503,7 @@ document.getElementById("translationBtn").addEventListener("click", toggleTransl
 document.getElementById("printBtn").addEventListener("click", () => window.print());
 document.getElementById("timerToggle").addEventListener("click", toggleTimer);
 document.getElementById("themeToggle").addEventListener("click", toggleTheme);
-document.getElementById("backStepBtn").addEventListener("click", goBackStep);
+document.getElementById("backStepBtn").addEventListener("click", goHome);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !document.getElementById("wordPopover").classList.contains("hidden")) { hideWordPopover(); return; }
   if (event.key === "Escape" && !document.getElementById("periodModal").classList.contains("hidden")) { closePeriodModal(); return; }
@@ -7502,7 +7517,7 @@ document.addEventListener("keydown", event => {
   }
   if (tag === "INPUT" || tag === "TEXTAREA") return;
   if (event.altKey && event.key === "ArrowLeft") { event.preventDefault(); goBackStep(); return; }
-  if (event.key === "Escape") { view.navHistory = []; updateBackStepButton(); showDashboard(); return; }
+  if (event.key === "Escape") { goHome(); return; }
   if (event.key === "ArrowLeft") { event.preventDefault(); moveCard(-1); return; }
   if (event.key === "ArrowRight") { event.preventDefault(); moveCard(1); return; }
   if (event.code === "Space") {
