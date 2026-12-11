@@ -234,6 +234,47 @@
   .empty-state { padding: 50px 20px; text-align: center; border: 1px dashed var(--line-strong); border-radius: 16px; color: var(--muted); background: rgba(255,255,255,.25); }
   .empty-state strong { display: block; margin-bottom: 7px; color: var(--ink); font-family: var(--serif); font-size: 19px; }
   .nav-subitem.active[data-deck-filter="designatlas"] { color: var(--history); background: var(--history-soft); border-color: #bfd7cf; }
+  .nav-subitem.active[data-deck-filter="political-choice"] { color: var(--red-deep); background: var(--red-soft); border-color: #e6c8c1; }
+  .choice-module { display: grid; gap: 15px; }
+  .choice-intro { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 24px; border-radius: 17px; background: linear-gradient(135deg,#5a2925,#8b453c 62%,#a85b4e); color: #fff; box-shadow: 0 18px 42px rgba(94,45,38,.16); }
+  .choice-intro::after { content: "17"; position: absolute; right: 150px; bottom: -48px; color: rgba(255,255,255,.055); font-family: Georgia,serif; font-size: 154px; line-height: 1; }
+  .choice-intro-copy { position: relative; z-index: 1; }
+  .choice-kicker { color: #efcfc7; font-size: 8px; font-weight: 700; letter-spacing: .16em; }
+  .choice-intro h3 { margin: 5px 0 7px; font-family: var(--serif); font-size: 24px; letter-spacing: .04em; }
+  .choice-intro p { max-width: 720px; margin: 0; color: #f1dad4; font-size: 11px; line-height: 1.75; }
+  .choice-intro-stat { position: relative; z-index: 1; min-width: 100px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: rgba(255,255,255,.08); text-align: center; }
+  .choice-intro-stat strong { display: block; font-family: var(--serif); font-size: 28px; }
+  .choice-intro-stat span { color: #efd2cb; font-size: 8px; letter-spacing: .1em; }
+  .choice-group-filter { display: flex; overflow-x: auto; gap: 6px; padding: 1px 0 5px; }
+  .choice-group-btn { flex: 0 0 auto; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,253,248,.55); color: var(--muted); font-size: 9px; }
+  .choice-group-btn:hover { border-color: var(--red); color: var(--red-deep); }
+  .choice-group-btn.active { border-color: var(--red); background: var(--red-soft); color: var(--red-deep); font-weight: 700; }
+  .choice-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,253,248,.48); }
+  .choice-result { color: var(--muted); font-size: 9px; }
+  .choice-toolbar-actions { display: flex; gap: 6px; }
+  .choice-toolbar-actions button { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--muted); font-size: 8px; }
+  .choice-toolbar-actions button:hover { border-color: var(--red); color: var(--red-deep); }
+  .choice-section { margin-bottom: 6px; }
+  .choice-section-head { display: flex; align-items: flex-end; gap: 10px; margin: 0 2px 9px; }
+  .choice-section-head h4 { margin: 0; font-family: var(--serif); font-size: 17px; }
+  .choice-section-head p { margin: 0; color: var(--muted); font-size: 9px; }
+  .choice-section-head span { margin-left: auto; color: var(--red); font-size: 9px; }
+  .choice-grid { display: grid; gap: 8px; }
+  .choice-card { overflow: hidden; border: 1px solid rgba(199,187,168,.68); border-radius: 11px; background: rgba(255,253,248,.72); }
+  .choice-card.open { border-color: #d7afa7; background: var(--card); }
+  .choice-card-head { width: 100%; display: grid; grid-template-columns: 34px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 12px 14px; border: 0; background: transparent; color: var(--ink); text-align: left; }
+  .choice-card-head:hover { background: var(--red-soft); }
+  .choice-card-num { color: var(--red); font-family: Georgia,serif; font-size: 11px; font-weight: 700; }
+  .choice-card-title strong { display: block; font-family: var(--serif); font-size: 14px; }
+  .choice-card-title small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; }
+  .choice-card-state { padding: 3px 7px; border-radius: 999px; background: var(--red-soft); color: var(--red-deep); font-size: 8px; }
+  .choice-card-body { display: none; padding: 0 16px 15px 58px; }
+  .choice-card.open .choice-card-body { display: block; }
+  .choice-summary { margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid var(--red); border-radius: 0 8px 8px 0; background: var(--red-soft); color: var(--red-deep); font-size: 10px; line-height: 1.7; }
+  .choice-points { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .choice-points li { position: relative; padding-left: 16px; color: #4f5851; font-size: 10px; line-height: 1.75; }
+  .choice-points li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+  .choice-empty { padding: 42px 18px; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--muted); text-align: center; font-size: 11px; }
   .history-atlas-entry { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 15px; padding: 17px 19px; border: 1px solid #bad2ca; border-radius: 14px; background: linear-gradient(120deg,rgba(225,237,232,.9),rgba(255,253,248,.62)); }
   .history-atlas-entry strong { display: block; margin-bottom: 4px; color: var(--history); font-family: var(--serif); font-size: 17px; }
   .history-atlas-entry p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
@@ -711,6 +752,12 @@
   html[data-theme="dark"] .vocab-card.revealed { background: linear-gradient(135deg,rgba(52,40,63,.88),rgba(29,35,30,.9)); border-color: #665278; }
   html[data-theme="dark"] .vocab-card-index { color: #8b948b; }
   html[data-theme="dark"] .vocab-cn { color: #aeb6ac; }
+  html[data-theme="dark"] .choice-group-btn { background: rgba(31,38,32,.82); border-color: var(--line); color: var(--muted); }
+  html[data-theme="dark"] .choice-toolbar { background: rgba(25,31,26,.78); border-color: var(--line); }
+  html[data-theme="dark"] .choice-toolbar-actions button { background: #202721; border-color: var(--line); color: var(--muted); }
+  html[data-theme="dark"] .choice-card { background: rgba(29,35,30,.84); border-color: rgba(82,95,84,.7); }
+  html[data-theme="dark"] .choice-card.open { background: #202721; border-color: #704943; }
+  html[data-theme="dark"] .choice-points li { color: #c4cbc3; }
   html[data-theme="dark"] .history-atlas-entry { background: linear-gradient(120deg,rgba(32,58,51,.9),rgba(29,35,30,.72)); border-color: #3d5c52; }
   html[data-theme="dark"] .atlas-tabs { background: rgba(25,31,26,.8); border-color: var(--line); }
   html[data-theme="dark"] .atlas-tab.active { background: #202721; }
@@ -747,6 +794,8 @@
     .library-head { align-items: stretch; flex-direction: column; } .library-tools { width: 100%; } .search-input { width: 100%; }
     .card-grid { grid-template-columns: 1fr; } .topic-card { min-height: 190px; }
     .vocab-intro { align-items: flex-start; flex-direction: column; } .vocab-intro-stat { width: 100%; }
+    .choice-intro { align-items: flex-start; flex-direction: column; } .choice-intro-stat { width: 100%; }
+    .choice-toolbar { align-items: flex-start; flex-direction: column; }
     .history-atlas-entry { align-items: flex-start; flex-direction: column; }
     .atlas-hero { grid-template-columns: 1fr; } .atlas-stats { width: 100%; grid-template-columns: repeat(3,1fr); }
     .atlas-timeline-layout, .atlas-map-grid { grid-template-columns: 1fr; }
@@ -821,6 +870,7 @@
         <button class="nav-subitem" data-deck-filter="mzsg">毛特史纲 36题 <span class="nav-count">6</span></button>
         <button class="nav-subitem" data-deck-filter="newthought">新思想 35题 <span class="nav-count">5</span></button>
         <button class="nav-subitem" data-deck-filter="policy">政经及形势政策 <span class="nav-count">5</span></button>
+        <button class="nav-subitem" data-deck-filter="political-choice">选择题预测 <span class="nav-count">17</span></button>
       </div>
       <button class="legacy-archive-btn" id="oldTemplatesBtn">查看旧版政治模板存档</button>
       <button class="nav-item" data-deck-filter="ux">用户研究 <span class="nav-count">25</span></button>
@@ -5658,6 +5708,119 @@ DESIGN_HISTORY_CARDS.forEach((card, index) => { card.num = String(index + 1).pad
 DATA.push({ id: "designhistory", short: "设计史", title: "世界现代设计史 · 核心考点", accent: "history", cards: DESIGN_HISTORY_CARDS });
 
 
+const POLITICAL_CHOICE_GROUPS = [
+  {
+    id: "mayuan-choice", title: "马原 / 哲学", note: "意识、自由与必然",
+    items: [
+      {
+        title: "意识的能动作用",
+        summary: "意识对物质的能动反作用，表现为人积极认识世界和改造世界的能力和活动。",
+        points: ["意识活动具有目的性和计划性。", "意识活动具有创造性。", "意识具有指导实践、改造客观世界的作用。", "意识具有调控人的行为和生理活动的作用。"]
+      },
+      {
+        title: "自由和必然",
+        summary: "认识世界和改造世界的过程，就是从必然走向自由的过程。",
+        points: ["自由是对必然的认识和对客观世界的改造。", "认识必然、争取自由，是人类认识世界和改造世界的根本目标，是一个历史性的过程。", "由必然到自由表现为人类不断从必然王国走向自由王国。", "自由是历史发展的产物。"]
+      }
+    ]
+  },
+  {
+    id: "shigang-choice", title: "史纲", note: "道路探索、会议与根据地",
+    items: [
+      {
+        title: "实事求是",
+        summary: "实事求是是毛泽东思想的基本点和精髓，也是党的思想路线的核心。",
+        points: ["1930年《反对本本主义》强调调查研究，提出“没有调查，没有发言权”。", "1937年《实践论》《矛盾论》对党的思想路线作了系统的哲学论证。", "1938年六届六中全会借用“实事求是”命题，提倡马克思主义同中国实际相结合。", "延安整风期间界定“实事”是客观事物、“是”是规律性、“求”是研究；以“有的放矢”作比喻。", "经过延安整风和党的七大，实事求是的思想路线在全党得到确立。"]
+      },
+      {
+        title: "新民主主义社会的五种经济成分",
+        summary: "新民主主义社会存在五种经济成分，主要经济成分可归纳为三种。",
+        points: ["五种经济成分：社会主义性质的国营经济、半社会主义性质的合作社经济、个体经济、私人资本主义经济、国家资本主义经济。", "合作社经济是个体经济向社会主义集体经济过渡的形式。", "国家资本主义经济是私人资本主义经济向社会主义国营经济过渡的形式。", "主要经济成分是社会主义经济、个体经济和资本主义经济。", "继续向前发展，要扩大国营经济，并逐步改造资本主义经济和个体经济。"]
+      },
+      {
+        title: "大革命的意义",
+        summary: "大革命虽失败，但为土地革命战争阶段准备了必要条件。",
+        points: ["中国共产党领导了全国反帝反封建的伟大斗争。", "开始探索马克思主义中国化，初步提出新民主主义革命的基本思想。", "从失败中认识到土地革命和掌握革命武装的重要性。", "中国人民的觉悟程度和组织程度明显提高，党开始掌握一部分革命武装。"]
+      },
+      {
+        title: "陕甘革命根据地",
+        summary: "陕甘根据地是土地革命战争后期全国“硕果仅存”的唯一完整革命根据地。",
+        points: ["为红军三大主力长征提供落脚点。", "为中共中央把中国革命“大本营”放在西北提供条件。", "为红军主力改编为八路军、挺进抗日前线提供出发点。", "抗战时期成为全国抗战指挥中心和总后方，首创“三三制”民主政权，并发行货币稳定经济。"]
+      },
+      {
+        title: "瓦窑堡会议",
+        summary: "1935年12月，会议解决了遵义会议没有来得及解决的政治策略问题。",
+        points: ["阐明建立抗日民族统一战线的可能性。", "批判“左”倾关门主义，强调共产党在统一战线中的领导作用。", "规定建立广泛抗日民族统一战线的具体政策。", "决定以“人民共和国”口号代替“工农共和国”。"]
+      },
+      {
+        title: "遵义会议",
+        summary: "遵义会议是党的历史上生死攸关的转折点，标志党在政治上开始走向成熟。",
+        points: ["集中解决当时具有决定意义的军事问题和组织问题。", "增选毛泽东为中央政治局常务委员，委托张闻天起草《遵义会议决议》。", "会后不久，张闻天担任新的领导人，成立周恩来、毛泽东、王稼祥组成的三人团。", "会议在党同共产国际联系中断的情况下独立自主作出重大决策。", "开始确立以毛泽东为代表的马克思主义正确路线在中共中央的领导地位。", "鲜明特点是坚持真理、修正错误，独立自主解决中国革命实际问题。"]
+      },
+      {
+        title: "延安整风和开门整风",
+        summary: "整风运动的主要内容是反对主观主义、宗派主义和党八股。",
+        points: ["反对主观主义以整顿学风，是整风运动最主要的任务。", "主观主义实质是理论脱离实际，颠倒认识和实践的关系。", "主要表现形式是教条主义和经验主义，尤其以教条主义为整风重点。", "1957年中共中央决定开展反官僚主义、宗派主义和主观主义的开门整风。"]
+      }
+    ]
+  },
+  {
+    id: "sixiu-choice", title: "思修", note: "道德核心与中国精神",
+    items: [
+      {
+        title: "社会主义道德",
+        summary: "以为人民服务为核心，以集体主义为原则。",
+        points: ["为人民服务是社会主义道德的核心。", "为人民服务是社会主义道德区别和优越于其他社会形态道德的显著标志。", "集体主义是社会主义道德的原则。"]
+      },
+      {
+        title: "中国精神",
+        summary: "中国精神是兴国强国之魂，是实现中华民族伟大复兴不可或缺的精神支撑。",
+        points: ["中国精神是凝聚中国力量的精神纽带。", "中国精神是激发创新创造的精神动力。", "中国精神是推进复兴伟业的精神支柱。", "中华民族崇尚精神的传统表现为：对物质生活和精神生活关系的独到理解、对理想的不懈追求、对品格养成的重视。"]
+      }
+    ]
+  },
+  {
+    id: "current-choice", title: "新思想 / 时政", note: "新质生产力、服贸会与外交时政",
+    items: [
+      {
+        title: "《中共中央国务院关于发展新质生产力的意见》",
+        summary: "统筹好政府和市场、质态和业态、改革和发展、自主和开放的关系。",
+        points: ["政府和市场关系被置于首位。", "政府有所为：优化市场环境、矫正市场失灵、规范竞争秩序。", "政府有所不为：严禁借发展新质生产力之名搞恶性招商引资、盲目跟风上项目、乱烧钱。", "推动先进生产要素顺畅流动，加快提升全要素生产率。"]
+      },
+      {
+        title: "2026年服贸会",
+        summary: "主题为“全球服务，互惠共享”，聚焦扩大开放、深化合作、引领创新。",
+        points: ["服贸会聚焦服务业制度型开放，是我国推进高水平对外开放的重要平台。", "联通国内国际两个市场、两种资源，畅通国内国际双循环。", "是构建新发展格局的窗口。", "是服务贸易领域面向全球的国际公共产品。"]
+      },
+      {
+        title: "神舟二十四号载人飞船",
+        summary: "2026年11月25日在酒泉卫星发射中心成功发射。",
+        points: ["使用长征二号F遥二十四运载火箭。", "是中国载人航天工程进入空间站应用与发展阶段的第8次载人飞行任务。", "是工程立项实施以来的第41次发射任务。", "首次迎来外籍航天员到访“天宫”。", "航天员朱杨柱成为我国首位执行一年期在轨驻留试验任务的航天员。"]
+      },
+      {
+        title: "朱德同志诞辰140周年座谈会",
+        summary: "朱德是伟大的马克思主义者、无产阶级革命家、政治家、军事家，中国人民解放军的主要缔造者之一。",
+        points: ["朱德是中华人民共和国的开国元勋，党的第一代中央领导集体的重要成员。", "为中国人民解放事业和社会主义革命、建设事业建立不朽功勋。", "习近平总书记号召全党学习朱德同志的崇高思想品德和精神风范。", "命题提示：学习朱德精神风范的“四个方向”属于全选项。"]
+      },
+      {
+        title: "习近平同金正恩举行会谈",
+        summary: "中朝关系历经考验，始终守望相助、命运与共、团结协作。",
+        points: ["三个不会改变：重视中朝传统友好的坚定立场不会改变；支持朝鲜社会主义事业的坚定支持不会改变；维护双方共同利益和良好战略环境的坚定决心不会改变。", "中朝两党交往要发挥党际渠道优势，活跃开展交往合作，深化治党治国经验交流互鉴。", "提升两党的领导水平和长期执政能力，引领两国社会主义事业行稳致远。", "中朝关系的本质是社会主义国家之间的关系。", "命题提示：发展中朝双边关系方向的题目属于全选项。"]
+      },
+      {
+        title: "中餐申遗成功",
+        summary: "“中餐——中国人关于食物烹饪及享用的知识和实践”列入联合国教科文组织人类非物质文化遗产代表作名录。",
+        points: ["2026年12月1日在福建厦门召开的教科文组织相关政府间委员会第21届常会上通过评审。", "中国共有46个项目列入联合国教科文组织非物质文化遗产名录名册，总数继续居世界第一。", "中餐体现应时取物、取之有度、物尽其用等自然理念。", "中餐具有全民参与、代际相传、多族群兼容共生的传承样貌。", "非遗保护不是封存隔离，而是守护遗产自我延续、自我更新的内生活力。", "中国以持续实践和探索，为国际非遗事业贡献中国智慧、提供中国方案。"]
+      }
+    ]
+  }
+];
+POLITICAL_CHOICE_GROUPS.forEach(group => group.items.forEach((item, index) => {
+  item.key = group.id + ":" + index;
+  item.groupId = group.id;
+  item.groupTitle = group.title;
+}));
+const POLITICAL_CHOICE_ITEMS = POLITICAL_CHOICE_GROUPS.flatMap(group => group.items);
 const POLITICS_ESSENCE_TEXT = {
   "my-universal": [
     "马克思主义哲学认为 A 与 B 是辩证统一的。A 是____，B 是____，二者在内容、地位和作用上各有区别，又相互依存、共属统一整体，在一定条件下可以相互转化。",
@@ -5797,7 +5960,7 @@ const POLICY_ESSENCE_DECK = DATA.find(deck => deck.id === "policy");
 if (POLICY_ESSENCE_DECK) POLICY_ESSENCE_DECK.short = "当代 38题";
 
 
-const POLITICAL_DECK_IDS = ["mayuan", "sishu", "mzsg", "newthought", "policy"];
+const POLITICAL_DECK_IDS = ["mayuan", "sishu", "mzsg", "newthought", "policy", "political-choice"];
 const CUSTOM_DECK_ID = "custom";
 const STORAGE_KEY = "kaoyan-zhengzhi-memo-v1";
 const DAILY_GOAL = 3;
@@ -5837,7 +6000,7 @@ function rebuildCatalog() {
   })));
   CARD_MAP = new Map(ALL_CARDS.map(card => [card.id, card]));
 }
-let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), historyAtlasTab: "timeline", historyAtlasPeriod: "court", navHistory: [], restoringNavigation: false, currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false,
+let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), choiceGroup: "all", choiceRevealed: new Set(), historyAtlasTab: "timeline", historyAtlasPeriod: "court", navHistory: [], restoringNavigation: false, currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false,
   maskRevealed: false, revealedBlanks: new Set(), historyRevealed: new Set(), mindMapCollapsed: new Set(), pendingAnnotation: null, dictationResult: null, dictationStarted: false,
   dictationTimerStartedAt: null, dictationTimerAccumulated: 0, dictationTimerRunning: false, dictationTimerInterval: null,
   timerRunning: true, timerStartedAt: null,
@@ -6742,6 +6905,42 @@ function renderHistoryAtlas() {
   const branchCount = HISTORY_MAP_BRANCHES.length;
   return `<section class="history-atlas"><div class="atlas-hero"><div class="atlas-hero-copy"><div class="atlas-kicker">DESIGN HISTORY ATLAS</div><h3>设计史详细图谱</h3><p>把时代、人物、运动、代表作品和历史影响放到同一张知识地图中。时间线用于建立先后关系，思维导图用于比较人物与运动之间的传承、反叛和影响。</p></div><div class="atlas-stats"><div class="atlas-stat"><strong>${periodCount}</strong><span>历史时期</span></div><div class="atlas-stat"><strong>${topicCount}</strong><span>核心考点</span></div><div class="atlas-stat"><strong>${branchCount}</strong><span>知识分支</span></div></div></div><div class="atlas-tabs" role="tablist"><button class="atlas-tab${view.historyAtlasTab === "timeline" ? " active" : ""}" data-history-atlas-tab="timeline">纵向时间线</button><button class="atlas-tab${view.historyAtlasTab === "mindmap" ? " active" : ""}" data-history-atlas-tab="mindmap">关系思维导图</button></div><div class="atlas-panel">${view.historyAtlasTab === "mindmap" ? renderAtlasMindMap() : renderAtlasTimeline()}</div></section>`;
 }
+function getFilteredChoiceGroups() {
+  const query = view.search.trim().toLowerCase();
+  return POLITICAL_CHOICE_GROUPS.map(group => {
+    if (!query && view.choiceGroup !== "all" && view.choiceGroup !== group.id) return null;
+    const items = group.items.filter(item => !query || [item.title, item.summary, ...item.points].join(" ").toLowerCase().includes(query));
+    return items.length ? { ...group, items } : null;
+  }).filter(Boolean);
+}
+function renderPoliticalChoiceModule() {
+  const groups = getFilteredChoiceGroups();
+  const visibleCount = groups.reduce((sum, group) => sum + group.items.length, 0);
+  const groupButtons = `<button class="choice-group-btn${view.choiceGroup === "all" ? " active" : ""}" data-choice-group="all">全部 ${POLITICAL_CHOICE_ITEMS.length}</button>` + POLITICAL_CHOICE_GROUPS.map(group => `<button class="choice-group-btn${view.choiceGroup === group.id ? " active" : ""}" data-choice-group="${group.id}">${escapeHtml(group.title)} ${group.items.length}</button>`).join("");
+  const sections = groups.map(group => {
+    const cards = group.items.map(item => {
+      const open = view.choiceRevealed.has(item.key);
+      const number = POLITICAL_CHOICE_ITEMS.findIndex(entry => entry.key === item.key) + 1;
+      return `<article class="choice-card${open ? " open" : ""}" data-choice-card="${item.key}"><button class="choice-card-head" data-choice-key="${item.key}" aria-expanded="${String(open)}"><span class="choice-card-num">${String(number).padStart(2,"0")}</span><span class="choice-card-title"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(group.title)} · ${item.points.length} 个核心要点</small></span><span class="choice-card-state">${open ? "已揭晓" : "点击揭晓"}</span></button><div class="choice-card-body"><p class="choice-summary">${escapeHtml(item.summary)}</p><ul class="choice-points">${item.points.map(point => `<li>${escapeHtml(point)}</li>`).join("")}</ul></div></article>`;
+    }).join("");
+    return `<section class="choice-section"><div class="choice-section-head"><h4>${escapeHtml(group.title)}</h4><p>${escapeHtml(group.note)}</p><span>${group.items.length} 个考点</span></div><div class="choice-grid">${cards}</div></section>`;
+  }).join("");
+  return `<section class="choice-module"><div class="choice-intro"><div class="choice-intro-copy"><div class="choice-kicker">CHOICE PREDICTIONS</div><h3>政治选择题预测</h3><p>依据押题讲义整理 17 个选择题高频考点，按马原、史纲、思修和时政分组。先看标题回忆关键词，再点击揭晓完整要点。</p></div><div class="choice-intro-stat"><strong>${POLITICAL_CHOICE_ITEMS.length}</strong><span>核心考点</span></div></div><div class="choice-group-filter">${groupButtons}</div><div class="choice-toolbar"><span class="choice-result">当前显示 ${visibleCount} 个考点 · 点击条目揭晓要点</span><div class="choice-toolbar-actions"><button data-choice-action="reveal">全部揭晓</button><button data-choice-action="recover">重新遮盖</button></div></div>${sections || '<div class="choice-empty">没有找到匹配的选择题考点，换个关键词试试。</div>'}</section>`;
+}
+function setChoiceCardState(button, open) {
+  if (!button) return;
+  const key = button.dataset.choiceKey;
+  if (open) view.choiceRevealed.add(key); else view.choiceRevealed.delete(key);
+  const card = document.querySelector(`[data-choice-card="${key}"]`);
+  if (!card) return;
+  card.classList.toggle("open", open);
+  button.setAttribute("aria-expanded", String(open));
+  const state = button.querySelector(".choice-card-state");
+  if (state) state.textContent = open ? "已揭晓" : "点击揭晓";
+}
+function setVisibleChoiceState(open) {
+  document.querySelectorAll("[data-choice-key]").forEach(button => setChoiceCardState(button, open));
+}
 function renderDashboard() {
   updateBackStepButton();
   const today = ensureToday();
@@ -6764,8 +6963,9 @@ function renderDashboard() {
   const sections = document.getElementById("deckSections");
   const isVocab = view.deckFilter === "vocab";
   const isAtlas = view.deckFilter === "designatlas";
-  document.getElementById("statusFilter").classList.toggle("hidden", isVocab || isAtlas);
-  document.getElementById("searchInput").placeholder = isVocab ? "搜索单词、词组或中文释义" : isAtlas ? "搜索设计史人物、运动或作品" : "搜索主题或关键词";
+  const isPoliticalChoice = view.deckFilter === "political-choice";
+  document.getElementById("statusFilter").classList.toggle("hidden", isVocab || isAtlas || isPoliticalChoice);
+  document.getElementById("searchInput").placeholder = isVocab ? "搜索单词、词组或中文释义" : isAtlas ? "搜索设计史人物、运动或作品" : isPoliticalChoice ? "搜索选择题考点或关键词" : "搜索主题或关键词";
   if (isVocab) {
     document.getElementById("librarySub").textContent = `共 ${VOCAB_ENTRIES.length} 个必备单词与词组 · 点击词卡揭晓中文释义`;
     sections.innerHTML = renderVocabModule();
@@ -6774,6 +6974,11 @@ function renderDashboard() {
   if (isAtlas) {
     document.getElementById("librarySub").textContent = `共 ${HISTORY_PERIODS.length} 个时期 · 37 个设计史知识点 · ${HISTORY_MAP_BRANCHES.length} 条关系分支`;
     sections.innerHTML = renderHistoryAtlas();
+    return;
+  }
+  if (isPoliticalChoice) {
+    document.getElementById("librarySub").textContent = `共 ${POLITICAL_CHOICE_ITEMS.length} 个选择题高频考点 · 按马原、史纲、思修和时政分类`;
+    sections.innerHTML = renderPoliticalChoiceModule();
     return;
   }
   document.getElementById("statusFilter").classList.remove("hidden");
@@ -6809,6 +7014,7 @@ function getNavigationSnapshot() {
     statusFilter: view.statusFilter,
     search: view.search,
     vocabGroup: view.vocabGroup,
+    choiceGroup: view.choiceGroup,
     historyAtlasTab: view.historyAtlasTab,
     historyAtlasPeriod: view.historyAtlasPeriod,
     currentCardId: view.currentCardId,
@@ -6839,6 +7045,7 @@ function goHome() {
   view.statusFilter = "all";
   view.search = "";
   view.vocabGroup = "all";
+  view.choiceGroup = "all";
   view.historyAtlasTab = "timeline";
   view.historyAtlasPeriod = "court";
   const searchInput = document.getElementById("searchInput");
@@ -6852,6 +7059,7 @@ function applyNavigationSnapshot(snapshot) {
   view.statusFilter = snapshot.statusFilter || "all";
   view.search = snapshot.search || "";
   view.vocabGroup = snapshot.vocabGroup || "all";
+  view.choiceGroup = snapshot.choiceGroup || "all";
   view.historyAtlasTab = snapshot.historyAtlasTab || "timeline";
   view.historyAtlasPeriod = snapshot.historyAtlasPeriod || "court";
   const searchInput = document.getElementById("searchInput");
@@ -7351,7 +7559,12 @@ document.addEventListener("click", event => {
   const atlasTab = event.target.closest("[data-history-atlas-tab]");
   if (atlasTab) { pushNavigationSnapshot(); view.historyAtlasTab = atlasTab.dataset.historyAtlasTab; renderDashboard(); return; }
   const atlasPeriod = event.target.closest("[data-history-atlas-period]");
-  if (atlasPeriod) { pushNavigationSnapshot(); view.historyAtlasPeriod = atlasPeriod.dataset.historyAtlasPeriod; renderDashboard(); return; }  const vocabGroupBtn = event.target.closest("[data-vocab-group]");
+  if (atlasPeriod) { pushNavigationSnapshot(); view.historyAtlasPeriod = atlasPeriod.dataset.historyAtlasPeriod; renderDashboard(); return; }  const choiceGroupBtn = event.target.closest("[data-choice-group]");
+  if (choiceGroupBtn) { pushNavigationSnapshot(); view.choiceGroup = choiceGroupBtn.dataset.choiceGroup; renderDashboard(); return; }
+  const choiceAction = event.target.closest("[data-choice-action]");
+  if (choiceAction) { setVisibleChoiceState(choiceAction.dataset.choiceAction === "reveal"); return; }
+  const choiceKey = event.target.closest("[data-choice-key]");
+  if (choiceKey) { setChoiceCardState(choiceKey, !view.choiceRevealed.has(choiceKey.dataset.choiceKey)); return; }  const vocabGroupBtn = event.target.closest("[data-vocab-group]");
   if (vocabGroupBtn) { pushNavigationSnapshot(); view.vocabGroup = vocabGroupBtn.dataset.vocabGroup; renderDashboard(); return; }
   const vocabAction = event.target.closest("[data-vocab-action]");
   if (vocabAction) { setVisibleVocabState(vocabAction.dataset.vocabAction === "reveal"); return; }
@@ -7691,6 +7904,7 @@ function syncCatalogMeta() {
   const counts = Object.fromEntries(DATA.map(deck => [deck.id, deck.cards.length]));
   counts.vocab = VOCAB_ENTRIES.length;
   counts.designatlas = HISTORY_PERIODS.length;
+  counts["political-choice"] = POLITICAL_CHOICE_ITEMS.length;
   const politicsCount = ["mayuan", "sishu", "mzsg", "newthought", "policy"].reduce((sum, id) => sum + (counts[id] || 0), 0);
   const uxCount = counts.ux || 0;
   const englishCount = counts.english || 0;
@@ -7702,7 +7916,7 @@ function syncCatalogMeta() {
   document.querySelector('[data-deck-filter="all"] .nav-count').textContent = String(ALL_CARDS.length);
   const politicsBadge = document.querySelector('[data-deck-filter="politics"] .nav-count');
   if (politicsBadge) politicsBadge.textContent = String((counts.mayuan || 0) + (counts.sishu || 0) + (counts.mzsg || 0) + (counts.newthought || 0) + (counts.policy || 0));
-  ["mayuan", "sishu", "mzsg", "newthought", "policy", "ux", "english", "vocab", "designhistory", "designatlas", "custom"].forEach(id => {
+  ["mayuan", "sishu", "mzsg", "newthought", "policy", "political-choice", "ux", "english", "vocab", "designhistory", "designatlas", "custom"].forEach(id => {
     const badge = document.querySelector(`[data-deck-filter="${id}"] .nav-count`);
     if (badge) badge.textContent = String(counts[id] || 0);
   });
