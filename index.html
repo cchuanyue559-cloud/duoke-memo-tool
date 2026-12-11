@@ -270,6 +270,7 @@
   .choice-card-state { padding: 3px 7px; border-radius: 999px; background: var(--red-soft); color: var(--red-deep); font-size: 8px; }
   .choice-card-body { display: none; padding: 0 16px 15px 58px; }
   .choice-card.open .choice-card-body { display: block; }
+  .choice-keyword { color: var(--red); font-weight: 700; }
   .choice-summary { margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid var(--red); border-radius: 0 8px 8px 0; background: var(--red-soft); color: var(--red-deep); font-size: 10px; line-height: 1.7; }
   .choice-points { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .choice-points li { position: relative; padding-left: 16px; color: #4f5851; font-size: 10px; line-height: 1.75; }
@@ -5821,6 +5822,25 @@ POLITICAL_CHOICE_GROUPS.forEach(group => group.items.forEach((item, index) => {
   item.groupTitle = group.title;
 }));
 const POLITICAL_CHOICE_ITEMS = POLITICAL_CHOICE_GROUPS.flatMap(group => group.items);
+const POLITICAL_CHOICE_KEYWORDS = {
+  "意识的能动作用": ["意识的能动作用", "目的性和计划性", "创造性", "指导实践", "调控人的行为", "生理活动"],
+  "自由和必然": ["自由", "必然", "客观世界", "历史性的过程", "必然王国", "自由王国", "历史发展的产物"],
+  "实事求是": ["毛泽东思想的基本点", "精髓", "没有调查，没有发言权", "哲学论证", "六届六中全会", "有的放矢", "延安整风", "党的七大"],
+  "新民主主义社会的五种经济成分": ["国营经济", "合作社经济", "个体经济", "私人资本主义经济", "国家资本主义经济", "过渡的形式", "社会主义经济", "资本主义经济"],
+  "大革命的意义": ["反帝反封建", "马克思主义中国化", "新民主主义革命", "土地革命", "革命武装", "觉悟程度和组织程度"],
+  "陕甘革命根据地": ["硕果仅存", "唯一完整革命根据地", "落脚点", "大本营", "出发点", "三三制", "总后方"],
+  "瓦窑堡会议": ["抗日民族统一战线", "可能性", "关门主义", "领导作用", "人民共和国", "工农共和国", "政治策略问题"],
+  "遵义会议": ["军事问题和组织问题", "毛泽东", "中央政治局常务委员", "张闻天", "三人团", "独立自主", "正确路线", "生死攸关的转折点", "政治上开始走向成熟", "坚持真理、修正错误"],
+  "延安整风和开门整风": ["反对主观主义", "宗派主义", "党八股", "学风", "党风", "文风", "教条主义", "经验主义", "开门整风"],
+  "社会主义道德": ["为人民服务", "核心", "集体主义", "原则", "显著标志"],
+  "中国精神": ["兴国强国之魂", "精神纽带", "精神动力", "精神支柱", "品格养成"],
+  "《中共中央国务院关于发展新质生产力的意见》": ["政府和市场", "质态和业态", "改革和发展", "自主和开放", "优化市场环境", "矫正市场失灵", "规范竞争秩序", "恶性招商引资", "盲目跟风", "乱烧钱"],
+  "2026年服贸会": ["全球服务，互惠共享", "扩大开放", "深化合作", "引领创新", "制度型开放", "双循环", "国际公共产品"],
+  "神舟二十四号载人飞船": ["2026年11月25日", "酒泉卫星发射中心", "第8次载人飞行任务", "第41次发射任务", "外籍航天员", "一年期在轨驻留"],
+  "朱德同志诞辰140周年座谈会": ["伟大的马克思主义者", "无产阶级革命家", "政治家", "军事家", "主要缔造者之一", "开国元勋", "第一代中央领导集体", "全选项"],
+  "习近平同金正恩举行会谈": ["三个不会改变", "传统友好", "社会主义事业", "共同利益", "党际渠道", "治党治国经验", "长期执政能力", "社会主义国家之间的关系", "全选项"],
+  "中餐申遗成功": ["人类非物质文化遗产", "46个项目", "世界第一", "应时取物", "取之有度", "物尽其用", "全民参与", "代际相传", "自我更新", "中国智慧"]
+};
 const POLITICS_ESSENCE_TEXT = {
   "my-universal": [
     "马克思主义哲学认为 A 与 B 是辩证统一的。A 是____，B 是____，二者在内容、地位和作用上各有区别，又相互依存、共属统一整体，在一定条件下可以相互转化。",
@@ -6905,6 +6925,14 @@ function renderHistoryAtlas() {
   const branchCount = HISTORY_MAP_BRANCHES.length;
   return `<section class="history-atlas"><div class="atlas-hero"><div class="atlas-hero-copy"><div class="atlas-kicker">DESIGN HISTORY ATLAS</div><h3>设计史详细图谱</h3><p>把时代、人物、运动、代表作品和历史影响放到同一张知识地图中。时间线用于建立先后关系，思维导图用于比较人物与运动之间的传承、反叛和影响。</p></div><div class="atlas-stats"><div class="atlas-stat"><strong>${periodCount}</strong><span>历史时期</span></div><div class="atlas-stat"><strong>${topicCount}</strong><span>核心考点</span></div><div class="atlas-stat"><strong>${branchCount}</strong><span>知识分支</span></div></div></div><div class="atlas-tabs" role="tablist"><button class="atlas-tab${view.historyAtlasTab === "timeline" ? " active" : ""}" data-history-atlas-tab="timeline">纵向时间线</button><button class="atlas-tab${view.historyAtlasTab === "mindmap" ? " active" : ""}" data-history-atlas-tab="mindmap">关系思维导图</button></div><div class="atlas-panel">${view.historyAtlasTab === "mindmap" ? renderAtlasMindMap() : renderAtlasTimeline()}</div></section>`;
 }
+function highlightChoiceKeywords(text, item) {
+  const terms = POLITICAL_CHOICE_KEYWORDS[item.title] || [];
+  if (!terms.length) return escapeHtml(text);
+  const sorted = [...terms].sort((a, b) => b.length - a.length);
+  const termSet = new Set(sorted);
+  const pattern = new RegExp(`(${sorted.map(escapeRegExp).join("|")})`, "g");
+  return String(text).split(pattern).map(part => termSet.has(part) ? `<strong class="choice-keyword">${escapeHtml(part)}</strong>` : escapeHtml(part)).join("");
+}
 function getFilteredChoiceGroups() {
   const query = view.search.trim().toLowerCase();
   return POLITICAL_CHOICE_GROUPS.map(group => {
@@ -6921,7 +6949,7 @@ function renderPoliticalChoiceModule() {
     const cards = group.items.map(item => {
       const open = view.choiceRevealed.has(item.key);
       const number = POLITICAL_CHOICE_ITEMS.findIndex(entry => entry.key === item.key) + 1;
-      return `<article class="choice-card${open ? " open" : ""}" data-choice-card="${item.key}"><button class="choice-card-head" data-choice-key="${item.key}" aria-expanded="${String(open)}"><span class="choice-card-num">${String(number).padStart(2,"0")}</span><span class="choice-card-title"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(group.title)} · ${item.points.length} 个核心要点</small></span><span class="choice-card-state">${open ? "已揭晓" : "点击揭晓"}</span></button><div class="choice-card-body"><p class="choice-summary">${escapeHtml(item.summary)}</p><ul class="choice-points">${item.points.map(point => `<li>${escapeHtml(point)}</li>`).join("")}</ul></div></article>`;
+      return `<article class="choice-card${open ? " open" : ""}" data-choice-card="${item.key}"><button class="choice-card-head" data-choice-key="${item.key}" aria-expanded="${String(open)}"><span class="choice-card-num">${String(number).padStart(2,"0")}</span><span class="choice-card-title"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(group.title)} · ${item.points.length} 个核心要点</small></span><span class="choice-card-state">${open ? "已揭晓" : "点击揭晓"}</span></button><div class="choice-card-body"><p class="choice-summary">${highlightChoiceKeywords(item.summary,item)}</p><ul class="choice-points">${item.points.map(point => `<li>${highlightChoiceKeywords(point,item)}</li>`).join("")}</ul></div></article>`;
     }).join("");
     return `<section class="choice-section"><div class="choice-section-head"><h4>${escapeHtml(group.title)}</h4><p>${escapeHtml(group.note)}</p><span>${group.items.length} 个考点</span></div><div class="choice-grid">${cards}</div></section>`;
   }).join("");
