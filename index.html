@@ -6336,7 +6336,7 @@ function splitIntoSentences(text) {
   return (text.match(/[^。！？]+[。！？]?/g) || [text]).map(item => item.trim()).filter(Boolean);
 }
 function splitIntoClauses(text) {
-  return (text.match(/[^，；。！？：]+[，；。！？：]?/g) || [text]).map(item => item.trim()).filter(Boolean);
+  return (text.match(/[^，；。！？：,;.!?:]+[，；。！？：,;.!?:]?/g) || [text]).map(item => item.trim()).filter(Boolean);
 }
 function getSentenceClozeData(card) {
   return card.paragraphs.flatMap((paragraph, paragraphIndex) => splitIntoSentences(paragraph[1]).map((sentence, sentenceIndex) => ({
@@ -6346,23 +6346,45 @@ function getSentenceClozeData(card) {
 function getSentenceClozeKeys(card) {
   return getSentenceClozeData(card).map(item => item.key);
 }
-function getAdvancedClauseIndexes(clauses) {
-  const candidates = clauses.map((clause, index) => ({
-    index, length: clause.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, "").length
-  })).filter(item => item.length >= 5);
-  const hidden = new Set();
-  candidates.forEach((item, order) => { if (order % 2 === 1) hidden.add(item.index); });
-  if (!hidden.size && candidates.length) hidden.add(candidates[0].index);
-  return hidden;
+function getAdvancedClauseSelection(card) {
+  const paragraphs = card.paragraphs.map((paragraph, paragraphIndex) => {
+    const clauses = splitIntoClauses(paragraph[1]);
+    const candidates = clauses.map((clause, clauseIndex) => ({
+      key: `p${paragraphIndex}-c${clauseIndex}`,
+      clauseIndex,
+      length: clause.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, "").length
+    })).filter(item => item.length >= 5);
+    return { paragraph, paragraphIndex, clauses, candidates };
+  });
+  const allCandidates = paragraphs.flatMap(item => item.candidates);
+  if (!allCandidates.length) return { paragraphs, hiddenKeys: new Set() };
+  const hiddenKeys = new Set();
+  paragraphs.forEach(item => item.candidates.forEach((candidate, order) => {
+    if (order % 2 === 1) hiddenKeys.add(candidate.key);
+  }));
+  if (!hiddenKeys.size) hiddenKeys.add(allCandidates[0].key);
+  const maximum = Math.min(10, allCandidates.length);
+  if (hiddenKeys.size > maximum) {
+    hiddenKeys.clear();
+    if (maximum === 1) hiddenKeys.add(allCandidates[0].key);
+    else for (let i = 0; i < maximum; i += 1) {
+      const position = Math.round(i * (allCandidates.length - 1) / (maximum - 1));
+      hiddenKeys.add(allCandidates[position].key);
+    }
+  }
+  const minimum = Math.min(5, allCandidates.length);
+  if (hiddenKeys.size < minimum) {
+    const remaining = allCandidates.filter(item => !hiddenKeys.has(item.key)).sort((a, b) => b.length - a.length);
+    while (hiddenKeys.size < minimum && remaining.length) hiddenKeys.add(remaining.shift().key);
+  }
+  return { paragraphs, hiddenKeys };
 }
 function getAdvancedClauseData(card) {
-  return card.paragraphs.flatMap((paragraph, paragraphIndex) => {
-    const clauses = splitIntoClauses(paragraph[1]);
-    const hidden = getAdvancedClauseIndexes(clauses);
-    return clauses.map((clause, clauseIndex) => hidden.has(clauseIndex)
-      ? { key: `p${paragraphIndex}-c${clauseIndex}`, clause, paragraphIndex, clauseIndex }
-      : null).filter(Boolean);
-  });
+  const selection = getAdvancedClauseSelection(card);
+  return selection.paragraphs.flatMap(item => item.clauses.map((clause, clauseIndex) => {
+    const key = `p${item.paragraphIndex}-c${clauseIndex}`;
+    return selection.hiddenKeys.has(key) ? { key, clause, paragraphIndex: item.paragraphIndex, clauseIndex } : null;
+  }).filter(Boolean));
 }
 function getAdvancedClozeKeys(card) {
   return getAdvancedClauseData(card).map(item => item.key);
@@ -6373,12 +6395,12 @@ function getChallengeCue(sentence) {
   return clean.slice(0, cueLength);
 }
 function renderAdvancedCloze(card) {
-  return card.paragraphs.map((paragraph, paragraphIndex) => {
-    const clauses = splitIntoClauses(paragraph[1]);
-    const hidden = getAdvancedClauseIndexes(clauses);
+  const selection = getAdvancedClauseSelection(card);
+  return selection.paragraphs.map(item => {
+    const { paragraph, paragraphIndex, clauses } = item;
     const body = clauses.map((clause, clauseIndex) => {
-      if (!hidden.has(clauseIndex)) return escapeHtml(clause);
       const key = `p${paragraphIndex}-c${clauseIndex}`;
+      if (!selection.hiddenKeys.has(key)) return escapeHtml(clause);
       const revealed = view.revealedBlanks.has(key);
       const length = clause.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, "").length;
       return `<button class="clause-blank${revealed ? " revealed" : ""}" data-clause-key="${key}" aria-label="${revealed ? "隐藏" : "揭晓"}第 ${clauseIndex + 1} 个分句">${revealed ? escapeHtml(clause) : `长句回忆<small>${length} 字</small>`}</button>`;
@@ -7251,7 +7273,7 @@ function renderStudy() {
   });
   const levelHints = {
     standard: "隐藏本篇关键词；少于 5 个空时自动补充到 5 至 10 个。",
-    advanced: "隐藏交替出现的长分句，训练句子衔接与完整复述。",
+    advanced: "隐藏长分句；空数偏少时自动适当增加，训练句子衔接与完整复述。",
     challenge: "看句首和字数提示复述整句；按空格可逐句揭晓。"
   };
   document.getElementById("clozeLevelHint").textContent = levelHints[view.clozeLevel];
