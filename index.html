@@ -6284,32 +6284,36 @@ function collectStandardClozeCandidates(card) {
     return lb - la;
   });
 }
+const STANDARD_CLOZE_MERGE_TERMS = ["唯物史观", "中华民族", "会议主题", "根本遵循", "制定实施", "科学指引", "不可逆转"];
 function getStandardClozeKeywords(card) {
   if (STANDARD_CLOZE_CACHE.has(card.id)) return STANDARD_CLOZE_CACHE.get(card.id);
   const cardText = card.paragraphs.map(paragraph => paragraph[1]).join("\n");
-  const base = [...new Set((card.keywords || []).filter(keyword => cardText.includes(keyword)))];
-  let currentCount = countClozeOccurrences(card, base);
-  if (currentCount >= 12 || !card.paragraphs.length) {
-    STANDARD_CLOZE_CACHE.set(card.id, base);
-    return base;
+  const result = [...new Set((card.keywords || []).filter(keyword => cardText.includes(keyword)))];
+  if (!card.paragraphs.length) {
+    STANDARD_CLOZE_CACHE.set(card.id, result);
+    return result;
   }
-  const result = [...base];
-  const overlapping = term => result.some(keyword => keyword.includes(term) || term.includes(keyword));
-  const curated = (STANDARD_CLOZE_EXTRA_KEYWORDS[card.id] || []).filter(term => cardText.includes(term) && !overlapping(term));
-  const candidates = [...curated, ...collectStandardClozeCandidates(card)].filter((term, index, list) => list.indexOf(term) === index && cardText.includes(term) && !overlapping(term));
-  for (const term of candidates) {
-    if (currentCount >= 12) break;
-    const trial = [...result, term];
-    const trialCount = countClozeOccurrences(card, trial);
-    if (trialCount <= 15 && trialCount > currentCount) {
-      result.push(term);
-      currentCount = trialCount;
+  for (const term of STANDARD_CLOZE_MERGE_TERMS) {
+    if (cardText.includes(term) && !result.includes(term)) result.push(term);
+  }
+  let currentCount = countClozeOccurrences(card, result);
+  if (currentCount < 12) {
+    const overlapping = term => result.some(keyword => keyword.includes(term) || term.includes(keyword));
+    const curated = (STANDARD_CLOZE_EXTRA_KEYWORDS[card.id] || []).filter(term => cardText.includes(term) && !overlapping(term));
+    const candidates = [...curated, ...collectStandardClozeCandidates(card)].filter((term, index, list) => list.indexOf(term) === index && cardText.includes(term) && !overlapping(term));
+    for (const term of candidates) {
+      if (currentCount >= 12) break;
+      const trial = [...result, term];
+      const trialCount = countClozeOccurrences(card, trial);
+      if (trialCount <= 15 && trialCount > currentCount) {
+        result.push(term);
+        currentCount = trialCount;
+      }
     }
   }
   STANDARD_CLOZE_CACHE.set(card.id, result);
   return result;
-}
-function highlightKeywords(text, keywords) {
+}function highlightKeywords(text, keywords) {
   return splitByKeywords(text, keywords).map(({ part, isKeyword }) => isKeyword ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)).join("");
 }
 function clozeText(text, keywords, revealed, paragraphIndex, options = {}) {
