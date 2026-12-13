@@ -6289,7 +6289,7 @@ function getStandardClozeKeywords(card) {
   const cardText = card.paragraphs.map(paragraph => paragraph[1]).join("\n");
   const base = [...new Set((card.keywords || []).filter(keyword => cardText.includes(keyword)))];
   let currentCount = countClozeOccurrences(card, base);
-  if (currentCount >= 5 || !card.paragraphs.length) {
+  if (currentCount >= 12 || !card.paragraphs.length) {
     STANDARD_CLOZE_CACHE.set(card.id, base);
     return base;
   }
@@ -6298,10 +6298,10 @@ function getStandardClozeKeywords(card) {
   const curated = (STANDARD_CLOZE_EXTRA_KEYWORDS[card.id] || []).filter(term => cardText.includes(term) && !overlapping(term));
   const candidates = [...curated, ...collectStandardClozeCandidates(card)].filter((term, index, list) => list.indexOf(term) === index && cardText.includes(term) && !overlapping(term));
   for (const term of candidates) {
-    if (currentCount >= 8) break;
+    if (currentCount >= 12) break;
     const trial = [...result, term];
     const trialCount = countClozeOccurrences(card, trial);
-    if (trialCount <= 10 && trialCount > currentCount) {
+    if (trialCount <= 15 && trialCount > currentCount) {
       result.push(term);
       currentCount = trialCount;
     }
@@ -7272,7 +7272,7 @@ function renderStudy() {
     btn.setAttribute("aria-pressed", String(active));
   });
   const levelHints = {
-    standard: "隐藏本篇关键词；少于 5 个空时自动补充到 5 至 10 个。",
+    standard: "隐藏本篇关键词；空数偏少时自动补充到 12 个左右。",
     advanced: "隐藏长分句；空数偏少时自动适当增加，训练句子衔接与完整复述。",
     challenge: "看句首和字数提示复述整句；按空格可逐句揭晓。"
   };
@@ -7412,10 +7412,16 @@ function moveCard(direction) {
   openStudy(ALL_CARDS[(index + direction + ALL_CARDS.length) % ALL_CARDS.length].id);
 }
 function randomCard() {
-  const pool = ALL_CARDS.filter(card => view.deckFilter === "all" || card.deckId === view.deckFilter);
-  const candidates = pool.length ? pool : ALL_CARDS;
-  const card = candidates[Math.floor(Math.random() * candidates.length)];
-  openStudy(card.id); toast("随机抽到：" + card.title);
+  const inScope = card => view.deckFilter === "all" || card.deckId === view.deckFilter || (view.deckFilter === "politics" && POLITICAL_DECK_IDS.includes(card.deckId));
+  const eligible = card => getStatus(card.id) === "fuzzy" || getStatus(card.id) === "mastered";
+  const scopedEligible = ALL_CARDS.filter(card => inScope(card) && eligible(card));
+  const allEligible = ALL_CARDS.filter(eligible);
+  const candidates = scopedEligible.length ? scopedEligible : allEligible;
+  if (!candidates.length) { toast("暂无可抽背内容，请先将模板标记为“需巩固”或“已掌握”"); return; }
+  const withoutCurrent = view.currentCardId && candidates.length > 1 ? candidates.filter(card => card.id !== view.currentCardId) : candidates;
+  const pool = withoutCurrent.length ? withoutCurrent : candidates;
+  const card = pool[Math.floor(Math.random() * pool.length)];
+  openStudy(card.id); toast(`随机抽到（${statusLabel(getStatus(card.id))}）：${card.title}`);
 }
 function startToday() {
   const reviewed = new Set(ensureToday().reviewed);
