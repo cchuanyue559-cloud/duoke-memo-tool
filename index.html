@@ -623,6 +623,16 @@
   .custom-field textarea { resize: vertical; }
   .custom-field small { color: #9a958c; font-size: 9px; line-height: 1.5; }
   .custom-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 19px; }
+  .sample-essay-legend { display: flex; align-items: center; gap: 6px; margin: -4px 0 12px; color: #8c7d98; font-size: 9px; }
+  .sample-legend-swatch { width: 12px; height: 12px; border-radius: 3px; background: #f4dfaa; border: 1px solid #d7bd76; }
+  .sample-template-mark { padding: 0 1px; border-radius: 3px; background: #f4dfaa; color: #654a1f; font-weight: 600; }
+  .sample-essay-panel { margin-top: 14px; padding: 19px 20px; border: 1px solid #d9cce6; border-radius: 12px; background: linear-gradient(135deg,rgba(236,231,244,.72),rgba(255,253,248,.82)); }
+  .sample-essay-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .sample-essay-head strong { display: block; color: var(--violet); font-family: var(--serif); font-size: 17px; }
+  .sample-essay-head span { flex: 0 0 auto; color: #8c7d98; font-size: 9px; }
+  .sample-essay-scenario { margin: 0 0 13px; padding: 9px 11px; border-left: 3px solid var(--violet); border-radius: 0 7px 7px 0; background: rgba(255,255,255,.55); color: #70627b; font-size: 10px; line-height: 1.65; }
+  .sample-essay-paragraph { margin: 0 0 12px; color: #384039; font-family: Georgia,"Times New Roman",serif; font-size: 14px; line-height: 1.9; letter-spacing: .01em; }
+  .sample-essay-paragraph:last-child { margin-bottom: 0; }
   .translation-panel { margin-top: 22px; padding: 19px 20px; border: 1px solid #e7dfd1; border-radius: 12px; background: #faf7f0; }
   .translation-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: #81786d; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
   .translation-item { margin-bottom: 14px; }
@@ -731,6 +741,11 @@
   html[data-theme="dark"] .status-btn { background: #1a201b; border-color: var(--line); color: var(--muted); }
   html[data-theme="dark"] .status-btn[data-status="new"].active { background: #292c27; border-color: #70786d; }
   html[data-theme="dark"] .cue-chip { background: #181e19; border-color: var(--line); color: #c3c9c1; }
+  html[data-theme="dark"] .sample-template-mark { background: #5a4725; color: #ffe0a8; }
+  html[data-theme="dark"] .sample-legend-swatch { background: #5a4725; border-color: #806838; }
+  html[data-theme="dark"] .sample-essay-panel { background: linear-gradient(135deg,rgba(52,40,63,.9),rgba(29,35,30,.9)); border-color: #665278; }
+  html[data-theme="dark"] .sample-essay-scenario { background: rgba(0,0,0,.16); color: #c9b8d8; }
+  html[data-theme="dark"] .sample-essay-paragraph { color: #e3ded5; }
   html[data-theme="dark"] .translation-panel { background: #181e19; border-color: var(--line); }
   html[data-theme="dark"] .translation-text { color: #c9cec7; }
   html[data-theme="dark"] .history-overview-block { background: rgba(25,31,26,.78); border-color: rgba(84,97,86,.72); }
@@ -965,6 +980,7 @@
                 <button class="tool-btn" id="speakBtn">朗读</button>
                 <button class="tool-btn" id="copyBtn">复制</button>
                 <button class="tool-btn hidden" id="translationBtn">查看译文</button>
+                <button class="tool-btn hidden" id="sampleEssayBtn">查看范文</button>
                 <button class="tool-btn hidden" id="legacyCompareBtn">新旧对比</button>
                 <button class="tool-btn" id="printBtn">打印</button>
               </div>
@@ -986,6 +1002,7 @@
               </div>
               <div id="studyContent"></div>
               <div class="translation-panel hidden" id="cardTranslation"></div>
+              <div class="sample-essay-panel hidden" id="sampleEssayPanel"></div>
               <div class="article-cloze-actions hidden" id="articleClozeActions">
                 <button class="btn btn-small" id="revealAllBtn">全部揭晓</button>
                 <button class="btn btn-small" id="recoverBtn">重新遮盖</button>
@@ -2713,6 +2730,73 @@ const VOCAB_GROUPS = [
 ];
 VOCAB_GROUPS.forEach(group => group.entries.forEach((entry, index) => { entry.key = group.id + ":" + index; entry.groupId = group.id; entry.groupTitle = group.title; }));
 const VOCAB_ENTRIES = VOCAB_GROUPS.flatMap(group => group.entries);
+const ENGLISH_SAMPLE_ESSAYS = {
+  "en-official-letter": {
+    title: "范文：建议延长图书馆开放时间",
+    scenario: "Suppose you are Li Ming. Write a letter to the library director to suggest extending opening hours during the examination period.",
+    paragraphs: [
+      "Dear Library Director, I am a senior from the School of Design. The reason why I am writing the letter, to be honest, is to suggest extending the library's opening hours during the final examination period.",
+      "To begin with, many students need a quiet place for concentrated revision after their daytime classes, so the library is often crowded before closing time. In addition, it is my point of view that longer opening hours would not only provide more flexible study time but also reduce pressure on study rooms. Last but not least, staff schedules and safety should be arranged in advance.",
+      "So it is the very moment for the library to consider this proposal. I am looking forward to your reply. Yours truly, Li Ming."
+    ]
+  },
+  "en-personal-letter": {
+    title: "范文：与朋友分享英语口语计划",
+    scenario: "Write a letter to your friend Chris to share how you plan to improve your spoken English.",
+    paragraphs: [
+      "Dear Chris, How are things going? The aim of my letter is to share my plan for improving my spoken English.",
+      "To begin with, I have decided to practise for twenty minutes every morning, so that I can speak more fluently. In addition, it is my point of view that joining an English corner is helpful, which can not only give me more chances to speak but also help me build confidence. Last but not least, I will record my voice and review it every week.",
+      "So it is the very moment for me to take action. I wish you every success in your study and good health. Best wishes, Li Ming."
+    ]
+  },
+  "en-notice": {
+    title: "范文：英语口语社招新告示",
+    scenario: "Write a notice for the English Speaking Club to recruit new members.",
+    paragraphs: [
+      "English Speaking Club Wants You",
+      "Do you want to improve your spoken English and make new friends? Come and join us now. To begin with, the club will hold a forty-minute practice meeting every Wednesday evening, so that members can speak in a relaxed environment. In addition, it is my point of view that topic discussions and short speeches can not only broaden our horizons but also develop communication skills. Last but not least, every member is encouraged to share one useful expression each week.",
+      "So do not hesitate to join us. If you are interested in our club, you could contact us at 132XXXXXXXX. English Speaking Club."
+    ]
+  },
+  "en-minutes": {
+    title: "范文：校园阅读周筹备会议纪要",
+    scenario: "Write the minutes of a meeting held to discuss the arrangements for Campus Reading Week.",
+    paragraphs: [
+      "Minutes about the Campus Reading Week",
+      "Date: December 10, 2026. Present: Li Ming, Wang Fang, Chen Hao and other club members.",
+      "Content: The meeting discussed the theme and schedule of Campus Reading Week. Members agreed to organize a book-sharing session, a reading checklist and a short online campaign. Li Ming will prepare posters, Wang Fang will contact the library, and Chen Hao will collect participants' feedback.",
+      "Adjournment: The meeting ended at 5:30 p.m. The next meeting will be held next Tuesday."
+    ]
+  },
+  "en-picture-essay": {
+    title: "范文：短视频与深度阅读",
+    scenario: "The cartoon shows a student spending hours on short videos while a pile of books remains unopened. Write an essay based on the picture.",
+    paragraphs: [
+      "What remains distinctly clear in the cartoon is that a student keeps scrolling through short videos while a pile of books lies unopened beside him. The symbolic meaning of the cartoon is quite conspicuous: immediate entertainment is quietly taking up the time that should be devoted to deep reading. The ability to concentrate should be claimed even more essential in the digital age.",
+      "The most essential one proves to be that short videos provide instant satisfaction. Even though they can help people relax after a busy day, they consciously weaken sustained attention when used without limits. Another factor that could be used here is that algorithms keep recommending attractive content, which should be brought into the limelight for the time being.",
+      "Then in the end, if everyone of us tended to set a daily limit on screen time, we would have more energy for books and thoughtful learning. On the contrary, if we failed to control digital entertainment, our ability to think deeply would gradually decline. So something, undoubtedly, could be done to settle the issue. Reading for at least thirty minutes a day, as an average citizen, could never fail to be done."
+    ]
+  },
+  "en-chart-essay": {
+    title: "范文：大学生获取知识的主要方式",
+    scenario: "The chart shows how college students obtain knowledge: 55% prefer short videos, 30% choose online courses, and only 15% read printed books. Write an essay based on the chart.",
+    paragraphs: [
+      "What appears distinctly clear in the chart is that short videos have become the most popular way for college students to obtain knowledge, accounting for 55 percent, followed by online courses at 30 percent and printed books at only 15 percent. Its aim, as everyone can see, is to clarify a fact that digital resources are changing the way young people learn.",
+      "The most essential one proves to be that short videos offer convenient and vivid explanations, which can quickly attract users in a busy life. Even though this form is efficient for acquiring basic information, it may consciously weaken systematic thinking when learners rely on it too much. Another factor that could be used here is that online courses provide flexible schedules, while printed books still support deep and continuous reading.",
+      "Then in the end, if everyone of us tended to combine short videos, online courses and traditional reading, we would build a more balanced learning pattern. On the contrary, if we failed to choose suitable sources, superficial information might replace real understanding. So something, undoubtedly, could be done to settle the issue. Using digital resources wisely and reading systematically, as an average citizen, could never fail to be done."
+    ]
+  }
+};
+const ENGLISH_SAMPLE_TEMPLATE_PHRASES = {
+  "en-official-letter": ["Dear", "I am a senior from", "The reason why I am writing the letter, to be honest, is to", "To begin with", "so", "In addition, it is my point of view that", "not only", "but also", "Last but not least", "So it is the very moment for", "I am looking forward to your reply", "Yours truly"],
+  "en-personal-letter": ["Dear", "How are things going?", "The aim of my letter is to", "To begin with", "so that", "In addition, it is my point of view that", "not only", "but also", "Last but not least", "So it is the very moment for me to", "I wish you every success in your study and good health", "Best wishes"],
+  "en-notice": ["Do you want to", "Come and join us now", "To begin with", "so that", "In addition, it is my point of view that", "not only", "but also", "Last but not least", "So do not hesitate to join us", "If you are interested in our club, you could contact us at"],
+  "en-minutes": ["Minutes about", "Date:", "Present:", "Content:", "Adjournment:"],
+  "en-picture-essay": ["What remains distinctly clear in the cartoon is that", "The symbolic meaning of the cartoon is quite conspicuous", "should be claimed even more essential", "The most essential one proves to be that", "Even though", "Another factor that could be used here is that", "in a sort of sense", "which should be brought into the limelight for the time being", "Then in the end, if everyone of us tended to", "On the contrary, if he failed to", "So something, undoubtedly, could be done to settle the issue", "as an average citizen, could never fail to be done"],
+  "en-chart-essay": ["What appears distinctly clear in the chart is that", "Its aim, as everyone can see, is to clarify a fact that", "The most essential one proves to be that", "Even though", "Another factor that could be used here is that", "Then in the end, if everyone of us tended to", "On the contrary, if he failed to", "So something, undoubtedly, could be done to settle the issue", "as an average citizen, could never fail to be done"]
+};
+ENGLISH_CARDS.forEach(card => { card.sampleEssay = ENGLISH_SAMPLE_ESSAYS[card.id] || null;
+  if (card.sampleEssay) card.sampleEssay.templatePhrases = ENGLISH_SAMPLE_TEMPLATE_PHRASES[card.id] || []; });
 DATA.push({
   id: "english",
   short: "英语作文",
@@ -6020,7 +6104,7 @@ function rebuildCatalog() {
   })));
   CARD_MAP = new Map(ALL_CARDS.map(card => [card.id, card]));
 }
-let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), choiceGroup: "all", choiceRevealed: new Set(), historyAtlasTab: "timeline", historyAtlasPeriod: "court", navHistory: [], restoringNavigation: false, currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false,
+let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), choiceGroup: "all", choiceRevealed: new Set(), historyAtlasTab: "timeline", historyAtlasPeriod: "court", navHistory: [], restoringNavigation: false, currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false, sampleEssayVisible: false,
   maskRevealed: false, revealedBlanks: new Set(), historyRevealed: new Set(), mindMapCollapsed: new Set(), pendingAnnotation: null, dictationResult: null, dictationStarted: false,
   dictationTimerStartedAt: null, dictationTimerAccumulated: 0, dictationTimerRunning: false, dictationTimerInterval: null,
   timerRunning: true, timerStartedAt: null,
@@ -7228,7 +7312,7 @@ function openStudy(id, options = {}) {
   if (view.mode === "dictation" && view.currentCardId) exitDictationSession();
   if (view.currentCardId && view.currentCardId !== id) flushTimer(false);
   const restoredMode = ["full", "cloze", "mask", "outline", "history"].includes(options.mode) ? options.mode : null;
-  view.currentCardId = id; view.mode = restoredMode || (supportsFourDimensionMode(card) ? "history" : "full"); view.maskRevealed = false; view.revealedBlanks = new Set(); view.historyRevealed = new Set(); view.pendingAnnotation = null; view.dictationResult = null; view.dictationStarted = false; view.translationVisible = false; delete state.drafts[id]; resetDictationTimer();
+  view.currentCardId = id; view.mode = restoredMode || (supportsFourDimensionMode(card) ? "history" : "full"); view.maskRevealed = false; view.revealedBlanks = new Set(); view.historyRevealed = new Set(); view.pendingAnnotation = null; view.dictationResult = null; view.dictationStarted = false; view.translationVisible = false; view.sampleEssayVisible = false; delete state.drafts[id]; resetDictationTimer();
   view.timerRunning = true; state.lastCard = id;
   ensureToday().reviewed = [...new Set([...ensureToday().reviewed,id])];
   saveState();
@@ -7288,7 +7372,7 @@ function renderStudy() {
   document.getElementById("speakBtn").textContent = ("speechSynthesis" in window) && speechSynthesis.speaking ? "停止朗读" : "朗读";
   document.getElementById("cueList").innerHTML = card.cues.map(cue => `<button class="cue-chip" data-cue="${escapeHtml(cue)}">${escapeHtml(cue)}</button>`).join("");
   document.getElementById("cueNote").textContent = card.note;
-  renderStudyContent(card); renderTranslationPanel(card); updateTimerDisplay();
+  renderStudyContent(card); renderTranslationPanel(card); renderSampleEssayPanel(card); updateTimerDisplay();
 }
 function syncClozeControls() {
   const recoverBtn = document.getElementById("recoverBtn");
@@ -7312,6 +7396,31 @@ function toggleTranslation() {
   if (!card || !Array.isArray(card.translation) || !card.translation.length) return;
   view.translationVisible = !view.translationVisible;
   renderTranslationPanel(card);
+}
+function highlightSampleTemplateParts(text, phrases) {
+  const terms = [...new Set(phrases || [])].filter(Boolean).sort((a, b) => b.length - a.length);
+  if (!terms.length) return escapeHtml(text);
+  const termSet = new Set(terms);
+  const pattern = new RegExp(`(${terms.map(escapeRegExp).join("|")})`, "g");
+  return String(text).split(pattern).map(part => termSet.has(part) ? `<mark class="sample-template-mark">${escapeHtml(part)}</mark>` : escapeHtml(part)).join("");
+}
+function renderSampleEssayPanel(card) {
+  const panel = document.getElementById("sampleEssayPanel");
+  const button = document.getElementById("sampleEssayBtn");
+  if (!panel || !button) return;
+  const sample = card.sampleEssay;
+  button.classList.toggle("hidden", !sample);
+  button.textContent = view.sampleEssayVisible ? "隐藏范文" : "查看范文";
+  panel.classList.toggle("hidden", !sample || !view.sampleEssayVisible);
+  if (!sample || !view.sampleEssayVisible) { panel.innerHTML = ""; return; }
+  const wordCount = sample.paragraphs.join(" ").match(/[A-Za-z]+(?:['-][A-Za-z]+)?/g)?.length || 0;
+  panel.innerHTML = `<div class="sample-essay-head"><strong>${escapeHtml(sample.title)}</strong><span>约 ${wordCount} 词</span></div><p class="sample-essay-scenario">${escapeHtml(sample.scenario)}</p><div class="sample-essay-legend"><span class="sample-legend-swatch"></span><span>黄色标注为固定模板句式，其余为可替换内容</span></div>${sample.paragraphs.map(paragraph => `<p class="sample-essay-paragraph">${highlightSampleTemplateParts(paragraph, sample.templatePhrases)}</p>`).join("")}`;
+}
+function toggleSampleEssay() {
+  const card = CARD_MAP.get(view.currentCardId);
+  if (!card || !card.sampleEssay) return;
+  view.sampleEssayVisible = !view.sampleEssayVisible;
+  renderSampleEssayPanel(card);
 }
 function renderStudyContent(card) {
   hideWordPopover();
@@ -7846,6 +7955,7 @@ document.getElementById("recoverBtn").addEventListener("click", recoverAll);
 document.getElementById("speakBtn").addEventListener("click", speakCard);
 document.getElementById("copyBtn").addEventListener("click", copyCard);
 document.getElementById("translationBtn").addEventListener("click", toggleTranslation);
+document.getElementById("sampleEssayBtn").addEventListener("click", toggleSampleEssay);
 document.getElementById("printBtn").addEventListener("click", () => window.print());
 document.getElementById("timerToggle").addEventListener("click", toggleTimer);
 document.getElementById("themeToggle").addEventListener("click", toggleTheme);
