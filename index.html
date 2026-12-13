@@ -626,6 +626,13 @@
   .sample-essay-legend { display: flex; align-items: center; gap: 6px; margin: -4px 0 12px; color: #8c7d98; font-size: 9px; }
   .sample-legend-swatch { width: 12px; height: 12px; border-radius: 3px; background: #f4dfaa; border: 1px solid #d7bd76; }
   .sample-template-mark { padding: 0 1px; border-radius: 3px; background: #f4dfaa; color: #654a1f; font-weight: 600; }
+  .format-requirements-panel { margin-top: 14px; padding: 17px 19px; border: 1px solid #e2ceb0; border-radius: 12px; background: linear-gradient(135deg,rgba(244,234,216,.82),rgba(255,253,248,.82)); }
+  .format-requirements-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+  .format-requirements-head strong { color: #8d632b; font-family: var(--serif); font-size: 16px; }
+  .format-requirements-head span { color: #9b866a; font-size: 8px; letter-spacing: .08em; }
+  .format-requirements-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .format-requirements-list li { position: relative; padding-left: 16px; color: #5d625b; font-size: 10px; line-height: 1.7; }
+  .format-requirements-list li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--amber); }
   .sample-essay-panel { margin-top: 14px; padding: 19px 20px; border: 1px solid #d9cce6; border-radius: 12px; background: linear-gradient(135deg,rgba(236,231,244,.72),rgba(255,253,248,.82)); }
   .sample-essay-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
   .sample-essay-head strong { display: block; color: var(--violet); font-family: var(--serif); font-size: 17px; }
@@ -743,6 +750,8 @@
   html[data-theme="dark"] .cue-chip { background: #181e19; border-color: var(--line); color: #c3c9c1; }
   html[data-theme="dark"] .sample-template-mark { background: #5a4725; color: #ffe0a8; }
   html[data-theme="dark"] .sample-legend-swatch { background: #5a4725; border-color: #806838; }
+  html[data-theme="dark"] .format-requirements-panel { background: linear-gradient(135deg,rgba(61,50,34,.9),rgba(29,35,30,.92)); border-color: #655438; }
+  html[data-theme="dark"] .format-requirements-list li { color: #d2cbbb; }
   html[data-theme="dark"] .sample-essay-panel { background: linear-gradient(135deg,rgba(52,40,63,.9),rgba(29,35,30,.9)); border-color: #665278; }
   html[data-theme="dark"] .sample-essay-scenario { background: rgba(0,0,0,.16); color: #c9b8d8; }
   html[data-theme="dark"] .sample-essay-paragraph { color: #e3ded5; }
@@ -1001,6 +1010,7 @@
                 <div class="level-hint" id="clozeLevelHint">隐藏全部关键词，检查完整表述。</div>
               </div>
               <div id="studyContent"></div>
+              <div class="format-requirements-panel hidden" id="formatRequirementsPanel"></div>
               <div class="translation-panel hidden" id="cardTranslation"></div>
               <div class="sample-essay-panel hidden" id="sampleEssayPanel"></div>
               <div class="article-cloze-actions hidden" id="articleClozeActions">
@@ -2795,8 +2805,18 @@ const ENGLISH_SAMPLE_TEMPLATE_PHRASES = {
   "en-picture-essay": ["What remains distinctly clear in the cartoon is that", "The symbolic meaning of the cartoon is quite conspicuous", "should be claimed even more essential", "The most essential one proves to be that", "Even though", "Another factor that could be used here is that", "in a sort of sense", "which should be brought into the limelight for the time being", "Then in the end, if everyone of us tended to", "On the contrary, if he failed to", "So something, undoubtedly, could be done to settle the issue", "as an average citizen, could never fail to be done"],
   "en-chart-essay": ["What appears distinctly clear in the chart is that", "Its aim, as everyone can see, is to clarify a fact that", "The most essential one proves to be that", "Even though", "Another factor that could be used here is that", "Then in the end, if everyone of us tended to", "On the contrary, if he failed to", "So something, undoubtedly, could be done to settle the issue", "as an average citizen, could never fail to be done"]
 };
-ENGLISH_CARDS.forEach(card => { card.sampleEssay = ENGLISH_SAMPLE_ESSAYS[card.id] || null;
-  if (card.sampleEssay) card.sampleEssay.templatePhrases = ENGLISH_SAMPLE_TEMPLATE_PHRASES[card.id] || []; });
+const ENGLISH_FORMAT_REQUIREMENTS = {
+  "en-official-letter": ["称呼顶格写，如 Dear Director,，称呼后用逗号。", "正文按 3 段展开，每段首行缩进约 4 个字母；段间可空一行。", "首段说明身份和写信目的，中段分层说明理由或建议，尾段提出行动并期待回复。", "正式程度高，避免缩写、口语和感叹句。", "结尾使用 Yours truly 或 Yours sincerely，署名 Li Ming；正文约 100 词。"],
+  "en-personal-letter": ["称呼顶格写 Dear + 姓名，后加逗号。", "开头可用 How are things going? 等表达自然问候。", "正文按 3 段展开，每段首行缩进；语气亲切但不要过度口语化。", "中段可使用 To begin with、In addition、Last but not least 分层。", "结尾使用 Best wishes，署名 Li Ming；正文约 100 词，不写标题。"],
+  "en-notice": ["标题放在首行居中，可用名词短语或全大写。", "告示通常不写称呼，直接向读者发出号召。", "正文可按 3 段组织：吸引参与、说明活动安排与价值、写报名方式。", "必须交代时间、地点、活动内容、参与方式和联系人及电话。", "结尾可写发布单位；正文约 100 词。"],
+  "en-minutes": ["标题使用 Minutes about + 会议主题，置于首行居中。", "按 Date、Present、Content、Adjournment 四项逐条记录。", "日期和参会人员信息简洁完整，姓名之间用逗号分隔。", "Content 写讨论事项、会议决定和任务分工，不写主观评论。", "不使用书信称呼和祝福语；全文约 80 至 100 词。"],
+  "en-picture-essay": ["采用三段式：描述图画 → 分析寓意与原因 → 评论与建议。", "首段描述人物、动作、场景和文字信息，避免只写一句概述。", "第二段提炼寓意并写出至少两个原因，避免只复述画面。", "第三段给出正反结果和行动建议，观点要明确。", "正文约 160 至 200 词，不使用编号或小标题。"],
+  "en-chart-essay": ["采用三段式：描述数据 → 分析原因 → 结论与建议。", "首段引用 2 至 3 个关键数据，比较最高、最低或变化趋势。", "第二段解释数据背后的原因，避免逐项罗列所有数字。", "第三段写趋势判断和行动建议，不能只描述图表。", "正文约 160 至 200 词，不使用表格或小标题。"]
+};ENGLISH_CARDS.forEach(card => {
+  card.sampleEssay = ENGLISH_SAMPLE_ESSAYS[card.id] || null;
+  if (card.sampleEssay) card.sampleEssay.templatePhrases = ENGLISH_SAMPLE_TEMPLATE_PHRASES[card.id] || [];
+  card.formatRequirements = ENGLISH_FORMAT_REQUIREMENTS[card.id] || [];
+});
 DATA.push({
   id: "english",
   short: "英语作文",
@@ -7372,7 +7392,7 @@ function renderStudy() {
   document.getElementById("speakBtn").textContent = ("speechSynthesis" in window) && speechSynthesis.speaking ? "停止朗读" : "朗读";
   document.getElementById("cueList").innerHTML = card.cues.map(cue => `<button class="cue-chip" data-cue="${escapeHtml(cue)}">${escapeHtml(cue)}</button>`).join("");
   document.getElementById("cueNote").textContent = card.note;
-  renderStudyContent(card); renderTranslationPanel(card); renderSampleEssayPanel(card); updateTimerDisplay();
+  renderStudyContent(card); renderFormatRequirements(card); renderTranslationPanel(card); renderSampleEssayPanel(card); updateTimerDisplay();
 }
 function syncClozeControls() {
   const recoverBtn = document.getElementById("recoverBtn");
@@ -7403,6 +7423,14 @@ function highlightSampleTemplateParts(text, phrases) {
   const termSet = new Set(terms);
   const pattern = new RegExp(`(${terms.map(escapeRegExp).join("|")})`, "g");
   return String(text).split(pattern).map(part => termSet.has(part) ? `<mark class="sample-template-mark">${escapeHtml(part)}</mark>` : escapeHtml(part)).join("");
+}
+function renderFormatRequirements(card) {
+  const panel = document.getElementById("formatRequirementsPanel");
+  if (!panel) return;
+  const requirements = Array.isArray(card.formatRequirements) ? card.formatRequirements : [];
+  panel.classList.toggle("hidden", !requirements.length);
+  if (!requirements.length) { panel.innerHTML = ""; return; }
+  panel.innerHTML = `<div class="format-requirements-head"><strong>格式要求</strong><span>考研英语一 · 作答规范</span></div><ul class="format-requirements-list">${requirements.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
 }
 function renderSampleEssayPanel(card) {
   const panel = document.getElementById("sampleEssayPanel");
