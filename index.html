@@ -283,7 +283,7 @@
   .atlas-launch-btn:hover { background: #31584f; }
   .history-atlas { display: grid; gap: 14px; }
   .atlas-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 20px; padding: 24px 26px; border-radius: 18px; background: linear-gradient(135deg,#233c35,#3f675d 62%,#587d72); color: #fff; box-shadow: 0 20px 48px rgba(46,82,72,.17); }
-  .atlas-hero::after { content: "37"; position: absolute; right: 180px; bottom: -50px; color: rgba(255,255,255,.055); font-family: Georgia,serif; font-size: 170px; line-height: 1; }
+  .atlas-hero::after { content: "43"; position: absolute; right: 180px; bottom: -50px; color: rgba(255,255,255,.055); font-family: Georgia,serif; font-size: 170px; line-height: 1; }
   .atlas-hero-copy { position: relative; z-index: 1; }
   .atlas-kicker { color: #bcd8cf; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
   .atlas-hero h3 { margin: 5px 0 7px; font-family: var(--serif); font-size: 27px; letter-spacing: .04em; }
@@ -477,6 +477,23 @@
   .cloze-levelbar.newthought .level-btn.active { background: var(--burgundy-soft); }
   .cloze-levelbar.policy .level-btn:hover, .cloze-levelbar.policy .level-btn.active { border-color: var(--slate); color: var(--slate); }
   .cloze-levelbar.policy .level-btn.active { background: var(--slate-soft); }
+  .keyword-dictation-panel { padding: 18px; border: 1px solid #d5e2dd; border-radius: 14px; background: #f8fbf9; }
+  .keyword-dictation-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .keyword-dictation-head strong { display: block; color: var(--history); font-family: var(--serif); font-size: 18px; }
+  .keyword-dictation-head span { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+  .keyword-dictation-count { flex: 0 0 auto; padding: 5px 8px; border-radius: 999px; background: var(--history-soft); color: var(--history); font-size: 9px; }
+  .keyword-dictation-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .keyword-dictation-actions button { padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); color: var(--muted); font-size: 9px; }
+  .keyword-dictation-actions button:hover { border-color: var(--history); color: var(--history); }
+  .keyword-dictation-score { margin-bottom: 14px; padding: 8px 10px; border-radius: 8px; background: var(--history-soft); color: var(--history); font-size: 10px; }
+  .keyword-dictation-body { display: grid; gap: 13px; }
+  .keyword-dictation-paragraph { margin: 0; font-family: var(--serif); font-size: 15px; line-height: 2.45; letter-spacing: .03em; text-align: left; }
+  .keyword-dictation-input { display: inline-block; width: 88px; min-height: 29px; margin: 0 3px; padding: 2px 7px; border: 1px solid #9ebbb1; border-radius: 5px; background: #fff; color: var(--ink); font-family: var(--sans); font-size: 12px; line-height: 1.5; text-align: center; vertical-align: baseline; }
+  .keyword-dictation-input:focus { border-color: var(--history); background: #fff; box-shadow: 0 0 0 3px rgba(63,103,93,.12); }
+  .keyword-dictation-input.correct { border-color: #4c9675; background: #e5f3eb; color: #286149; }
+  .keyword-dictation-input.incorrect { border-color: var(--red); background: var(--red-soft); color: var(--red-deep); }
+  .keyword-dictation-feedback { margin-left: 2px; color: var(--red-deep); font-family: var(--sans); font-size: 8px; }
+  .keyword-dictation-feedback.correct { color: #39815f; }
   .history-mode { display: grid; gap: 16px; }
   .history-intro { padding: 18px 20px; border: 1px solid #dfd8cb; border-radius: 13px; background: #fbf8f2; }
   .history-intro > span { color: var(--history); font-size: 9px; font-weight: 700; letter-spacing: .14em; }
@@ -791,6 +808,10 @@
   html[data-theme="dark"] .atlas-period-detail, html[data-theme="dark"] .atlas-map-branch { background: #18201b; border-color: #35483f; }
   html[data-theme="dark"] .atlas-topic-card, html[data-theme="dark"] .atlas-map-node { background: #202721; border-color: #3b4b42; }
   html[data-theme="dark"] .atlas-map-node:hover { background: var(--history-soft); }
+  html[data-theme="dark"] .keyword-dictation-panel { background: #18201b; border-color: #35483f; }
+  html[data-theme="dark"] .keyword-dictation-input { background: #202721; border-color: #486158; color: var(--ink); }
+  html[data-theme="dark"] .keyword-dictation-input.correct { background: #1f3d31; color: #a7e1c7; }
+  html[data-theme="dark"] .keyword-dictation-actions button { background: #202721; border-color: var(--line); }
   @media (max-width: 1180px) { .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .study-grid { grid-template-columns: minmax(0,1fr) 270px; } .atlas-map-grid { grid-template-columns: 1fr; } }
   @media (pointer: coarse) { .atlas-map-grid { grid-template-columns: 1fr; } }
   @media (max-width: 940px) {
@@ -818,6 +839,9 @@
     .stats-row { grid-template-columns: repeat(2,1fr); gap: 8px; margin-bottom: 27px; } .stat-card { padding: 13px 14px; } .stat-card strong { font-size: 22px; }
     .library-head { align-items: stretch; flex-direction: column; } .library-tools { width: 100%; } .search-input { width: 100%; }
     .card-grid { grid-template-columns: 1fr; } .topic-card { min-height: 190px; }
+    .keyword-dictation-panel { padding: 14px; }
+    .keyword-dictation-head { flex-direction: column; }
+    .keyword-dictation-paragraph { font-size: 14px; line-height: 2.5; }
     .vocab-intro { align-items: flex-start; flex-direction: column; } .vocab-intro-stat { width: 100%; }
     .choice-intro { align-items: flex-start; flex-direction: column; } .choice-intro-stat { width: 100%; }
     .choice-toolbar { align-items: flex-start; flex-direction: column; }
@@ -885,9 +909,9 @@
 
 <main class="layout">
   <aside class="sidebar" aria-label="题库导航">
-    <div class="side-label"><span>题库</span><span id="sideTotal">95 篇</span></div>
+    <div class="side-label"><span>题库</span><span id="sideTotal">101 篇</span></div>
     <nav class="deck-nav" id="deckNav">
-      <button class="nav-item active" data-deck-filter="all">全部模板 <span class="nav-count">95</span></button>
+      <button class="nav-item active" data-deck-filter="all">全部模板 <span class="nav-count">101</span></button>
       <button class="nav-item" data-deck-filter="politics">政治 <span class="nav-count">27</span></button>
       <div class="subdeck-nav" id="politicsSubnav">
         <button class="nav-subitem" data-deck-filter="mayuan">马原 34题 <span class="nav-count">6</span></button>
@@ -901,7 +925,7 @@
       <button class="nav-item" data-deck-filter="ux">用户研究 <span class="nav-count">25</span></button>
       <button class="nav-item" data-deck-filter="english">英语作文 <span class="nav-count">6</span></button>
       <button class="nav-item" data-deck-filter="vocab">作文词汇 <span class="nav-count">111</span></button>
-      <button class="nav-item" data-deck-filter="designhistory">设计史 <span class="nav-count">37</span></button>
+      <button class="nav-item" data-deck-filter="designhistory">设计史 <span class="nav-count">43</span></button>
       <div class="subdeck-nav" id="designSubnav"><button class="nav-subitem" data-deck-filter="designatlas">时间线图谱 <span class="nav-count">12</span></button></div>
       <button class="nav-item" data-deck-filter="custom">我的内容 <span class="nav-count">0</span></button>
 
@@ -921,7 +945,7 @@
 
   <section class="workspace">
     <div id="dashboardView">
-      <section class="hero" aria-labelledby="heroTitle" data-count="95">
+      <section class="hero" aria-labelledby="heroTitle" data-count="101">
         <div class="hero-copy">
           <span class="kicker">冲刺背诵 · 先骨架，后血肉</span>
           <h1 id="heroTitle">背考点，先背骨架，<br><em>再补血肉。</em></h1>
@@ -943,7 +967,7 @@
       <section class="stats-row" aria-label="学习统计">
         <div class="stat-card mastered"><span>已掌握</span><strong id="statMastered">0<small>篇</small></strong></div>
         <div class="stat-card fuzzy"><span>需要巩固</span><strong id="statFuzzy">0<small>篇</small></strong></div>
-        <div class="stat-card"><span>尚未开始</span><strong id="statNew">95<small>篇</small></strong></div>
+        <div class="stat-card"><span>尚未开始</span><strong id="statNew">101<small>篇</small></strong></div>
         <div class="stat-card"><span>今日专注</span><strong id="statMinutes">0<small>分钟</small></strong></div>
       </section>
 
@@ -965,7 +989,7 @@
     <div id="studyView" class="study-view hidden">
       <div class="study-top">
         <div class="study-title-wrap">
-          <button class="back-btn" id="backBtn" aria-label="返回上一步">←</button>
+          <button class="back-btn" id="backBtn" aria-label="返回上一级菜单">←</button>
           <div><div class="study-eyebrow" id="studyEyebrow"></div><h2 id="studyTitle"></h2></div>
         </div>
         <div class="study-nav">
@@ -984,6 +1008,7 @@
                 <button class="mode-btn" data-mode="mask">掩卷</button>
                 <button class="mode-btn" data-mode="outline">提纲</button>
                 <button class="mode-btn hidden" data-mode="history" id="historyModeBtn">四维</button>
+                <button class="mode-btn hidden" data-mode="keyword" id="keywordModeBtn">关键词默写</button>
               </div>
               <div class="toolbar-actions">
                 <button class="tool-btn" id="speakBtn">朗读</button>
@@ -5809,6 +5834,135 @@ const DESIGN_HISTORY_CARDS = [
     ]
   }
 ];
+const DESIGN_HISTORY_SUPPLEMENT = [
+  {
+    id: "dh-teague", title: "沃尔特·提格", trigger: "沃尔特·提格、美国早期工业设计、柯达、班腾相机",
+    tags: ["设计史", "美国工业设计", "补充考点"],
+    prompt: "四维串记：沃尔特·提格的时代、职业经历、代表作品与设计贡献是什么？",
+    keywords: ["沃尔特·提格", "美国最早的工业设计师", "柯达公司", "外形简洁", "安全性好", "使用功能", "便于清洁保养", "美学形式", "技术要求", "柯达照相机包装", "班腾相机"],
+    cues: ["美国早期工业设计师", "与柯达公司设计生涯紧密相关", "外形简洁且安全性好", "功能、清洁与保养", "美学与技术和諧统一", "柯达包装 / 班腾相机"],
+    outline: [["时代", "20世纪美国早期工业设计。"], ["人物", "美国最早的工业设计师之一沃尔特·提格。"], ["作品", "柯达照相机包装、班腾相机。"], ["贡献", "强调简洁外形、使用功能、安全性和美学与技术的统一。"]],
+    note: "重点记住柯达公司与班腾相机，并区分提格“美学形式与技术要求和谐统一”的主张。",
+    exam: ["人物与作品匹配", "美国工业设计发展简答"],
+    history: {
+      era: "20世纪美国早期工业设计形成时期。",
+      people: "沃尔特·提格，美国最早的工业设计师之一。",
+      works: "柯达照相机包装、班腾相机。",
+      contribution: "主张产品外形简洁、少有凹凸、安全性好、注重使用功能、便于清洁保养，并强调美学形式与技术要求和谐统一。",
+      mnemonic: "提格 + 柯达 + 简洁安全 + 易清洁 + 美学技术统一"
+    },
+    paragraphs: [
+      ["人物与时代", "沃尔特·提格是美国最早的工业设计师之一，其设计生涯与柯达公司紧密相关。他处在20世纪美国工业设计逐步职业化的时期，重视产品外形与生产、使用的结合。"],
+      ["作品与主张", "提格的设计强调外形简洁、少有凹凸、安全性好、注重使用功能并便于清洁保养。他主张美学形式与技术要求和谐统一，代表作品包括柯达照相机包装和班腾相机。"]
+    ]
+  },
+  {
+    id: "dh-loos", title: "阿道夫·卢斯", trigger: "阿道夫·卢斯、奥地利、装饰即罪恶、反装饰、空间体量设计、斯坦纳住宅",
+    tags: ["设计史", "现代主义", "补充考点"],
+    prompt: "四维串记：阿道夫·卢斯的时代、设计立场、代表作品与空间理论贡献是什么？",
+    keywords: ["阿道夫·卢斯", "奥地利", "现代建筑奠基人", "装饰即罪恶", "反对装饰", "简单几何形式", "功能主义", "民主", "空间体量设计", "斯坦纳住宅", "装饰和罪恶"],
+    cues: ["奥地利现代建筑奠基人", "装饰即罪恶", "反对装饰与简单几何", "功能主义与民主建筑", "空间体量设计", "斯坦纳住宅 / 装饰和罪恶"],
+    outline: [["时代", "20世纪初奥地利现代建筑转型。"], ["人物", "阿道夫·卢斯。"], ["作品", "斯坦纳住宅、《装饰和罪恶》。"], ["贡献", "以反装饰、功能主义和空间体量设计推动现代建筑转型。"]],
+    note: "卢斯的两个关键词是“装饰即罪恶”和“空间体量设计”，不要把“少即是多”归给他。",
+    exam: ["名词解释：装饰即罪恶", "现代建筑思想简答"],
+    history: {
+      era: "20世纪初奥地利现代建筑和现代主义思想形成时期。",
+      people: "奥地利现代建筑奠基人阿道夫·卢斯。",
+      works: "斯坦纳住宅、《装饰和罪恶》。",
+      contribution: "以“装饰即罪恶”表达反装饰立场，主张简单几何形式、功能主义和建筑的民主性；最大贡献是空间体量设计，促进现代建筑从体量和装饰向空间功能转换。",
+      mnemonic: "卢斯 + 装饰即罪恶 + 简单几何功能 + 空间体量 + 斯坦纳住宅"
+    },
+    paragraphs: [
+      ["思想与主张", "阿道夫·卢斯是奥地利现代建筑奠基人，提出“装饰即罪恶”。他持反装饰立场，主张简单几何形式与功能主义，并认为建筑应当是民主的。"],
+      ["空间贡献", "卢斯的代表作包括斯坦纳住宅和《装饰和罪恶》。他最大的贡献是空间体量设计，促进了现代建筑由体量、装饰向空间功能的转换。"]
+    ]
+  },
+  {
+    id: "dh-design-ethics", title: "设计伦理", trigger: "设计伦理、批判设计、为人民服务、残疾人设计、自然生态",
+    tags: ["设计史", "设计思想", "补充考点"],
+    prompt: "四维串记：设计伦理的时代背景、服务对象、生态要求与核心主张是什么？",
+    keywords: ["设计伦理", "批判设计", "为人民服务", "健康人群", "残疾人", "自然生态环境", "社会责任"],
+    cues: ["批判设计", "设计为人民服务", "不只为健康人群", "为残疾人设计", "与自然生态协调"],
+    outline: [["背景", "现代设计需要反思商业主义和服务对象。"], ["对象", "既服务健康人群，也服务残疾人。"], ["原则", "与自然生态环境协调。"], ["核心", "设计伦理强调为人民服务、社会责任与包容性。"]],
+    note: "设计伦理要同时答出“服务大众与弱势群体”和“与自然生态协调”两个方向。",
+    exam: ["名词解释：设计伦理", "设计社会责任简答"],
+    history: {
+      era: "现代设计进入社会责任与生态反思阶段。",
+      people: "关注公众、弱势群体和生态环境的设计师与设计研究者。",
+      works: "批判设计、包容性设计和生态设计相关实践。",
+      contribution: "主张设计应当为人民服务，不仅服务健康人群，也应为残疾人设计，并与自然生态环境协调。",
+      mnemonic: "批判设计 + 服务人民 + 关爱残障 + 协调生态"
+    },
+    paragraphs: [
+      ["伦理立场", "设计伦理以批判设计为重要表现，强调设计不应当只服从商业利益，而应当承担社会责任。设计应当为人民服务，特别要关注不同群体的真实需求。"],
+      ["服务对象与生态", "设计伦理主张设计不只为健康人群服务，还应当为残疾人等群体设计；同时，设计应与自然生态环境协调，兼顾人的需求、社会公平与可持续发展。"]
+    ]
+  },
+  {
+    id: "dh-morris", title: "威廉·莫里斯", trigger: "威廉·莫里斯、工艺美术运动、拉斐尔前派、现代设计之父、红屋、为大众服务",
+    tags: ["设计史", "工艺美术运动", "补充考点"],
+    prompt: "四维串记：威廉·莫里斯的时代、运动身份、代表作品与设计思想是什么？",
+    keywords: ["威廉·莫里斯", "工艺美术运动", "拉斐尔前派", "现代设计之父", "哥特式风格", "维多利亚风格", "为大众服务", "民主思想", "集体活动", "手工艺", "反对机械化", "批量化生产", "红屋", "菲利普·韦伯"],
+    cues: ["工艺美术运动代表", "拉斐尔前派成员", "现代设计之父", "哥特风格反维多利亚", "为大众服务与民主思想", "手工艺反机械化", "与韦伯共同设计红屋"],
+    outline: [["身份", "工艺美术运动代表人物、拉斐尔前派成员。"], ["主张", "哥特式风格、为大众服务和设计民主思想。"], ["生产观", "强调手工艺，反对机械化、批量化生产。"], ["作品", "与菲利普·韦伯共同设计红屋。"]],
+    note: "莫里斯的核心矛盾是既主张为大众服务，又反对机械化批量生产；红屋与韦伯要成对记忆。",
+    exam: ["人物与作品匹配", "工艺美术运动主张简答"],
+    history: {
+      era: "19世纪英国工艺美术运动发展时期。",
+      people: "威廉·莫里斯，拉斐尔前派成员，工艺美术运动代表人物。",
+      works: "与菲利普·韦伯共同设计红屋，并开展家具、平面和手工艺设计实践。",
+      contribution: "主张哥特式风格、反对维多利亚风格，强调为大众服务和设计民主思想，认为设计工作应是集体活动；坚持手工艺，明确反对机械化、批量化生产。",
+      mnemonic: "莫里斯 + 工艺美术 + 红屋 + 哥特反维多利亚 + 手工艺反机械"
+    },
+    paragraphs: [
+      ["身份与立场", "威廉·莫里斯是工艺美术运动代表人物、拉斐尔前派成员，被称为现代设计之父。他主张哥特式风格，反对维多利亚风格，强调为大众服务，并提出设计的民主思想。"],
+      ["实践与矛盾", "莫里斯认为设计工作应当是集体活动，强调手工艺，明确反对机械化和批量化生产，并与菲利普·韦伯共同设计红屋。其主张具有社会理想色彩，但也存在反对工业化的历史局限。"]
+    ]
+  },
+  {
+    id: "dh-velde", title: "亨利·凡·德·威尔德", trigger: "亨利·凡·德·威尔德、比利时新艺术运动、魏玛工艺美术学校、德国工作同盟、材料本性",
+    tags: ["设计史", "新艺术运动", "补充考点"],
+    prompt: "四维串记：亨利·凡·德·威尔德的时代、设计身份、代表作品与核心技术主张是什么？",
+    keywords: ["亨利·凡·德·威尔德", "比利时", "新艺术运动", "家具", "室内设计", "魏玛工艺美术学校", "德国工作同盟", "创始人", "新技术", "艺术与技术", "材料天然本性", "不赞成批量化", "钢琴凳", "花园椅"],
+    cues: ["比利时新艺术运动代表", "家具与室内设计", "魏玛工艺美术学校", "德国工作同盟创始人之一", "支持新技术与艺术技术结合", "保持材料天然本性", "不赞成批量化", "钢琴凳 / 花园椅"],
+    outline: [["身份", "比利时新艺术运动代表人物。"], ["实践", "在比利时从事新艺术风格家具和室内设计。"], ["教育与组织", "在德国创立魏玛工艺美术学校，参与创立德国工作同盟。"], ["主张", "支持新技术和艺术技术结合，保持材料天然本性，不赞成批量化。"]],
+    note: "威尔德的矛盾点在于支持新技术和艺术结合，但不赞成批量化；钢琴凳、花园椅是代表作品。",
+    exam: ["人物与作品匹配", "新艺术运动代表人物简答"],
+    history: {
+      era: "19世纪末至20世纪初比利时与德国现代设计转型时期。",
+      people: "比利时新艺术运动代表人物亨利·凡·德·威尔德。",
+      works: "钢琴凳、花园椅；在德国创立魏玛工艺美术学校。",
+      contribution: "在比利时从事新艺术风格家具和室内设计，在德国推动艺术与技术结合、支持新技术，并强调保持材料天然本性；同时不赞成批量化生产。",
+      mnemonic: "威尔德 + 比利时新艺术 + 魏玛学校 + 工作同盟 + 艺术技术结合"
+    },
+    paragraphs: [
+      ["身份与设计实践", "亨利·凡·德·威尔德是比利时新艺术运动代表人物，在比利时时期主要从事新艺术风格的家具和室内设计，代表作品包括钢琴凳、花园椅。"],
+      ["教育与技术主张", "他在德国创立魏玛工艺美术学校，是德国工作同盟创始人之一。他支持新技术，主张艺术与技术结合，认为设计应保持材料天然本性，但并不赞成批量化生产。"]
+    ]
+  },
+  {
+    id: "dh-venturi", title: "罗伯特·文丘里", trigger: "罗伯特·文丘里、美国后现代主义、少就是乏味、装饰化、历史建筑、美国通俗文化",
+    tags: ["设计史", "后现代主义", "补充考点"],
+    prompt: "四维串记：罗伯特·文丘里的时代、历史地位、设计主张与代表观点是什么？",
+    keywords: ["罗伯特·文丘里", "美国", "后现代主义建筑奠基人", "少就是乏味", "装饰化", "折衷", "历史建筑", "美国通俗文化"],
+    cues: ["美国后现代主义建筑奠基人", "少就是乏味", "主张装饰化", "采用折衷方式", "吸收历史建筑", "吸收美国通俗文化"],
+    outline: [["时代", "20世纪美国后现代主义建筑兴起。"], ["人物", "美国后现代主义建筑奠基人罗伯特·文丘里。"], ["观点", "提出“少就是乏味”，主张装饰化与折衷。"], ["来源", "吸收历史建筑和美国通俗文化。"]],
+    note: "文丘里用“少就是乏味”反对现代主义的“少即是多”，设计主张强调装饰、折衷和通俗文化。",
+    exam: ["名词解释：少就是乏味", "后现代主义设计简答"],
+    history: {
+      era: "20世纪美国后现代主义建筑兴起时期。",
+      people: "美国后现代主义建筑奠基人罗伯特·文丘里。",
+      works: "后现代主义建筑理论及装饰化、折衷主义设计实践。",
+      contribution: "提出“少就是乏味”，反对现代主义的冷漠简化，主张装饰化并采用折衷方式，吸收历史建筑和美国通俗文化。",
+      mnemonic: "文丘里 + 后现代奠基 + 少就是乏味 + 装饰折衷 + 历史与通俗文化"
+    },
+    paragraphs: [
+      ["历史地位与观点", "罗伯特·文丘里是美国后现代主义建筑奠基人，他提出“少就是乏味”，以鲜明的反现代主义立场强调建筑不应只有冷漠简化。"],
+      ["设计主张", "文丘里主张装饰化，采用折衷的方式组织形式；其设计主张吸收历史建筑和美国通俗文化，推动后现代主义建筑形成更丰富的文化表达。"]
+    ]
+  }
+];
+DESIGN_HISTORY_CARDS.push(...DESIGN_HISTORY_SUPPLEMENT);
 DESIGN_HISTORY_CARDS.forEach((card, index) => { card.num = String(index + 1).padStart(2, "0"); });
 DATA.push({ id: "designhistory", short: "设计史", title: "世界现代设计史 · 核心考点", accent: "history", cards: DESIGN_HISTORY_CARDS });
 
@@ -6839,7 +6993,8 @@ const HISTORY_PERIODS = [
     "cards": [
       "dh-crystal-palace",
       "dh-arts-crafts",
-      "dh-ruskin"
+      "dh-ruskin",
+      "dh-morris"
     ]
   },
   {
@@ -6852,7 +7007,8 @@ const HISTORY_PERIODS = [
       "dh-mackintosh",
       "dh-gaudi",
       "dh-vienna",
-      "dh-horta"
+      "dh-horta",
+      "dh-velde"
     ]
   },
   {
@@ -6865,7 +7021,8 @@ const HISTORY_PERIODS = [
       "dh-werkbund",
       "dh-de-stijl",
       "dh-constructivism",
-      "dh-chicago-school"
+      "dh-chicago-school",
+      "dh-loos"
     ]
   },
   {
@@ -6900,7 +7057,8 @@ const HISTORY_PERIODS = [
       "dh-loewy",
       "dh-streamline",
       "dh-ergonomics",
-      "dh-planned-obsolescence"
+      "dh-planned-obsolescence",
+      "dh-teague"
     ]
   },
   {
@@ -6920,7 +7078,8 @@ const HISTORY_PERIODS = [
     "summary": "好设计原则与需求层次理论把功能、人的需求和使用体验连接起来。",
     "cards": [
       "dh-rams",
-      "dh-maslow"
+      "dh-maslow",
+      "dh-design-ethics"
     ]
   },
   {
@@ -6932,7 +7091,8 @@ const HISTORY_PERIODS = [
       "dh-postmodernism",
       "dh-pop-art",
       "dh-high-tech",
-      "dh-memphis"
+      "dh-memphis",
+      "dh-venturi"
     ]
   },
   {
@@ -6977,17 +7137,17 @@ function renderMindMapBlock(config) {
   return `<div class="history-overview-block mindmap-block" data-mindmap-id="${config.id}"><div class="mindmap-head"><div><div class="overview-kicker">${config.kicker}</div><h3>${escapeHtml(config.title)}</h3></div><div class="mindmap-controls"><button class="mindmap-control-btn" data-mindmap-action="expand" data-mindmap-target="${config.id}">全部展开</button><button class="mindmap-control-btn" data-mindmap-action="collapse" data-mindmap-target="${config.id}">全部收起</button></div></div><div class="mindmap-core"><strong>${escapeHtml(config.core)}</strong><span>${total} 个知识点 · 点击节点进入四维串记</span></div><div class="mindmap-branches">${branchHtml}</div><p class="overview-hint">先看分支关系，再点具体知识点回忆；同一分支可随时收起。</p></div>`;
 }
 const HISTORY_MAP_BRANCHES = [
-  ["theory", "设计思想与需求", "从人的需求到好设计原则", [["需求层次", "dh-maslow"], ["好设计原则", "dh-rams"]]],
+  ["theory", "设计思想与需求", "从人的需求到好设计原则", [["需求层次", "dh-maslow"], ["好设计原则", "dh-rams"], ["设计伦理", "dh-design-ethics"]]],
   ["court", "宫廷装饰风格", "从巴洛克奢华到新古典理性", [["巴洛克", "dh-baroque"], ["洛可可", "dh-rococo"], ["新古典主义", "dh-neoclassic"]]],
-  ["prelude", "现代设计先声", "机器生产暴露技术与艺术矛盾", [["水晶宫", "dh-crystal-palace"], ["工艺美术运动", "dh-arts-crafts"], ["约翰·拉斯金", "dh-ruskin"]]],
-  ["nouveau", "新艺术运动", "自然曲线与地域分支", [["新艺术运动", "dh-art-nouveau"], ["麦金托什", "dh-mackintosh"], ["安东尼·高迪", "dh-gaudi"], ["维也纳分离派", "dh-vienna"], ["维克多·霍塔", "dh-horta"]]],
-  ["organizations", "现代主义组织", "工业化、标准化与功能主义", [["现代主义运动", "dh-modernism"], ["德意志制造同盟", "dh-werkbund"], ["荷兰风格派", "dh-de-stijl"], ["俄国构成主义", "dh-constructivism"], ["芝加哥学派", "dh-chicago-school"]]],
+  ["prelude", "现代设计先声", "机器生产暴露技术与艺术矛盾", [["水晶宫", "dh-crystal-palace"], ["工艺美术运动", "dh-arts-crafts"], ["约翰·拉斯金", "dh-ruskin"], ["威廉·莫里斯", "dh-morris"]]],
+  ["nouveau", "新艺术运动", "自然曲线与地域分支", [["新艺术运动", "dh-art-nouveau"], ["麦金托什", "dh-mackintosh"], ["安东尼·高迪", "dh-gaudi"], ["维也纳分离派", "dh-vienna"], ["维克多·霍塔", "dh-horta"], ["凡·德·威尔德", "dh-velde"]]],
+  ["organizations", "现代主义组织", "工业化、标准化与功能主义", [["现代主义运动", "dh-modernism"], ["德意志制造同盟", "dh-werkbund"], ["荷兰风格派", "dh-de-stijl"], ["俄国构成主义", "dh-constructivism"], ["芝加哥学派", "dh-chicago-school"], ["阿道夫·卢斯", "dh-loos"]]],
   ["masters", "现代主义大师", "机器美学、少即是多与设计教育", [["勒·柯布西耶", "dh-corbusier"], ["彼得·贝伦斯", "dh-behrens"], ["密斯", "dh-mies"], ["格罗皮乌斯", "dh-gropius"]]],
   ["bauhaus", "包豪斯教育", "三大构成与工业化设计教育", [["伊顿与基础课", "dh-itten"], ["包豪斯", "dh-bauhaus"]]],
   ["deco", "装饰艺术运动", "现代几何与奢华装饰并存", [["装饰艺术运动", "dh-art-deco"]]],
-  ["american", "美国工业设计", "商业、流线与人体尺度", [["雷蒙德·罗维", "dh-loewy"], ["流线型运动", "dh-streamline"], ["人体工程学", "dh-ergonomics"], ["有计划废止制", "dh-planned-obsolescence"]]],
+  ["american", "美国工业设计", "商业、流线与人体尺度", [["雷蒙德·罗维", "dh-loewy"], ["沃尔特·提格", "dh-teague"], ["流线型运动", "dh-streamline"], ["人体工程学", "dh-ergonomics"], ["有计划废止制", "dh-planned-obsolescence"]]],
   ["postwar", "战后设计体系", "国际主义、减少主义与系统设计", [["国际主义风格", "dh-international-style"], ["乌尔姆设计学院", "dh-ulm"]]],
-  ["postmodern", "后现代多元设计", "反少则多、大众文化与技术审美", [["后现代主义", "dh-postmodernism"], ["波普艺术", "dh-pop-art"], ["高技派", "dh-high-tech"], ["孟菲斯集团", "dh-memphis"]]],
+  ["postmodern", "后现代多元设计", "反少则多、大众文化与技术审美", [["后现代主义", "dh-postmodernism"], ["罗伯特·文丘里", "dh-venturi"], ["波普艺术", "dh-pop-art"], ["高技派", "dh-high-tech"], ["孟菲斯集团", "dh-memphis"]]],
   ["contemporary", "当代设计", "现代主义回归与北欧人文", [["新现代主义", "dh-neo-modernism"], ["斯堪的纳维亚设计", "dh-scandinavian"]]]
 ];
 function historyMindMapHtml() {
@@ -6995,7 +7155,7 @@ function historyMindMapHtml() {
     id: "history",
     kicker: "KNOWLEDGE MAP",
     title: "设计史人物—运动—思想关系图",
-    core: "现代设计史 · 37 个核心考点",
+    core: `现代设计史 · ${HISTORY_MAP_BRANCHES.reduce((sum, branch) => sum + branch[3].length, 0)} 个核心考点`,
     branches: HISTORY_MAP_BRANCHES
   });
 }function userResearchWorkflowHtml() {
@@ -7203,7 +7363,7 @@ function renderDashboard() {
     return;
   }
   if (isAtlas) {
-    document.getElementById("librarySub").textContent = `共 ${HISTORY_PERIODS.length} 个时期 · 37 个设计史知识点 · ${HISTORY_MAP_BRANCHES.length} 条关系分支`;
+    document.getElementById("librarySub").textContent = `共 ${HISTORY_PERIODS.length} 个时期 · ${DESIGN_HISTORY_CARDS.length} 个设计史知识点 · ${HISTORY_MAP_BRANCHES.length} 条关系分支`;
     sections.innerHTML = renderHistoryAtlas();
     return;
   }
@@ -7316,6 +7476,11 @@ function restoreNavigationSnapshot(snapshot) {
   view.restoringNavigation = false;
   updateBackStepButton();
 }
+function returnToParentMenu() {
+  view.navHistory = [];
+  updateBackStepButton();
+  showDashboard({ toLibrary: true });
+}
 function goBackStep() {
   const snapshot = view.navHistory.pop();
   if (!snapshot) {
@@ -7331,7 +7496,7 @@ function openStudy(id, options = {}) {
   stopSpeech();
   if (view.mode === "dictation" && view.currentCardId) exitDictationSession();
   if (view.currentCardId && view.currentCardId !== id) flushTimer(false);
-  const restoredMode = ["full", "cloze", "mask", "outline", "history"].includes(options.mode) ? options.mode : null;
+  const restoredMode = ["full", "cloze", "mask", "outline", "history", "keyword"].includes(options.mode) ? options.mode : null;
   view.currentCardId = id; view.mode = restoredMode || (supportsFourDimensionMode(card) ? "history" : "full"); view.maskRevealed = false; view.revealedBlanks = new Set(); view.historyRevealed = new Set(); view.pendingAnnotation = null; view.dictationResult = null; view.dictationStarted = false; view.translationVisible = false; view.sampleEssayVisible = false; delete state.drafts[id]; resetDictationTimer();
   view.timerRunning = true; state.lastCard = id;
   ensureToday().reviewed = [...new Set([...ensureToday().reviewed,id])];
@@ -7366,6 +7531,7 @@ function renderStudy() {
   document.querySelectorAll(".mode-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.mode === view.mode));
   document.querySelectorAll(".status-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.status === status));
   document.getElementById("historyModeBtn").classList.toggle("hidden", !supportsFourDimensionMode(card));
+  document.getElementById("keywordModeBtn").classList.toggle("hidden", card.deckId !== "designhistory");
   const legacyCard = LEGACY_CARD_MAP.get(card.id);
   const currentBody = card.paragraphs.map(paragraph => paragraph[1]).join("\n");
   const legacyBody = legacyCard ? legacyCard.paragraphs.map(paragraph => paragraph[1]).join("\n") : "";
@@ -7450,10 +7616,74 @@ function toggleSampleEssay() {
   view.sampleEssayVisible = !view.sampleEssayVisible;
   renderSampleEssayPanel(card);
 }
+function getKeywordDictationTerms(card) {
+  const text = card.paragraphs.map(paragraph => paragraph[1]).join("\n");
+  return [...new Set((card.keywords || []).filter(keyword => text.includes(keyword)))];
+}
+function renderKeywordDictation(card) {
+  const keywords = getKeywordDictationTerms(card);
+  let index = 0;
+  const paragraphs = card.paragraphs.map(paragraph => {
+    const body = splitByKeywords(paragraph[1], keywords).map(({ part, isKeyword }) => {
+      if (!isKeyword) return escapeHtml(part);
+      const current = index++;
+      const width = Math.max(76, Math.min(220, Array.from(part).length * 18 + 22));
+      return `<input class="keyword-dictation-input" type="text" autocomplete="off" spellcheck="false" data-keyword-answer="${escapeHtml(part)}" data-keyword-index="${current}" aria-label="填写第 ${current + 1} 个关键词" style="width:${width}px"><span class="keyword-dictation-feedback" data-keyword-feedback="${current}" aria-live="polite"></span>`;
+    }).join("");
+    return `<p class="keyword-dictation-paragraph"><span class="paragraph-label">${escapeHtml(paragraph[0])}</span>${body}</p>`;
+  }).join("");
+  return `<div class="keyword-dictation-panel"><div class="keyword-dictation-head"><div><strong>关键词默写</strong><span>根据上下文填写原有关键词；标点、空格和大小写不计分。</span></div><span class="keyword-dictation-count">共 ${index} 个关键词</span></div><div class="keyword-dictation-actions"><button type="button" id="keywordCheckBtn">核对答案</button><button type="button" id="keywordRevealBtn">显示答案</button><button type="button" id="keywordClearBtn">清空重写</button></div><div class="keyword-dictation-score" id="keywordDictationScore">请输入关键词后点击“核对答案”。</div><div class="keyword-dictation-body">${paragraphs}</div></div>`;
+}
+function checkKeywordDictation() {
+  const inputs = [...document.querySelectorAll(".keyword-dictation-input")];
+  if (!inputs.length) return;
+  let correctCount = 0;
+  inputs.forEach(input => {
+    const expected = input.dataset.keywordAnswer || "";
+    const correct = Boolean(input.value.trim()) && normalizeForCompare(input.value) === normalizeForCompare(expected);
+    input.classList.toggle("correct", correct);
+    input.classList.toggle("incorrect", !correct);
+    const feedback = document.querySelector(`[data-keyword-feedback="${input.dataset.keywordIndex}"]`);
+    if (feedback) {
+      feedback.classList.toggle("correct", correct);
+      feedback.textContent = correct ? "✓" : `答案：${expected}`;
+    }
+    if (correct) correctCount += 1;
+  });
+  const score = document.getElementById("keywordDictationScore");
+  if (score) score.textContent = `核对完成：正确 ${correctCount} / ${inputs.length} 个关键词。`;
+}
+function revealKeywordDictation() {
+  const inputs = [...document.querySelectorAll(".keyword-dictation-input")];
+  inputs.forEach(input => {
+    input.value = input.dataset.keywordAnswer || "";
+    input.classList.remove("incorrect");
+    input.classList.add("correct");
+    const feedback = document.querySelector(`[data-keyword-feedback="${input.dataset.keywordIndex}"]`);
+    if (feedback) { feedback.classList.add("correct"); feedback.textContent = "已显示"; }
+  });
+  const score = document.getElementById("keywordDictationScore");
+  if (score) score.textContent = `已显示全部 ${inputs.length} 个关键词答案。`;
+}
+function clearKeywordDictation() {
+  const inputs = [...document.querySelectorAll(".keyword-dictation-input")];
+  inputs.forEach(input => {
+    input.value = "";
+    input.classList.remove("correct", "incorrect");
+    const feedback = document.querySelector(`[data-keyword-feedback="${input.dataset.keywordIndex}"]`);
+    if (feedback) { feedback.classList.remove("correct"); feedback.textContent = ""; }
+  });
+  const score = document.getElementById("keywordDictationScore");
+  if (score) score.textContent = "已清空，请重新填写关键词。";
+}
 function renderStudyContent(card) {
   hideWordPopover();
   const content = document.getElementById("studyContent");
   syncClozeControls();
+  if (view.mode === "keyword") {
+    content.innerHTML = renderKeywordDictation(card);
+    return;
+  }
   if (view.mode === "history") {
     content.innerHTML = renderHistoryMode(card);
     return;
@@ -7532,7 +7762,7 @@ function startDictationSession() {
   startDictationTimer();
 }
 function changeMode(mode) {
-  if (!["full","cloze","dictation","mask","outline","history"].includes(mode)) return;
+  if (!["full","cloze","dictation","mask","outline","history","keyword"].includes(mode)) return;
   if (view.mode === "dictation" && mode !== "dictation") exitDictationSession();
   view.mode = mode; view.maskRevealed = false; if (mode === "history") { view.historyRevealed = new Set(); view.pendingAnnotation = null; }
   if (mode !== "cloze") view.revealedBlanks = new Set();
@@ -7926,6 +8156,9 @@ document.addEventListener("click", event => {
     return;
   }
   if (event.target.closest("#maskRevealBtn")) { revealAll(); return; }
+  if (event.target.closest("#keywordCheckBtn")) { checkKeywordDictation(); return; }
+  if (event.target.closest("#keywordRevealBtn")) { revealKeywordDictation(); return; }
+  if (event.target.closest("#keywordClearBtn")) { clearKeywordDictation(); return; }
   if (event.target.closest("#dictationStart")) { startDictationSession(); return; }
   const sentenceReadBtn = event.target.closest("[data-read-card]");
   if (sentenceReadBtn) { speakSentence(sentenceReadBtn.dataset.readCard, Number(sentenceReadBtn.dataset.readParagraph), Number(sentenceReadBtn.dataset.readSentence), sentenceReadBtn); return; }
@@ -7951,6 +8184,13 @@ document.getElementById("customForm").addEventListener("submit", saveCustomCard)
 document.getElementById("customModal").addEventListener("click", event => { if (event.target.id === "customModal") closeCustomModal(); });
 
 document.addEventListener("input", event => {
+  if (event.target && event.target.classList.contains("keyword-dictation-input")) {
+    event.target.classList.remove("correct", "incorrect");
+    const feedback = document.querySelector(`[data-keyword-feedback="${event.target.dataset.keywordIndex}"]`);
+    if (feedback) { feedback.classList.remove("correct"); feedback.textContent = ""; }
+    const score = document.getElementById("keywordDictationScore");
+    if (score) score.textContent = "答案已修改，请重新点击“核对答案”。";
+  }
   if (event.target && event.target.id === "dictationInput") {
     const card = CARD_MAP.get(view.currentCardId);
     if (!card) return;
@@ -7966,7 +8206,7 @@ document.addEventListener("input", event => {
     if (count) count.textContent = normalizeForCompare(event.target.value).length + " 字";
   }
 });
-document.getElementById("backBtn").addEventListener("click", goBackStep);
+document.getElementById("backBtn").addEventListener("click", returnToParentMenu);
 document.getElementById("prevCard").addEventListener("click", () => moveCard(-1));
 document.getElementById("nextCard").addEventListener("click", () => moveCard(1));
 document.getElementById("bottomPrev").addEventListener("click", () => moveCard(-1));
