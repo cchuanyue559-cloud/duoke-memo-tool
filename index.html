@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#202721">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,6 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
+<meta name="theme-color" content="#202721">
 <title>多科背诵台</title>
 <script>
 (function () {
@@ -283,7 +283,7 @@
   .atlas-launch-btn:hover { background: #31584f; }
   .history-atlas { display: grid; gap: 14px; }
   .atlas-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 20px; padding: 24px 26px; border-radius: 18px; background: linear-gradient(135deg,#233c35,#3f675d 62%,#587d72); color: #fff; box-shadow: 0 20px 48px rgba(46,82,72,.17); }
-  .atlas-hero::after { content: "43"; position: absolute; right: 180px; bottom: -50px; color: rgba(255,255,255,.055); font-family: Georgia,serif; font-size: 170px; line-height: 1; }
+  .atlas-hero::after { content: "44"; position: absolute; right: 180px; bottom: -50px; color: rgba(255,255,255,.055); font-family: Georgia,serif; font-size: 170px; line-height: 1; }
   .atlas-hero-copy { position: relative; z-index: 1; }
   .atlas-kicker { color: #bcd8cf; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
   .atlas-hero h3 { margin: 5px 0 7px; font-family: var(--serif); font-size: 27px; letter-spacing: .04em; }
@@ -297,28 +297,45 @@
   .atlas-tab.active { background: var(--card); color: var(--history); box-shadow: 0 4px 14px rgba(51,43,31,.08); }
   .atlas-panel { padding: 18px; border: 1px solid rgba(199,187,168,.7); border-radius: 16px; background: rgba(255,253,248,.64); }
   .atlas-timeline-layout { display: grid; grid-template-columns: minmax(250px,.78fr) minmax(0,1.22fr); gap: 16px; align-items: start; }
-  .atlas-period-list { position: relative; display: grid; gap: 7px; padding-left: 18px; }
+  .atlas-period-list { position: relative; display: grid; gap: 8px; padding-left: 18px; }
   .atlas-period-list::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 1px; background: #bfd3cc; }
-  .atlas-period-btn { position: relative; width: 100%; display: grid; grid-template-columns: 34px minmax(0,1fr) auto; align-items: center; gap: 9px; padding: 10px 11px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink); text-align: left; }
+  .atlas-period-btn { position: relative; width: 100%; display: grid; grid-template-columns: 36px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 12px 13px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: var(--ink); text-align: left; }
   .atlas-period-btn::before { content: ""; position: absolute; left: -15px; top: 50%; width: 9px; height: 9px; border: 2px solid var(--history); border-radius: 50%; background: var(--paper); transform: translateY(-50%); }
   .atlas-period-btn:hover { background: var(--history-soft); }
   .atlas-period-btn.active { border-color: #b9d2ca; background: var(--history-soft); }
-  .atlas-period-num { color: var(--history); font-family: Georgia,serif; font-size: 11px; font-weight: 700; }
-  .atlas-period-copy strong { display: block; color: var(--history); font-size: 11px; }
-  .atlas-period-copy small { display: block; margin-top: 2px; color: var(--muted); font-size: 8px; }
-  .atlas-period-count { padding: 2px 6px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 8px; }
+  .atlas-period-num { color: var(--history); font-family: Georgia,serif; font-size: 13px; font-weight: 700; }
+  .atlas-period-copy strong { display: block; color: var(--history); font-size: 14px; line-height: 1.4; }
+  .atlas-period-copy small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+  .atlas-period-count { padding: 3px 7px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 10px; white-space: nowrap; }
   .atlas-period-detail { min-width: 0; padding: 18px; border: 1px solid #d4e2dd; border-radius: 13px; background: #f8fbf9; }
   .atlas-detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-  .atlas-detail-head span { color: var(--history); font-size: 9px; font-weight: 700; letter-spacing: .08em; }
-  .atlas-detail-head h4 { margin: 3px 0 0; font-family: var(--serif); font-size: 20px; }
-  .atlas-detail-count { flex: 0 0 auto; padding: 4px 7px; border-radius: 999px; background: var(--history-soft); color: var(--history); font-size: 8px; }
-  .atlas-detail-summary { margin: 0 0 14px; color: var(--muted); font-size: 10px; line-height: 1.75; }
-  .atlas-topic-list { display: grid; gap: 7px; }
-  .atlas-topic-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 9px; align-items: center; padding: 10px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); text-align: left; }
+  .atlas-detail-head span { color: var(--history); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+  .atlas-detail-head h4 { margin: 3px 0 0; font-family: var(--serif); font-size: 23px; line-height: 1.3; }
+  .atlas-detail-count { flex: 0 0 auto; padding: 5px 8px; border-radius: 999px; background: var(--history-soft); color: var(--history); font-size: 10px; }
+  .atlas-detail-summary { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+  .atlas-topic-list { display: grid; gap: 9px; }
+  .atlas-topic-item { min-width: 0; }
+  .atlas-topic-card { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); text-align: left; cursor: pointer; }
   .atlas-topic-card:hover { border-color: var(--history); transform: translateX(2px); }
-  .atlas-topic-card strong { display: block; font-family: var(--serif); font-size: 13px; }
-  .atlas-topic-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; line-height: 1.5; }
-  .atlas-topic-arrow { color: var(--history); font-size: 14px; }
+  .atlas-topic-card.expanded { border-color: #9fc5b9; background: var(--history-soft); transform: none; }
+  .atlas-topic-card:focus-visible { outline: 2px solid var(--history); outline-offset: 2px; }
+  .atlas-topic-card strong { display: block; font-family: var(--serif); font-size: 16px; line-height: 1.4; }
+  .atlas-topic-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+  .atlas-topic-arrow { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--history-soft); color: var(--history); font-size: 17px; font-weight: 700; line-height: 1; }
+  .atlas-topic-detail { margin-top: 7px; padding: 16px; border: 1px solid #cfe0db; border-radius: 11px; background: #f8fbf9; color: var(--ink); }
+  .atlas-topic-detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .atlas-topic-detail-dim { min-width: 0; padding: 12px 13px; border: 1px solid #dae7e2; border-radius: 9px; background: #fffdf8; }
+  .atlas-topic-detail-dim > span { display: block; margin-bottom: 6px; color: var(--history); font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+  .atlas-topic-detail-dim p { margin: 0; color: var(--ink); font-size: 12px; line-height: 1.8; }
+  .atlas-topic-detail-paragraphs { display: grid; gap: 9px; margin-top: 10px; }
+  .atlas-topic-detail-section { padding: 12px 13px; border: 1px dashed #d6e2dd; border-radius: 9px; background: rgba(255,253,248,.7); }
+  .atlas-topic-detail-section strong { display: block; margin-bottom: 5px; color: var(--history); font-size: 12px; }
+  .atlas-topic-detail-section p { margin: 0; color: #525b55; font-size: 12px; line-height: 1.85; }
+  .atlas-topic-mnemonic { margin-top: 10px; padding: 11px 13px; border-radius: 9px; background: var(--history-soft); color: #45675e; font-size: 12px; line-height: 1.75; }
+  .atlas-topic-detail-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 11px; border-top: 1px solid #dce7e2; }
+  .atlas-topic-detail-tip { color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .atlas-topic-open { flex: 0 0 auto; padding: 8px 11px; border: 1px solid var(--history); border-radius: 8px; background: var(--history); color: #fff; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .atlas-topic-open:hover { background: #31584f; }
   .atlas-map-core { margin: 0 auto 14px; padding: 13px 18px; border-radius: 13px; background: linear-gradient(135deg,var(--history),#588176); color: #fff; text-align: center; }
   .atlas-map-core strong { display: block; font-family: var(--serif); font-size: 17px; }
   .atlas-map-core span { display: block; margin-top: 3px; color: rgba(255,255,255,.72); font-size: 8px; }
@@ -775,11 +792,23 @@
   html[data-theme="dark"] .translation-panel { background: #181e19; border-color: var(--line); }
   html[data-theme="dark"] .translation-text { color: #c9cec7; }
   html[data-theme="dark"] .history-overview-block { background: rgba(25,31,26,.78); border-color: rgba(84,97,86,.72); }
-  html[data-theme="dark"] .history-dim { background: #1a201b; border-color: var(--line); }
-  html[data-theme="dark"] .history-dim.revealed { background: #1d2924; border-color: #3e6558; }
-  html[data-theme="dark"] .history-mnemonic { color: #b7d5ca; }
-  html[data-theme="dark"] .history-exam { border-color: var(--line-strong); }
-  html[data-theme="dark"] .history-exam-chip { color: #ddbd89; }
+  html[data-theme="dark"] .history-intro { background: linear-gradient(135deg,#1d2e27,#1a201b); border-color: #3f5a50; }
+  html[data-theme="dark"] .history-intro > span { color: #a4d8c9; }
+  html[data-theme="dark"] .history-intro h3 { color: #f4f1ea; }
+  html[data-theme="dark"] .history-intro p { color: #c6d0c9; }
+  html[data-theme="dark"] .history-emphasis-note { color: #aeb8b0; }
+  html[data-theme="dark"] .history-emphasis { color: #ff9b8e; }
+  html[data-theme="dark"] .history-dim { background: #1a211c; border-color: #3a493f; }
+  html[data-theme="dark"] .history-dim:hover { border-color: #69a794; box-shadow: 0 8px 24px rgba(0,0,0,.24); }
+  html[data-theme="dark"] .history-dim-label { color: #a4d8c9; }
+  html[data-theme="dark"] .history-dim-content { color: #bcc6be; }
+  html[data-theme="dark"] .history-dim.revealed { background: #1c2f27; border-color: #4d8070; }
+  html[data-theme="dark"] .history-dim.revealed .history-dim-content { color: #f1eee7; }
+  html[data-theme="dark"] .history-mnemonic { border: 1px solid #365b4f; background: #1b352d; color: #cfe8df; }
+  html[data-theme="dark"] .history-mnemonic strong { color: #f2cf99; }
+  html[data-theme="dark"] .history-exam { border-color: #485a4f; background: #1a211c; }
+  html[data-theme="dark"] .history-exam-label { color: #b9c5bc; }
+  html[data-theme="dark"] .history-exam-chip { background: #3d3222; color: #f2d49f; }
   html[data-theme="dark"] .timeline-node::after { background: #405b52; }
   html[data-theme="dark"] .mindmap-branch { background: #18201b; border-color: #35483f; }
   html[data-theme="dark"] .mindmap-control-btn, html[data-theme="dark"] .mindmap-nodes button { background: #202721; border-color: #3b4b42; color: #aed0c5; }
@@ -805,8 +834,27 @@
   html[data-theme="dark"] .atlas-tab.active { background: #202721; }
   html[data-theme="dark"] .atlas-panel { background: rgba(25,31,26,.78); border-color: rgba(84,97,86,.72); }
   html[data-theme="dark"] .atlas-period-btn::before { background: var(--paper); }
+  html[data-theme="dark"] .atlas-period-list::before { background: #3c5147; }
+  html[data-theme="dark"] .atlas-period-btn:hover { background: rgba(43,68,58,.62); }
+  html[data-theme="dark"] .atlas-period-btn.active { background: #203a33; border-color: #46695d; }
+  html[data-theme="dark"] .atlas-detail-head h4 { color: #f1eee7; }
+  html[data-theme="dark"] .atlas-detail-summary { color: #bac5bd; }
+  html[data-theme="dark"] .atlas-period-count, html[data-theme="dark"] .atlas-detail-count { background: #24372f; color: #b9d4c9; }
   html[data-theme="dark"] .atlas-period-detail, html[data-theme="dark"] .atlas-map-branch { background: #18201b; border-color: #35483f; }
   html[data-theme="dark"] .atlas-topic-card, html[data-theme="dark"] .atlas-map-node { background: #202721; border-color: #3b4b42; }
+  html[data-theme="dark"] .atlas-topic-card.expanded { background: #223a32; border-color: #5c8e7f; }
+  html[data-theme="dark"] .atlas-topic-arrow { background: #263c33; color: #a9d7c9; }
+  html[data-theme="dark"] .atlas-topic-detail { background: #18231d; border-color: #3a5147; }
+  html[data-theme="dark"] .atlas-topic-detail-dim { background: #1e2a23; border-color: #374b42; }
+  html[data-theme="dark"] .atlas-topic-detail-dim > span, html[data-theme="dark"] .atlas-topic-detail-section strong { color: #9ed3c4; }
+  html[data-theme="dark"] .atlas-topic-detail-dim p { color: #ece9e2; }
+  html[data-theme="dark"] .atlas-topic-detail-section { background: rgba(29,38,32,.78); border-color: #3b4e44; }
+  html[data-theme="dark"] .atlas-topic-detail-section p { color: #c5cfc7; }
+  html[data-theme="dark"] .atlas-topic-mnemonic { background: #1b352d; color: #cfe8df; }
+  html[data-theme="dark"] .atlas-topic-detail-foot { border-top-color: #35493f; }
+  html[data-theme="dark"] .atlas-topic-detail-tip { color: #aab5ad; }
+  html[data-theme="dark"] .atlas-topic-open { background: #74ad9c; border-color: #74ad9c; color: #101713; }
+  html[data-theme="dark"] .atlas-topic-open:hover { background: #92c8b8; border-color: #92c8b8; }
   html[data-theme="dark"] .atlas-map-node:hover { background: var(--history-soft); }
   html[data-theme="dark"] .keyword-dictation-panel { background: #18201b; border-color: #35483f; }
   html[data-theme="dark"] .keyword-dictation-input { background: #202721; border-color: #486158; color: var(--ink); }
@@ -849,6 +897,9 @@
     .atlas-hero { grid-template-columns: 1fr; } .atlas-stats { width: 100%; grid-template-columns: repeat(3,1fr); }
     .atlas-timeline-layout, .atlas-map-grid { grid-template-columns: 1fr; }
     .atlas-panel { padding: 13px; } .atlas-map-nodes { grid-template-columns: 1fr; }
+    .atlas-topic-detail-grid { grid-template-columns: 1fr; }
+    .atlas-topic-detail-foot { align-items: flex-start; flex-direction: column; }
+    .atlas-topic-open { white-space: normal; }
     .vocab-grid { grid-template-columns: 1fr; } .vocab-toolbar { align-items: flex-start; flex-direction: column; }
     .theme-toggle { min-width: 36px; } .theme-toggle .theme-label { display: none; } .theme-toggle .theme-icon { margin-right: 0; }
     .back-step-btn { min-width: 36px; padding: 8px 10px; } .back-step-btn .back-step-label { display: none; } .back-step-btn .back-step-arrow { margin-right: 0; }
@@ -909,9 +960,9 @@
 
 <main class="layout">
   <aside class="sidebar" aria-label="题库导航">
-    <div class="side-label"><span>题库</span><span id="sideTotal">101 篇</span></div>
+    <div class="side-label"><span>题库</span><span id="sideTotal">102 篇</span></div>
     <nav class="deck-nav" id="deckNav">
-      <button class="nav-item active" data-deck-filter="all">全部模板 <span class="nav-count">101</span></button>
+      <button class="nav-item active" data-deck-filter="all">全部模板 <span class="nav-count">102</span></button>
       <button class="nav-item" data-deck-filter="politics">政治 <span class="nav-count">27</span></button>
       <div class="subdeck-nav" id="politicsSubnav">
         <button class="nav-subitem" data-deck-filter="mayuan">马原 34题 <span class="nav-count">6</span></button>
@@ -925,7 +976,7 @@
       <button class="nav-item" data-deck-filter="ux">用户研究 <span class="nav-count">25</span></button>
       <button class="nav-item" data-deck-filter="english">英语作文 <span class="nav-count">6</span></button>
       <button class="nav-item" data-deck-filter="vocab">作文词汇 <span class="nav-count">111</span></button>
-      <button class="nav-item" data-deck-filter="designhistory">设计史 <span class="nav-count">43</span></button>
+      <button class="nav-item" data-deck-filter="designhistory">设计史 <span class="nav-count">44</span></button>
       <div class="subdeck-nav" id="designSubnav"><button class="nav-subitem" data-deck-filter="designatlas">时间线图谱 <span class="nav-count">12</span></button></div>
       <button class="nav-item" data-deck-filter="custom">我的内容 <span class="nav-count">0</span></button>
 
@@ -945,7 +996,7 @@
 
   <section class="workspace">
     <div id="dashboardView">
-      <section class="hero" aria-labelledby="heroTitle" data-count="101">
+      <section class="hero" aria-labelledby="heroTitle" data-count="102">
         <div class="hero-copy">
           <span class="kicker">冲刺背诵 · 先骨架，后血肉</span>
           <h1 id="heroTitle">背考点，先背骨架，<br><em>再补血肉。</em></h1>
@@ -967,7 +1018,7 @@
       <section class="stats-row" aria-label="学习统计">
         <div class="stat-card mastered"><span>已掌握</span><strong id="statMastered">0<small>篇</small></strong></div>
         <div class="stat-card fuzzy"><span>需要巩固</span><strong id="statFuzzy">0<small>篇</small></strong></div>
-        <div class="stat-card"><span>尚未开始</span><strong id="statNew">101<small>篇</small></strong></div>
+        <div class="stat-card"><span>尚未开始</span><strong id="statNew">102<small>篇</small></strong></div>
         <div class="stat-card"><span>今日专注</span><strong id="statMinutes">0<small>分钟</small></strong></div>
       </section>
 
@@ -5960,6 +6011,27 @@ const DESIGN_HISTORY_SUPPLEMENT = [
       ["历史地位与观点", "罗伯特·文丘里是美国后现代主义建筑奠基人，他提出“少就是乏味”，以鲜明的反现代主义立场强调建筑不应只有冷漠简化。"],
       ["设计主张", "文丘里主张装饰化，采用折衷的方式组织形式；其设计主张吸收历史建筑和美国通俗文化，推动后现代主义建筑形成更丰富的文化表达。"]
     ]
+  },
+  {
+    id: "dh-wright", title: "弗兰克·莱特", trigger: "弗兰克·莱特、弗兰克·劳埃德·赖特、赖特、美国现代建筑、芝加哥学派、有机建筑、草原学派、功能与形式统一、流水别墅",
+    tags: ["设计史", "现代主义大师", "核心考点"],
+    prompt: "四维串记：弗兰克·莱特的时代背景、设计身份、代表作品与核心贡献是什么？",
+    keywords: ["弗兰克·莱特", "弗兰克·劳埃德·赖特", "赖特", "美国现代建筑大师", "芝加哥学派", "路易斯·沙利文", "有机建筑", "草原学派", "功能与形式是一回事", "建筑与自然结合", "室内外空间统一", "罗比住宅", "流水别墅", "古根海姆博物馆"],
+    cues: ["美国现代建筑大师", "芝加哥学派与沙利文", "有机建筑", "草原学派", "功能与形式是一回事", "罗比住宅 / 流水别墅 / 古根海姆博物馆"],
+    outline: [["时代", "19世纪末至20世纪美国工业化和现代建筑转型时期。"], ["人物", "美国现代建筑大师、有机建筑代表人物弗兰克·莱特，芝加哥学派的重要代表。"], ["作品", "罗比住宅、流水别墅、古根海姆博物馆；草原学派住宅与有机建筑实践。"], ["贡献", "提出“功能与形式是一回事”，强调建筑与自然环境结合、室内外空间统一，推动美国现代建筑发展。"]],
+    note: "围绕“美国现代建筑—芝加哥学派—有机建筑—功能与形式统一”串联，再记罗比住宅、流水别墅、古根海姆博物馆。",
+    exam: ["高频名词解释 / 简答", "人物、作品与设计思想论述"],
+    history: {
+      era: "19世纪末至20世纪美国工业化与现代建筑转型时期。",
+      people: "美国现代建筑大师、有机建筑代表人物弗兰克·莱特，芝加哥学派的重要代表。",
+      works: "罗比住宅、流水别墅、古根海姆博物馆；草原学派住宅与有机建筑实践。",
+      contribution: "提出“功能与形式是一回事”，强调建筑与自然环境结合、室内外空间统一，突破折衷主义与封闭盒式住宅，推动美国现代建筑发展。",
+      mnemonic: "莱特 + 美国现代建筑 + 有机建筑 + 功能形式统一 + 流水别墅"
+    },
+    paragraphs: [
+      ["时代与设计身份", "弗兰克·莱特是美国现代建筑大师、有机建筑代表人物，也是芝加哥学派的重要代表。他受路易斯·沙利文影响，在20世纪美国工业化与现代建筑转型中形成独具特色的设计思想。"],
+      ["代表作品与历史影响", "莱特强调有机建筑，主张建筑与自然环境相结合、室内外空间统一，并提出“功能与形式是一回事”。其代表作品包括罗比住宅、流水别墅和古根海姆博物馆，草原学派住宅实践突破了折衷主义与封闭盒式住宅，对现代建筑与设计产生重要影响。"]
+    ]
   }
 ];
 DESIGN_HISTORY_CARDS.push(...DESIGN_HISTORY_SUPPLEMENT);
@@ -6278,7 +6350,7 @@ function rebuildCatalog() {
   })));
   CARD_MAP = new Map(ALL_CARDS.map(card => [card.id, card]));
 }
-let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), choiceGroup: "all", choiceRevealed: new Set(), historyAtlasTab: "timeline", historyAtlasPeriod: "court", navHistory: [], restoringNavigation: false, currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false, sampleEssayVisible: false,
+let view = {  deckFilter: "all", statusFilter: "all", search: "", vocabGroup: "all", vocabRevealed: new Set(), choiceGroup: "all", choiceRevealed: new Set(), historyAtlasTab: "timeline", historyAtlasPeriod: "court", historyAtlasExpanded: new Set(), navHistory: [], restoringNavigation: false, currentCardId: null, mode: "full", clozeLevel: "standard", translationVisible: false, sampleEssayVisible: false,
   maskRevealed: false, revealedBlanks: new Set(), historyRevealed: new Set(), mindMapCollapsed: new Set(), pendingAnnotation: null, dictationResult: null, dictationStarted: false,
   dictationTimerStartedAt: null, dictationTimerAccumulated: 0, dictationTimerRunning: false, dictationTimerInterval: null,
   timerRunning: true, timerStartedAt: null,
@@ -7022,6 +7094,7 @@ const HISTORY_PERIODS = [
       "dh-de-stijl",
       "dh-constructivism",
       "dh-chicago-school",
+      "dh-wright",
       "dh-loos"
     ]
   },
@@ -7142,7 +7215,7 @@ const HISTORY_MAP_BRANCHES = [
   ["prelude", "现代设计先声", "机器生产暴露技术与艺术矛盾", [["水晶宫", "dh-crystal-palace"], ["工艺美术运动", "dh-arts-crafts"], ["约翰·拉斯金", "dh-ruskin"], ["威廉·莫里斯", "dh-morris"]]],
   ["nouveau", "新艺术运动", "自然曲线与地域分支", [["新艺术运动", "dh-art-nouveau"], ["麦金托什", "dh-mackintosh"], ["安东尼·高迪", "dh-gaudi"], ["维也纳分离派", "dh-vienna"], ["维克多·霍塔", "dh-horta"], ["凡·德·威尔德", "dh-velde"]]],
   ["organizations", "现代主义组织", "工业化、标准化与功能主义", [["现代主义运动", "dh-modernism"], ["德意志制造同盟", "dh-werkbund"], ["荷兰风格派", "dh-de-stijl"], ["俄国构成主义", "dh-constructivism"], ["芝加哥学派", "dh-chicago-school"], ["阿道夫·卢斯", "dh-loos"]]],
-  ["masters", "现代主义大师", "机器美学、少即是多与设计教育", [["勒·柯布西耶", "dh-corbusier"], ["彼得·贝伦斯", "dh-behrens"], ["密斯", "dh-mies"], ["格罗皮乌斯", "dh-gropius"]]],
+  ["masters", "现代主义大师", "机器美学、少即是多与设计教育", [["弗兰克·莱特", "dh-wright"], ["勒·柯布西耶", "dh-corbusier"], ["彼得·贝伦斯", "dh-behrens"], ["密斯", "dh-mies"], ["格罗皮乌斯", "dh-gropius"]]],
   ["bauhaus", "包豪斯教育", "三大构成与工业化设计教育", [["伊顿与基础课", "dh-itten"], ["包豪斯", "dh-bauhaus"]]],
   ["deco", "装饰艺术运动", "现代几何与奢华装饰并存", [["装饰艺术运动", "dh-art-deco"]]],
   ["american", "美国工业设计", "商业、流线与人体尺度", [["雷蒙德·罗维", "dh-loewy"], ["沃尔特·提格", "dh-teague"], ["流线型运动", "dh-streamline"], ["人体工程学", "dh-ergonomics"], ["有计划废止制", "dh-planned-obsolescence"]]],
@@ -7257,17 +7330,28 @@ function getAtlasPeriods() {
     return cards.length ? { ...period, cards } : null;
   }).filter(Boolean);
 }
+function renderAtlasTopicDetail(card) {
+  if (!card) return "";
+  const config = getFourDimensionConfig(card);
+  const dimensions = config ? config.dimensions.map(([key, label, value]) => `<div class="atlas-topic-detail-dim"><span>${escapeHtml(label)}</span><p>${highlightHistoryEmphasis(value, card)}</p></div>`).join("") : "";
+  const paragraphs = (card.paragraphs || []).map(([heading, text]) => `<div class="atlas-topic-detail-section"><strong>${escapeHtml(heading)}</strong><p>${highlightHistoryEmphasis(text, card)}</p></div>`).join("");
+  return `${dimensions ? `<div class="atlas-topic-detail-grid">${dimensions}</div>` : ""}${paragraphs ? `<div class="atlas-topic-detail-paragraphs">${paragraphs}</div>` : ""}${config?.mnemonic ? `<div class="atlas-topic-mnemonic"><strong>串记：</strong>${escapeHtml(config.mnemonic)}</div>` : ""}<div class="atlas-topic-detail-foot"><span class="atlas-topic-detail-tip">先看四维重点和完整表述，再进入专项练习巩固。</span><button class="atlas-topic-open" type="button" data-history-jump="${card.id}">进入四维串记练习 →</button></div>`;
+}
 function renderAtlasTimeline() {
   const periods = getAtlasPeriods();
   if (!periods.length) return `<div class="atlas-empty">没有找到匹配的设计史时期或知识点。</div>`;
   let selected = periods.find(period => period.id === view.historyAtlasPeriod) || periods[0];
   view.historyAtlasPeriod = selected.id;
   const selectedCards = selected.cards.map(id => CARD_MAP.get(id)).filter(Boolean);
+  const expanded = view.historyAtlasExpanded instanceof Set ? view.historyAtlasExpanded : new Set();
   return `<div class="atlas-timeline-layout"><div class="atlas-period-list">${periods.map(period => {
     const original = HISTORY_PERIODS.find(item => item.id === period.id);
     const index = HISTORY_PERIODS.findIndex(item => item.id === period.id) + 1;
     return `<button class="atlas-period-btn${period.id === selected.id ? " active" : ""}" data-history-atlas-period="${period.id}"><span class="atlas-period-num">${String(index).padStart(2,"0")}</span><span class="atlas-period-copy"><strong>${escapeHtml(period.title)}</strong><small>${escapeHtml(period.time)}</small></span><span class="atlas-period-count">${period.cards.length}/${original?.cards.length || period.cards.length}</span></button>`;
-  }).join("")}</div><aside class="atlas-period-detail"><div class="atlas-detail-head"><div><span>${escapeHtml(selected.time)}</span><h4>${escapeHtml(selected.title)}</h4></div><span class="atlas-detail-count">${selectedCards.length} 个知识点</span></div><p class="atlas-detail-summary">${escapeHtml(selected.summary)}</p><div class="atlas-topic-list">${selectedCards.map(card => `<button class="atlas-topic-card" data-history-jump="${card.id}"><span><strong>${escapeHtml(card.title)}</strong><small>${escapeHtml(card.trigger)}</small></span><span class="atlas-topic-arrow">→</span></button>`).join("")}</div></aside></div>`;
+  }).join("")}</div><aside class="atlas-period-detail"><div class="atlas-detail-head"><div><span>${escapeHtml(selected.time)}</span><h4>${escapeHtml(selected.title)}</h4></div><span class="atlas-detail-count">${selectedCards.length} 个知识点</span></div><p class="atlas-detail-summary">${escapeHtml(selected.summary)}</p><div class="atlas-topic-list">${selectedCards.map(card => {
+    const isExpanded = expanded.has(card.id);
+    return `<article class="atlas-topic-item"><button class="atlas-topic-card${isExpanded ? " expanded" : ""}" type="button" data-atlas-topic-toggle="${card.id}" aria-expanded="${String(isExpanded)}" aria-controls="atlas-topic-detail-${card.id}"><span><strong>${escapeHtml(card.title)}</strong><small>${escapeHtml(card.trigger)}</small></span><span class="atlas-topic-arrow" aria-hidden="true">${isExpanded ? "−" : "+"}</span></button>${isExpanded ? `<div class="atlas-topic-detail" id="atlas-topic-detail-${card.id}">${renderAtlasTopicDetail(card)}</div>` : ""}</article>`;
+  }).join("")}</div></aside></div>`;
 }
 function getAtlasBranches() {
   const query = view.search.trim().toLowerCase();
@@ -7408,6 +7492,7 @@ function getNavigationSnapshot() {
     choiceGroup: view.choiceGroup,
     historyAtlasTab: view.historyAtlasTab,
     historyAtlasPeriod: view.historyAtlasPeriod,
+    historyAtlasExpanded: [...(view.historyAtlasExpanded || [])],
     currentCardId: view.currentCardId,
     mode: view.mode,
     scrollY: window.scrollY
@@ -7439,6 +7524,7 @@ function goHome() {
   view.choiceGroup = "all";
   view.historyAtlasTab = "timeline";
   view.historyAtlasPeriod = "court";
+  view.historyAtlasExpanded = new Set();
   const searchInput = document.getElementById("searchInput");
   if (searchInput) searchInput.value = "";
   document.querySelectorAll("[data-status-filter]").forEach(btn => btn.classList.toggle("active", btn.dataset.statusFilter === "all"));
@@ -7453,6 +7539,7 @@ function applyNavigationSnapshot(snapshot) {
   view.choiceGroup = snapshot.choiceGroup || "all";
   view.historyAtlasTab = snapshot.historyAtlasTab || "timeline";
   view.historyAtlasPeriod = snapshot.historyAtlasPeriod || "court";
+  view.historyAtlasExpanded = new Set(Array.isArray(snapshot.historyAtlasExpanded) ? snapshot.historyAtlasExpanded : []);
   const searchInput = document.getElementById("searchInput");
   if (searchInput) searchInput.value = view.search;
   document.querySelectorAll("[data-status-filter]").forEach(btn => btn.classList.toggle("active", btn.dataset.statusFilter === view.statusFilter));
@@ -8085,6 +8172,15 @@ document.addEventListener("click", event => {
     document.querySelectorAll("[data-mindmap-branch]").forEach(branch => {
       if (branch.dataset.mindmapBranch.startsWith(`${mapId}:`)) setMindMapBranch(branch.dataset.mindmapBranch, collapse);
     });
+    return;
+  }
+  const atlasTopicToggle = event.target.closest("[data-atlas-topic-toggle]");
+  if (atlasTopicToggle) {
+    const id = atlasTopicToggle.dataset.atlasTopicToggle;
+    if (!(view.historyAtlasExpanded instanceof Set)) view.historyAtlasExpanded = new Set();
+    if (view.historyAtlasExpanded.has(id)) view.historyAtlasExpanded.delete(id); else view.historyAtlasExpanded.add(id);
+    renderDashboard();
+    requestAnimationFrame(() => findDomByData("[data-atlas-topic-toggle]", "atlasTopicToggle", id)?.focus({ preventScroll: true }));
     return;
   }
   const historyJump = event.target.closest("[data-history-jump]");
